@@ -310,7 +310,7 @@
     },
     {
      "type": "section",
-     "title": "Service by year",
+     "title": "Professional services",
      "cap": "Conference, editorial and professional service, newest first. Tap a row for detail and a link. My papers have appeared at CVPR Workshops, IEEE FG, ICRA, IEEE VR, RO-MAN, ICORR, ACII, the AAAI Fall Symposium, NIPS and GTC.",
      "blocks": [
       {
@@ -1542,7 +1542,7 @@
     },
     {
      "type": "section",
-     "title": "Service by year",
+     "title": "Professional services",
      "cap": "Conference, editorial and professional service, newest first.",
      "blocks": [
       {

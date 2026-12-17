@@ -137,7 +137,7 @@ site = {
      {"kicker": "2015", "title": "3rd place on Kaggle", "text": "Grasp-and-Lift EEG Detection, and Competition Master rank.", "go": "cv"},
      {"kicker": "2015", "title": "A patent on gait monitoring", "text": "Walking Aid System and Method of Gait Monitoring, from the instrumented cane project.", "sheet": {"text": "Patent: Walking Aid System and Method of Gait Monitoring, with N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani. The related paper is linked here.", "links": [["Instrumented cane paper, ICRA 2015", L("Design and implementation of an instrumented")]]}},
      {"kicker": "2013", "title": "IEEE VR Doctoral Consortium", "text": "Selected for the Doctoral Consortium at the IEEE Virtual Reality Conference.", "go": "cv"}]}]},
-   {"type": "section", "title": "Service by year", "cap": "Conference, editorial and professional service, newest first. Tap a row for detail and a link. My papers have appeared at CVPR Workshops, IEEE FG, ICRA, IEEE VR, RO-MAN, ICORR, ACII, the AAAI Fall Symposium, NIPS and GTC.", "blocks": [
+   {"type": "section", "title": "Professional services", "cap": "Conference, editorial and professional service, newest first. Tap a row for detail and a link. My papers have appeared at CVPR Workshops, IEEE FG, ICRA, IEEE VR, RO-MAN, ICORR, ACII, the AAAI Fall Symposium, NIPS and GTC.", "blocks": [
     {"type": "years", "items": SERVICE}]},
    {"type": "section", "title": "The short version", "cap": "Counted on December 17, 2026.", "blocks": [
     {"type": "tiles", "items": [{"value": "40", "label": "journal papers, conference papers and book chapters"}, {"value": "13", "label": "journal papers"}, {"value": "21", "label": "conference papers"}, {"value": "5", "label": "ICLR workshops co-organized"}]}]},
@@ -222,7 +222,7 @@ site = {
      ["Languages", "Python, C, C++, Java, JS, MATLAB, Mathematica, HTML5, CSS, Lisp, LaTeX"],
      ["Frameworks", "PyTorch (favorite), TensorFlow, Caffe, Keras, NumPy, Pandas, SciPy, OpenCV, Simulink, Hugo, Jekyll, Maya, Unity3D"],
      ["Systems", "Linux, OS X, Windows"], ["Spoken languages", "English (fluent), Amharic (native)"]]}]},
-   {"type": "section", "title": "Service by year", "cap": "Conference, editorial and professional service, newest first.", "blocks": [
+   {"type": "section", "title": "Professional services", "cap": "Conference, editorial and professional service, newest first.", "blocks": [
     {"type": "years", "items": SERVICE}]},
    {"type": "section", "title": "Patent, fellowships and honors", "blocks": [
     {"type": "facts", "rows": [
@@ -250,7 +250,7 @@ site = {
   ]}
  ]
 }
-MORE = {"Glimpses": ("See the full journey", "cv"), "Service by year": ("See the full CV", "cv"), "The short version": ("Browse all publications", "publications"),
+MORE = {"Glimpses": ("See the full journey", "cv"), "Professional services": ("See the full CV", "cv"), "The short version": ("Browse all publications", "publications"),
         "Find me online": ("More ways to reach me", "contact"), "A bit more about me": ("Read the full CV", "cv"), "Education": ("See education and coursework", "cv"), "What I'm up to now": ("See what I've built", "projects")}
 for b in site["pages"][0]["blocks"]:
     if b.get("type") == "section" and b.get("title") in MORE: b["more"] = {"text": MORE[b["title"]][0], "go": MORE[b["title"]][1]}
