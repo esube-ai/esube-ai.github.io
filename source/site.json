@@ -35,7 +35,11 @@
    "blocks": [
     {
      "type": "banner",
-     "badge": "Welcome",
+     "frame": true,
+     "photo": {
+      "src": "portrait.jpg",
+      "alt": "Portrait of Esube Bekele"
+     },
      "title": "Hi, I'm Esube.",
      "sub": "I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practise social skills.",
      "facts": [
@@ -538,35 +542,33 @@
      "title": "Interests",
      "blocks": [
       {
-       "type": "tiles",
+       "type": "buttons",
+       "style": "outline",
+       "label": "Interests",
        "items": [
-        {
-         "value": "CV",
-         "label": "Computer Vision"
-        },
-        {
-         "value": "ML",
-         "label": "Machine Learning"
-        },
-        {
-         "value": "RO",
-         "label": "Robotics"
-        },
-        {
-         "value": "SP",
-         "label": "Signal Processing"
-        },
-        {
-         "value": "XR",
-         "label": "Virtual / Mixed Reality"
-        }
+        [
+         "Computer vision",
+         "#research"
+        ],
+        [
+         "Machine learning",
+         "#research"
+        ],
+        [
+         "Robotics",
+         "#research"
+        ],
+        [
+         "Signal processing",
+         "#research"
+        ],
+        [
+         "Virtual and mixed reality",
+         "#research"
+        ]
        ]
       }
-     ],
-     "more": {
-      "text": "Explore my research",
-      "go": "research"
-     }
+     ]
     },
     {
      "type": "section",

@@ -89,7 +89,7 @@ site = {
  "footer": {"text": "© 2026 Esube Bekele. Last updated December 16, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
  "pages": [
   {"id": "home", "label": "Home", "blocks": [
-   {"type": "banner", "badge": "Welcome", "title": "Hi, I'm Esube.",
+   {"type": "banner", "frame": True, "photo": {"src": "portrait.jpg", "alt": "Portrait of Esube Bekele"}, "title": "Hi, I'm Esube.",
     "sub": "I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practise social skills.",
     "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 16, 2026**"],
     "byline": {"text": "How I got here: the **full journey**", "go": "cv"},
@@ -136,7 +136,7 @@ site = {
    {"type": "section", "title": "A bit more about me", "blocks": [
     {"type": "text", "text": "I do applied research in computer vision, machine learning and robotics, mainly video analytics, human-centric vision and medical imaging.\n\nI studied electrical engineering at Bahir Dar University, graduating with great distinction and ranked 3rd in the Faculty of Engineering, then joined Mekelle University as junior faculty before moving to Vanderbilt for graduate school. My PhD in Vanderbilt's Robotics and Autonomous Systems Lab was on robotic and virtual reality systems for autism and schizophrenia therapy; it led to several papers, three book chapters and a patent.\n\nAt Vanderbilt I served as vice president for academic affairs of the Graduate Student Council and as secretary of the Organization of Black Graduate and Professional Students.\n\nOn the side I took on Kaggle machine learning competitions, winning 3rd place for EEG-based grasp detection for robotic prostheses and reaching Competition Master rank. I also pitched a dexterous 6-DOF laparoscopic manipulator at the Tennessee TechVenture Challenge and was a regular at Hack Nashville. I've worked with most of the major machine learning frameworks; PyTorch is my favourite."}]},
    {"type": "section", "title": "Interests", "blocks": [
-    {"type": "tiles", "items": [{"value": "CV", "label": "Computer Vision"}, {"value": "ML", "label": "Machine Learning"}, {"value": "RO", "label": "Robotics"}, {"value": "SP", "label": "Signal Processing"}, {"value": "XR", "label": "Virtual / Mixed Reality"}]}]},
+    {"type": "buttons", "style": "outline", "label": "Interests", "items": [["Computer vision", "#research"], ["Machine learning", "#research"], ["Robotics", "#research"], ["Signal processing", "#research"], ["Virtual and mixed reality", "#research"]]}]},
    {"type": "section", "title": "Education", "blocks": [
     {"type": "facts", "rows": [["PhD", "Electrical Engineering and Computer Science, Vanderbilt University"], ["MS", "Electrical Engineering and Computer Science, Vanderbilt University, 2009"], ["BSc", "Electrical Engineering, Bahir Dar University, 2005"]]}]},
    {"type": "section", "title": "What I'm up to now", "blocks": [
@@ -249,8 +249,7 @@ site = {
  ]
 }
 MORE = {"Glimpses": ("See the full journey", "cv"), "Conference service": ("All service and leadership", "cv"), "The short version": ("Browse all publications", "publications"),
-        "Find me online": ("More ways to reach me", "contact"), "A bit more about me": ("Read the full CV", "cv"), "Interests": ("Explore my research", "research"),
-        "Education": ("See education and coursework", "cv"), "What I'm up to now": ("See what I've built", "projects")}
+        "Find me online": ("More ways to reach me", "contact"), "A bit more about me": ("Read the full CV", "cv"), "Education": ("See education and coursework", "cv"), "What I'm up to now": ("See what I've built", "projects")}
 for b in site["pages"][0]["blocks"]:
     if b.get("type") == "section" and b.get("title") in MORE: b["more"] = {"text": MORE[b["title"]][0], "go": MORE[b["title"]][1]}
 assert sum(1 for b in site["pages"][0]["blocks"] if b.get("more")) == len(MORE)
