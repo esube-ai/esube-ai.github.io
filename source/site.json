@@ -315,6 +315,7 @@
      "blocks": [
       {
        "type": "years",
+       "timeline": true,
        "items": [
         {
          "year": 2027,
@@ -1596,6 +1597,7 @@
      "blocks": [
       {
        "type": "years",
+       "timeline": true,
        "items": [
         {
          "year": 2027,
