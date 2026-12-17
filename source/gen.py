@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Writes site.json and SOURCES.md for esube.fyi from verified Phase 1 facts plus the owner's LinkedIn."""
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = "https://doi.org/"
+LI = "https://www.linkedin.com/in/esube"
+CVP = "https://esube.github.io/cv/cv"
+IQT1 = "https://www.iqt.org/library/text-extraction-via-optical-character-recognition"
+IQT2 = "https://www.iqt.org/library/solving-ais-bottlenecks---the-critical-role-of-physical-and-software-layers"
+IQT3 = "https://www.iqt.org/library/whats-next-world-models-and-their-importance-in-physical-ai"
+OA = "https://api.openalex.org/authors?search=Esubalew%20Bekele"
+NCF = "https://archive.cryptologicfoundation.org/community/conferences/convene/dec-2025-ai-agenda-speakers.html"
+MX = "https://medicalxpress.com/news/2013-03-humanoid-robot-children-autism.pdf"
+XB = "https://executivebiz.com/2024/07/esube-bekele-named-vice-president-of-technology-at-in-q-tel"
+RASL = "https://lab.vanderbilt.edu/rasl/past-research/vr-system-for-improving-social-skills-in-teenagers-with-autism"
+
+J, C, B, T, A, I = "Journal", "Conference", "Book chapter", "Thesis", "Abstract", "IQT article"
+P = [  # (year, kind, title, authors, venue, link)
+ (2026, I, "What's Next: World Models and Their Importance in Physical AI", "Esube Bekele, Natalie Golota, Kevin Schaeffer", "IQT Library, February 25, 2026", IQT3),
+ (2024, I, "Why AI Needs a New Digital Infrastructure", "Rita Waite, Esube Bekele, Abi Sivananthan", "IQT Library, December 12, 2024", "https://www.iqt.org/library/why-ai-infrastructure-needs-a-new-digital-infrastructure"),
+ (2021, I, "On Our Mind: MLOps", "Esube Bekele, Morgan Mahlock", "IQT Library, May 17, 2021", "https://www.iqt.org/library/on-our-mind-mlops"),
+ (2025, I, "Solving AI's Bottlenecks – The Critical Role of Physical and Software Layers", "Rita Waite, Esube Bekele, Abi Sivananthan", "IQT Library, January 9, 2025", IQT2),
+ (2021, I, "Text Extraction via Optical Character Recognition", "Esube Bekele, Rishi Ratan", "IQT Library, July 15, 2021", IQT1),
+ (2019, J, "Decoupling of spontaneous facial mimicry from emotion recognition in schizophrenia", "Torregrossa LJ, Bian D, Wade J, Adery LH, Ichinose M, Nichols H, Bekele E, Sarkar N, Park S", "Psychiatry Research 275:169-176", D + "10.1016/j.psychres.2019.03.035"),
+ (2019, C, "The Deeper, the Better: Analysis of Person Attributes Recognition", "Bekele E, Lawson W", "IEEE FG 2019, pp. 1-8", D + "10.1109/fg.2019.8756526"),
+ (2019, A, "Lost in Translation: Adequate Facial Mimicry Yields Incorrect Emotion Recognition in Schizophrenia", "Torregrossa L, Bian D, Wade J, Adery LH, Ichinose M, Nichols H, Bekele E, Sarkar N, Park S", "Schizophrenia Bulletin 45(Suppl 2):S299", D + "10.1093/schbul/sbz018.532"),
+ (2018, J, "The acceptability and feasibility of a novel virtual reality based social skills training game for schizophrenia: Preliminary findings", "Adery LH, Ichinose M, Torregrossa LJ, Wade J, Nichols H, Bekele E, Bian D, Gizdic A, Granholm E, Sarkar N, Park S", "Psychiatry Research 270:496-502", D + "10.1016/j.psychres.2018.10.014"),
+ (2018, J, "Extraction of Emotional Information via Visual Scanning Patterns: A Feasibility Study of Participants with Schizophrenia and Neurotypical Individuals", "Wade J, Nichols HS, Ichinose M, Bian D, Bekele E, Snodgress M, Amat AZ, Granholm E, Park S, Sarkar N", "ACM Transactions on Accessible Computing 11(4):1-20", D + "10.1145/3282434"),
+ (2018, C, "Implementing a Robust Explanatory Bias in a Person Re-identification Network", "Bekele E, Lawson WE, Horne Z, Khemlani S", "IEEE/CVF CVPR Workshops 2018", D + "10.1109/cvprw.2018.00291"),
+ (2017, J, "Design of a Virtual Reality System for Affect Analysis in Facial Expressions (VR-SAAFE); Application to Schizophrenia", "Bekele E, Bian D, Peterman J, Park S, Sarkar N", "IEEE Transactions on Neural Systems and Rehabilitation Engineering 25(6):739-749", D + "10.1109/tnsre.2016.2591556"),
+ (2017, J, "Human modeling for human–robot collaboration", "Hiatt LM, Narber C, Bekele E, Khemlani SS, Trafton JG", "International Journal of Robotics Research 36(5-7):580-596", D + "10.1177/0278364917690592"),
+ (2017, C, "Multi-attribute Residual Network (MAResNet) for Soft-Biometrics Recognition in Surveillance Scenarios", "Bekele E, Narber C, Lawson W", "IEEE FG 2017, pp. 386-393", D + "10.1109/fg.2017.55"),
+ (2017, C, "Finding Anomalies with Generative Adversarial Networks for a Patrolbot", "Lawson W, Bekele E, Sullivan K", "IEEE CVPR Workshops 2017, pp. 484-485", D + "10.1109/cvprw.2017.68"),
+ (2017, C, "EEG analysis of facial affect recognition process of individuals with ASD performance prediction leveraging social context", "Fan J, Bekele E, Warren Z, Sarkar N", "ACII Workshops and Demos 2017, pp. 38-43", D + "10.1109/aciiw.2017.8272583"),
+ (2017, B, "The impact of robots on children with autism spectrum disorder", "Zheng Z, Bekele E, Swanson A, Weitlauf A, Warren Z, Sarkar N", "In Autism Imaging and Devices, CRC Press", D + "10.1201/9781315371375-20"),
+ (2016, C, "Multimodal adaptive social interaction in virtual environment (MASI-VR) for children with Autism spectrum disorders (ASD)", "Bekele E, Wade J, Bian D, Fan J, Swanson A, Warren Z, Sarkar N", "IEEE Virtual Reality 2016, pp. 121-130", D + "10.1109/vr.2016.7504695"),
+ (2016, C, "Touch recognition and learning from demonstration (LfD) for collaborative human-robot firefighting teams", "Lawson W, Sullivan K, Narber C, Bekele E, Hiatt LM", "IEEE RO-MAN 2016, pp. 994-999", D + "10.1109/roman.2016.7745230"),
+ (2016, C, "Automated Surveillance from a Mobile Robot", "Lawson W, Sullivan K, Bekele E, Hiatt LM, Goring R, Trafton JG", "AAAI Fall Symposium technical report, 2016", "https://dblp.uni-trier.de/db/conf/aaaifs/aaaifs2016.html#LawsonSBHGT16"),
+ (2015, T, "Intelligent Systems for Autism Spectrum Disorders and Schizophrenia Intervention – Design, Development and User Studies", "Esube Tamirat Bekele", "Doctoral dissertation, Vanderbilt University", "https://ir.vanderbilt.edu/handle/1803/14764"),
+ (2015, J, "Can Robotic Interaction Improve Joint Attention Skills?", "Warren ZE, Zheng Z, Swanson AR, Bekele E, Zhang L, Crittendon JA, Weitlauf AS, Sarkar N", "Journal of Autism and Developmental Disorders 45(11):3726-3734", D + "10.1007/s10803-013-1918-4"),
+ (2015, J, "A Physiologically Informed Virtual Reality Based Social Communication System for Individuals with Autism", "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N", "Journal of Autism and Developmental Disorders 45(4):919-931", D + "10.1007/s10803-014-2240-5"),
+ (2015, J, "Complexities of emotional responses to social and non-social affective stimuli in schizophrenia", "Peterman JS, Bekele E, Bian D, Sarkar N, Park S", "Frontiers in Psychology 6:320", D + "10.3389/fpsyg.2015.00320"),
+ (2015, C, "Design and implementation of an instrumented cane for gait recognition", "Wade J, Beccani M, Myszka A, Bekele E, Valdastri P, Flemming P, de Riesthal M, Withrow T, Sarkar N", "IEEE ICRA 2015, pp. 5904-5909", D + "10.1109/icra.2015.7140026"),
+ (2014, J, "Pilot clinical application of an adaptive robotic system for young children with autism", "Bekele E, Crittendon JA, Swanson A, Sarkar N, Warren ZE", "Autism 18(5):598-608", D + "10.1177/1362361313479454"),
+ (2014, J, "Assessing the Utility of a Virtual Environment for Enhancing Facial Affect Recognition in Adolescents with Autism", "Bekele E, Crittendon J, Zheng Z, Swanson A, Weitlauf A, Warren Z, Sarkar N", "Journal of Autism and Developmental Disorders 44(7):1641-1650", D + "10.1007/s10803-014-2035-8"),
+ (2014, C, "Responses during Facial Emotional Expression Recognition Tasks Using Virtual Reality and Static IAPS Pictures for Adults with Schizophrenia", "Bekele E, Bian D, Zheng Z, Peterman J, Park S, Sarkar N", "Lecture Notes in Computer Science, pp. 225-235", D + "10.1007/978-3-319-07464-1_21"),
+ (2014, C, "Multimodal Interfaces and Sensory Fusion in VR for Social Interactions", "Bekele E, Wade J, Bian D, Zhang L, Zheng Z, Swanson A, Sarkar M, Warren Z, Sarkar N", "Lecture Notes in Computer Science, pp. 14-24", D + "10.1007/978-3-319-07458-0_2"),
+ (2014, B, "Psychophysiological Feedback for Adaptive Human–Robot Interaction (HRI)", "Bekele E, Sarkar N", "In Advances in Physiological Computing, Springer, pp. 141-167", D + "10.1007/978-1-4471-6392-3_7"),
+ (2014, B, "Adaptive virtual reality and its application in autism therapy", "Bekele E, Lahiri U, Welch KC, Sarkar N", "In Virtual Reality: Technologies, Medical Applications and Challenges, Nova Science Publishers", "http://repository.iitgn.ac.in/handle/123456789/2384"),
+ (2013, J, "Design of a Virtual Reality Based Adaptive Response Technology for Children With Autism", "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N", "IEEE Transactions on Neural Systems and Rehabilitation Engineering 21(1):55-64", D + "10.1109/tnsre.2012.2218618"),
+ (2013, J, "A Step Towards Developing Adaptive Robot-Mediated Intervention Architecture (ARIA) for Children With Autism", "Bekele ET, Lahiri U, Swanson AR, Crittendon JA, Warren ZE, Sarkar N", "IEEE Transactions on Neural Systems and Rehabilitation Engineering 21(2):289-299", D + "10.1109/TNSRE.2012.2230188"),
+ (2013, J, "Understanding How Adolescents with Autism Respond to Facial Expressions in Virtual Reality Environments", "Bekele E, Zheng Z, Swanson A, Crittendon J, Warren Z, Sarkar N", "IEEE Transactions on Visualization and Computer Graphics 19(4):711-720", D + "10.1109/tvcg.2013.42"),
+ (2013, C, "A Novel Virtual Reality Driving Environment for Autism Intervention", "Bian D, Wade JW, Zhang L, Bekele E, Swanson A, Crittendon JA, Sarkar M, Warren Z, Sarkar N", "Lecture Notes in Computer Science, pp. 474-483", D + "10.1007/978-3-642-39191-0_52"),
+ (2013, C, "Virtual Reality-Based Facial Expressions Understanding for Teenagers with Autism", "Bekele E, Zheng Z, Swanson A, Davidson J, Warren Z, Sarkar N", "Lecture Notes in Computer Science, pp. 454-463", D + "10.1007/978-3-642-39191-0_50"),
+ (2013, C, "A Step towards Adaptive Multimodal Virtual Social Interaction Platform for Children with Autism", "Bekele E, Young M, Zheng Z, Zhang L, Swanson A, Johnston R, Davidson J, Warren Z, Sarkar N", "Lecture Notes in Computer Science, pp. 464-473", D + "10.1007/978-3-642-39191-0_51"),
+ (2013, C, "Gesture Recognition Using Commodity RGB-D Sensor for Imitation Learning Platform for Children with Autism", "Bekele E, Bumpus J, Das S, Crittendon J, Warren Z, Sarkar N", "Communications in Computer and Information Science, pp. 197-201", D + "10.1007/978-3-642-39473-7_40"),
+ (2013, C, "Impact of robot-mediated interaction system on joint attention skills for children with autism", "Zheng Z, Zhang L, Bekele E, Swanson A, Crittendon JA, Warren Z, Sarkar N", "IEEE ICORR 2013, pp. 1-8", D + "10.1109/icorr.2013.6650408"),
+ (2012, C, "Design of a novel virtual reality-based autism intervention system for facial emotional expressions identification", "Bekele E, Zheng Z, Lahiri U, Swanson A, Davidson J, Warren Z, Sarkar N", "ICDVRAT 2012, Laval, France", "https://oneswitch.org.uk/OS-REPOSITORY/MUSEUM/VARIOUS/VR/ICDArchive2021/2012/P/2012_SP03_Bekele_etal.pdf"),
+ (2011, C, "Design of a Virtual Reality Based Adaptive Response Technology for Children with Autism Spectrum Disorder", "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N", "Lecture Notes in Computer Science, pp. 165-174", D + "10.1007/978-3-642-24600-5_20"),
+ (2011, C, "Development of a novel robot-mediated adaptive response system for joint attention task for children with autism", "Bekele E, Lahiri U, Davidson J, Warren Z, Sarkar N", "IEEE RO-MAN 2011, pp. 276-281", D + "10.1109/roman.2011.6005270"),
+ (2009, T, "Object detection and localization using approximate nearest neighbor search: random tree implementation", "Esubalew Tamirat Bekele", "Master's thesis, Vanderbilt University", "https://ir.vanderbilt.edu/handle/1803/11751"),
+]
+P += [
+ (2017, C, "Learning by Generating Mental Imagery from Limited Labeled Dataset", "Bekele E, Lawson W", "NIPS 2017", ""),
+ (2010, C, "Dense Stereo Vision on GPU", "Bekele E, Peters R", "GPU Technology Conference (GTC) 2010", ""),
+]
+n = lambda k: sum(1 for p in P if p[1] == k)
+assert (n(J), n(C), n(B), n(T), n(A), n(I)) == (13, 21, 3, 2, 1, 5), (n(J), n(C), n(B), n(T), n(A), n(I))
+pubs = sorted([dict({"year": y, "kind": k, "title": t, "authors": a, "venue": v}, **({"href": l} if l else {"note": "Listed on my CV; no publisher page to link."})) for y, k, t, a, v, l in P], key=lambda d: -d["year"])
+def L(title): return next(p[5] for p in P if p[2].startswith(title))
+
+ICLR = [("2024", "5th Workshop on practical ML for limited/low resource settings (PML4LRS)", "https://iclr.cc/virtual/2024/workshop/20580"),
+        ("2023", "4th Workshop on practical ML for Developing Countries", "https://iclr.cc/virtual/2023/workshop/12842"),
+        ("2022", "3rd Workshop on practical ML for Developing Countries", "https://iclr.cc/virtual/2022/workshop/4561"),
+        ("2021", "2nd Workshop on Practical ML for Developing Countries", "https://www.iclr.cc/virtual/2021/workshop/2121"),
+        ("2020", "Practical ML for Developing Countries: learning under limited/low resource scenarios", "https://iclr.cc/virtual/2020/workshop/1309")]
+
+PROFILES = [["LinkedIn", LI], ["Google Scholar", "https://scholar.google.com/citations?user=XzrEiFUAAAAJ&hl=en"], ["GitHub", "https://github.com/esube"],
+            ["ORCID", "https://orcid.org/0000-0002-3306-4583"], ["ResearchGate", "https://www.researchgate.net/profile/Esube_Bekele"],
+            ["Academic Tree", "https://www.academictree.org/etree/tree.php?pid=765276"], ["Publons", "https://publons.com/author/1521761/esube-bekele"]]
+
+site = {
+ "title": "Esube Bekele",
+ "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
+ "description": "Personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel): research, publications, projects and career.",
+ "author": "Esube Bekele", "lang": "en", "site_url": "https://esube.fyi/", "host_subdomain_regex": "", "indexable": True, "skin": "light",
+ "colours": {"primary": "#0f4c81", "second": "#3b1f6e", "third": "#0f8a6c"},
+ "brand": {"word": "Esube", "accent_word": "Bekele", "tagline": "Applied AI · Computer Vision", "nav": "Esube Bekele", "mark_domain": "person"},
+ "footer": {"text": "© 2026 Esube Bekele. Last updated December 16, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
+ "pages": [
+  {"id": "home", "label": "Home", "blocks": [
+   {"type": "banner", "badge": "Welcome", "title": "Hi, I'm Esube.",
+    "sub": "I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practise social skills.",
+    "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 16, 2026**"],
+    "byline": {"text": "How I got here: the **full journey**", "go": "cv"},
+    "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]},
+   {"type": "ticker", "label": "Highlights", "items": ["Now: VP of Technology at IQT", "Thinking about world models and physical AI", "40 papers on robots, virtual reality and computer vision", "Five ICLR workshops on practical ML for developing countries", "Area Chair at CVPR 2026", "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021", "From Bahir Dar to Mekelle to Nashville to Washington, D.C."]},
+   {"type": "buttons", "label": "Start here", "items": [["Say hello", "#contact"], ["See what I've built", "#projects"], ["Read my papers", "#publications"]]},
+   {"type": "section", "title": "Glimpses", "cap": "A few moments from the journey. Tap a card and I'll tell you more.", "blocks": [
+    {"type": "cards", "layout": "rail", "items": [
+     {"kicker": "IQT · 2026", "title": "World models and physical AI", "text": "My latest piece for the IQT Library, written with Natalie Golota and Kevin Schaeffer.",
+      "sheet": {"text": "\"What's Next: World Models and Their Importance in Physical AI\", published in the IQT Library on February 25, 2026.", "facts": [["Authors", "Esube Bekele, Natalie Golota, Kevin Schaeffer"], ["Published", "February 25, 2026"]], "links": [["Read at IQT", IQT3]]}},
+     {"kicker": "Vanderbilt · 2013", "title": "ARIA: robot-mediated autism intervention", "text": "A humanoid robot that adapts as it works on joint attention with young children with autism.",
+      "sheet": {"text": "ARIA (Adaptive Robot-Mediated Intervention Architecture) was built in Vanderbilt's Robotics and Autonomous Systems Lab. The system and its pilot studies are described in the papers linked here.", "facts": [["Venue", "IEEE Transactions on Neural Systems and Rehabilitation Engineering, 2013"]], "links": [["ARIA paper", L("A Step Towards Developing")], ["Pilot clinical application", L("Pilot clinical application")], ["News story, March 2013", MX]]}},
+     {"kicker": "NRL · 2017 to 2019", "title": "Helping robots recognise people", "text": "Deep networks that pick out person attributes and re-identify people in surveillance settings.",
+      "sheet": {"text": "Work from my fellowship at the U.S. Naval Research Laboratory with Wallace Lawson and colleagues.", "links": [["MAResNet, FG 2017", L("Multi-attribute Residual")], ["Explanatory bias, CVPR Workshops 2018", L("Implementing a Robust")], ["The Deeper, the Better, FG 2019", L("The Deeper")]]}},
+     {"kicker": "Service · 2020 to 2024", "title": "Practical ML for developing countries", "figure": ["5", "ICLR workshops"], "text": "A workshop series I help organise on machine learning when data and compute are scarce.", "go": "cv"},
+     {"kicker": "Dec 2025", "title": "Moderating the Agentic AI Startup Panel", "text": "At the National Cryptologic Foundation's AI Convening to ACT.", "sheet": {"text": "I moderated the Agentic AI Startup Panel at the National Cryptologic Foundation's AI Convening to ACT in December 2025.", "links": [["Agenda", NCF]]}},
+     {"kicker": "2026", "title": "Area Chair at CVPR 2026", "text": "On the program committee of the IEEE/CVF Conference on Computer Vision and Pattern Recognition.", "href": "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"},
+     {"kicker": "2020 and 2021", "title": "Helping run ICLR and ICCV", "text": "Logistics Chair for ICLR 2020 and Virtual Experience Chair for ICCV 2021.", "sheet": {"text": "I served on the organising committees of two major conferences: as a Logistics Chair for ICLR 2020 and as Virtual Experience Chair for ICCV 2021.", "links": [["ICLR 2020 committees", "https://iclr.cc/Conferences/2020/Committees"], ["ICCV 2021 organisers", "https://iccv2021.thecvf.com/organizers"]]}},
+     {"kicker": "2015 to 2019", "title": "NRC fellowship at the Naval Research Laboratory", "text": "A National Research Council postdoctoral fellowship in Washington, D.C.", "go": "cv"},
+     {"kicker": "2015", "title": "3rd place on Kaggle", "text": "Grasp-and-Lift EEG Detection, and Competition Master rank.", "go": "cv"},
+     {"kicker": "2015", "title": "A patent on gait monitoring", "text": "Walking Aid System and Method of Gait Monitoring, from the instrumented cane project.", "sheet": {"text": "Patent: Walking Aid System and Method of Gait Monitoring, with N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani. The related paper is linked here.", "links": [["Instrumented cane paper, ICRA 2015", L("Design and implementation of an instrumented")]]}},
+     {"kicker": "2013", "title": "IEEE VR Doctoral Consortium", "text": "Selected for the Doctoral Consortium at the IEEE Virtual Reality Conference.", "go": "cv"}]}]},
+   {"type": "section", "title": "Conference service", "cap": "My papers have appeared at CVPR Workshops, IEEE FG, ICRA, IEEE VR, RO-MAN, ICORR, ACII, the AAAI Fall Symposium, NIPS and GTC. Here is where I've given back.", "blocks": [
+    {"type": "cards", "swipe_on_phones": False, "items": [
+     {"kicker": "2026", "title": "Area Chair, CVPR 2026", "meta": "CVPR · program committee", "text": "Area chair for the IEEE/CVF Conference on Computer Vision and Pattern Recognition.", "href": "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"},
+     {"kicker": "Dec 2025", "title": "Panel moderator, AI Convening to ACT", "meta": "National Cryptologic Foundation", "text": "Moderated the Agentic AI Startup Panel.", "href": NCF},
+     {"kicker": "2021", "title": "Virtual Experience Chair, ICCV 2021", "meta": "ICCV · organising committee", "text": "Helped shape the virtual experience for the International Conference on Computer Vision.", "href": "https://iccv2021.thecvf.com/organizers"},
+     {"kicker": "2020", "title": "Logistics Chair, ICLR 2020", "meta": "ICLR · organising committee", "text": "Co-chaired logistics with Timnit Gebru for the Eighth International Conference on Learning Representations.",
+      "sheet": {"text": "ICLR 2020 was planned for Addis Ababa and became the conference's first fully virtual edition. Timnit Gebru and I served as Logistics Chairs.", "links": [["ICLR 2020 committees", "https://iclr.cc/Conferences/2020/Committees"], ["Gone virtual: lessons from ICLR 2020", "https://iclr-conf.medium.com/gone-virtual-lessons-from-iclr2020-1743ce6164a3"]]}},
+     {"kicker": "2020 to 2024", "title": "Organiser, ICLR Practical ML workshops", "meta": "ICLR · five editions", "text": "Practical ML for Developing Countries, later Practical ML for limited/low resource settings (PML4LRS).",
+      "sheet": {"text": "I co-organised all five editions of this ICLR workshop series.", "facts": [[y, t, u] for y, t, u in ICLR]}},
+     {"kicker": "2020", "title": "Program Committee, NeurIPS Competition Track", "meta": "NeurIPS 2020", "text": "Reviewed and helped select competition proposals.", "href": "https://neurips.cc/Conferences/2020/CompetitionTrack"},
+     {"kicker": "2018 to 2020", "title": "Reviewer, NeurIPS", "meta": "NeurIPS 2018, 2019, 2020", "text": "Reviewer for three editions, and meta-reviewer in 2018.",
+      "sheet": {"text": "Reviewer lists published by the conference.", "links": [["2018 reviewers", "https://neurips.cc/Conferences/2018/Reviewers"], ["2019 reviewers", "https://neurips.cc/Conferences/2019/Reviewers"], ["2020 reviewers", "https://neurips.cc/Conferences/2020/ProgramCommittee"]]}},
+     {"kicker": "2018 and 2019", "title": "Black in AI", "meta": "Workshops at NeurIPS", "text": "Workshop Co-Chair and program committee member in 2018; organiser in 2019.",
+      "sheet": {"text": "I co-chaired the 2018 Black in AI workshop in Montreal and was an organiser of the 2019 workshop in Vancouver.", "links": [["2018 workshop", "https://www.blackinai.org/event/2018-black-in-ai-workshop"], ["NeurIPS 2019 diversity brochure", "https://media.neurips.cc/Conferences/NeurIPS2019/DiversityBrochure2019.pdf"]]}},
+     {"kicker": "Journal", "title": "Associate Editor-in-Chief, Pattern Recognition", "meta": "Editorial board · Elsevier", "text": "Editorial leadership for the Pattern Recognition journal."},
+     {"kicker": "2013", "title": "Doctoral Consortium, IEEE VR", "meta": "IEEE Virtual Reality", "text": "Took part in the Doctoral Consortium as a PhD student."}]}]},
+   {"type": "section", "title": "The short version", "cap": "Counted on December 16, 2026.", "blocks": [
+    {"type": "tiles", "items": [{"value": "40", "label": "papers, chapters and theses"}, {"value": "13", "label": "journal articles"}, {"value": "21", "label": "conference papers"}, {"value": "5", "label": "ICLR workshops co-organised"}]}]},
+
+   {"type": "section", "title": "Find me online", "blocks": [
+    {"type": "buttons", "label": "Profiles", "me": True, "items": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]}]},
+   {"type": "section", "title": "A bit more about me", "blocks": [
+    {"type": "text", "text": "I do applied research in computer vision, machine learning and robotics, mainly video analytics, human-centric vision and medical imaging.\n\nI studied electrical engineering at Bahir Dar University, graduating with great distinction and ranked 3rd in the Faculty of Engineering, then joined Mekelle University as junior faculty before moving to Vanderbilt for graduate school. My PhD in Vanderbilt's Robotics and Autonomous Systems Lab was on robotic and virtual reality systems for autism and schizophrenia therapy; it led to several papers, three book chapters and a patent.\n\nAt Vanderbilt I served as vice president for academic affairs of the Graduate Student Council and as secretary of the Organization of Black Graduate and Professional Students.\n\nOn the side I took on Kaggle machine learning competitions, winning 3rd place for EEG-based grasp detection for robotic prostheses and reaching Competition Master rank. I also pitched a dexterous 6-DOF laparoscopic manipulator at the Tennessee TechVenture Challenge and was a regular at Hack Nashville. I've worked with most of the major machine learning frameworks; PyTorch is my favourite."}]},
+   {"type": "section", "title": "Interests", "blocks": [
+    {"type": "tiles", "items": [{"value": "CV", "label": "Computer Vision"}, {"value": "ML", "label": "Machine Learning"}, {"value": "RO", "label": "Robotics"}, {"value": "SP", "label": "Signal Processing"}, {"value": "XR", "label": "Virtual / Mixed Reality"}]}]},
+   {"type": "section", "title": "Education", "blocks": [
+    {"type": "facts", "rows": [["PhD", "Electrical Engineering and Computer Science, Vanderbilt University"], ["MS", "Electrical Engineering and Computer Science, Vanderbilt University, 2009"], ["BSc", "Electrical Engineering, Bahir Dar University, 2005"]]}]},
+   {"type": "section", "title": "What I'm up to now", "blocks": [
+    {"type": "rows", "items": [
+     {"title": "Leading technology at IQT", "text": "Applied AI, generative AI, computer vision and whatever comes next.", "go": "cv"},
+     {"title": "Writing about where AI is heading", "text": "Recent IQT pieces on world models, physical AI and the layers underneath it all.", "go": "publications"}]}]}
+  ]},
+  {"id": "research", "label": "Research", "blocks": [
+   {"type": "section", "title": "What I've explored", "cap": "Computer vision, machine learning, robotics, signal processing, and virtual and mixed reality.", "blocks": [
+    {"type": "text", "text": "My research has always circled one question: how can machines understand people well enough to actually help them? At Vanderbilt that meant robots and virtual worlds for autism and schizophrenia. At the Naval Research Laboratory it meant perception for robots that work alongside people. Since 2019 I've taken that curiosity to IQT. Tap any card to see the papers behind it."},
+    {"type": "cards", "swipe_on_phones": False, "items": [
+     {"kicker": "Vanderbilt · 2010 to 2015", "title": "Robots for autism intervention", "meta": "Human-robot interaction", "text": "Adaptive robot-mediated systems for teaching joint attention to young children with autism.",
+      "sheet": {"text": "As a research assistant I developed and tested robot-mediated assistive technology for children with autism. Selected papers:", "links": [["ARIA, IEEE TNSRE 2013", L("A Step Towards Developing")], ["Can Robotic Interaction Improve Joint Attention Skills?", L("Can Robotic Interaction")], ["Pilot clinical application, Autism 2014", L("Pilot clinical application")], ["RO-MAN 2011", L("Development of a novel robot-mediated")]]}},
+     {"kicker": "Vanderbilt · 2010 to 2015", "title": "Virtual reality for social skills", "meta": "VR · affective computing", "text": "VR environments that adapt to gaze, physiology and performance while teenagers with autism practise reading facial expressions.",
+      "sheet": {"text": "I developed and tested virtual reality based assistive technology for children and adolescents with autism. Selected papers:", "links": [["Facial expressions in VR, IEEE TVCG 2013", L("Understanding How Adolescents")], ["Facial affect recognition, JADD 2014", L("Assessing the Utility")], ["MASI-VR, IEEE VR 2016", L("Multimodal adaptive social")], ["Lab project page", RASL]]}},
+     {"kicker": "Vanderbilt · 2014 to 2019", "title": "Affect analysis in schizophrenia", "meta": "VR · clinical studies", "text": "A VR system for studying how adults with schizophrenia process facial emotion, built with Sohee Park's group.",
+      "sheet": {"text": "Selected papers:", "links": [["VR-SAAFE, IEEE TNSRE 2017", L("Design of a Virtual Reality System for Affect")], ["Frontiers in Psychology 2015", L("Complexities of emotional")], ["Psychiatry Research 2018", L("The acceptability and feasibility")], ["Psychiatry Research 2019", L("Decoupling of spontaneous")]]}},
+     {"kicker": "NRL · 2016 to 2019", "title": "Perception for people and robots", "meta": "Computer vision · deep learning", "text": "Person attribute recognition, person re-identification and anomaly detection, and models of people for human-robot teams.",
+      "sheet": {"text": "As a postdoctoral fellow under the National Research Council Research Associateship Program at the U.S. Naval Research Laboratory. Selected papers:", "links": [["MAResNet, FG 2017", L("Multi-attribute Residual")], ["Anomalies with GANs for a Patrolbot, CVPR Workshops 2017", L("Finding Anomalies")], ["Explanatory bias in person re-identification, CVPR Workshops 2018", L("Implementing a Robust")], ["Human modeling for human-robot collaboration, IJRR 2017", L("Human modeling")]]}},
+     {"kicker": "IQT · 2019 to now", "title": "Applied and generative AI", "meta": "Technology and investment", "text": "Applied AI, generative AI and computer vision at the intersection of venture capital, technology and national security.",
+      "sheet": {"text": "IQT Library articles:", "links": [["World models and physical AI, 2026", IQT3], ["Solving AI's bottlenecks, 2025", IQT2], ["Why AI needs a new digital infrastructure, 2024", "https://www.iqt.org/library/why-ai-infrastructure-needs-a-new-digital-infrastructure"], ["On our mind: MLOps, 2021", "https://www.iqt.org/library/on-our-mind-mlops"], ["Text extraction via OCR, 2021", IQT1]]}}]}]}
+  ]},
+  {"id": "publications", "label": "Publications", "blocks": [
+   {"type": "section", "title": "Papers and writing", "cap": "40 scholarly pieces from 2009 to 2019, plus five IQT articles. Search for anything, then tap a row for the authors, the venue and a link.", "blocks": [
+    {"type": "text", "text": "OpenAlex counted **1,749 citations** and an **h-index of 21** for this record on December 16, 2026 ([OpenAlex](%s)). Other indexes count differently; my [Google Scholar profile](https://scholar.google.com/citations?user=XzrEiFUAAAAJ&hl=en) has the live figures." % OA},
+    {"type": "pubs", "items": pubs}]}
+  ]},
+  {"id": "projects", "label": "Projects", "blocks": [
+   {"type": "section", "title": "Things I've built", "cap": "Systems I built or helped build, newest first. Tap a card to see the paper or project page.", "blocks": [
+    {"type": "cards", "swipe_on_phones": False, "items": [
+     {"kicker": "2017", "title": "MAResNet", "meta": "NRL · deep learning", "text": "A multi-attribute residual network for soft-biometrics recognition in surveillance scenarios.", "href": L("Multi-attribute Residual")},
+     {"kicker": "2017", "title": "Anomaly detection for a patrol robot", "meta": "NRL · generative models", "text": "Finding anomalies with generative adversarial networks for a Patrolbot.", "href": L("Finding Anomalies")},
+     {"kicker": "2014 to 2016", "title": "Touch recognition for a firefighting robot", "meta": "NRL · human-robot teams", "text": "As a summer intern I developed a touch recognition system using force sensors and a 3D gesture camera, with NRL's Octavia robot as the platform.", "href": L("Touch recognition")},
+     {"kicker": "2016", "title": "MASI-VR", "meta": "Vanderbilt · virtual reality", "text": "Multimodal adaptive social interaction in a virtual environment for children with autism spectrum disorders.", "href": L("Multimodal adaptive social")},
+     {"kicker": "2016", "title": "VR-SAAFE", "meta": "Vanderbilt · virtual reality", "text": "A virtual reality system for affect analysis in facial expressions, applied to schizophrenia.", "href": L("Design of a Virtual Reality System for Affect")},
+     {"kicker": "2015", "title": "Instrumented cane", "meta": "Vanderbilt · sensing", "text": "Design and implementation of an instrumented cane for gait recognition.", "href": L("Design and implementation of an instrumented")},
+     {"kicker": "2013", "title": "ARIA", "meta": "Vanderbilt · robotics", "text": "Adaptive Robot-Mediated Intervention Architecture for children with autism.", "sheet": {"text": "A humanoid robot system for joint attention training, developed in the Robotics and Autonomous Systems Lab.", "links": [["Paper", L("A Step Towards Developing")], ["News story, March 2013", MX]]}},
+     {"kicker": "2013", "title": "VR system for social skills in teenagers with autism", "meta": "Vanderbilt · virtual reality", "text": "A VR platform for facial expression understanding and social interaction.", "sheet": {"text": "Listed as a past research project of Vanderbilt's Robotics and Autonomous Systems Lab.", "links": [["Lab project page", RASL], ["IEEE TVCG paper", L("Understanding How Adolescents")]]}},
+     {"kicker": "2009 to 2010", "title": "Vision and path planning for material handling", "meta": "Universal Robotics · part-time", "text": "Vision and robot path planning algorithms for automated material handling, including a GPU port of the path planner."}]}]}
+  ]},
+  {"id": "cv", "label": "CV", "blocks": [
+   {"type": "section", "title": "Where I've been", "cap": "From teaching in Mekelle to leading technology at IQT.", "blocks": [
+    {"type": "timeline", "items": [
+     {"when": "Apr 2024 to present", "title": "Vice President of Technology, IQT (In-Q-Tel)", "text": "Alexandria, Virginia. Leading core technology areas of applied AI, generative AI, computer vision and related topics."},
+     {"when": "Apr 2022 to Apr 2024", "title": "Senior Technology Architect, IQT (In-Q-Tel)", "text": "Investing and innovating at the intersection of venture capital, technology and national security."},
+     {"when": "Apr 2021 to May 2022", "title": "Technology Architect, IQT (In-Q-Tel)", "text": "Arlington, Virginia."},
+     {"when": "Apr 2019 to Apr 2021", "title": "Member of Technical Staff, Computer Vision, IQT (In-Q-Tel)", "text": "Arlington, Virginia."},
+     {"when": "Dec 2015 to Mar 2019", "title": "National Research Council Fellow, U.S. Naval Research Laboratory", "text": "Washington, D.C. Postdoctoral research fellow under the NRC Research Associateship Program, at the laboratory from January 2016. Machine learning and computer vision with Greg Trafton and Wallace Lawson."},
+     {"when": "Aug 2010 to Dec 2015", "title": "Research Assistant, Vanderbilt University", "text": "Nashville. Developed and tested robot-mediated and virtual reality based assistive technology for children with autism; supervised undergraduate and high school interns. Robotics, VR/AR, signal processing and machine learning with Nilanjan Sarkar."},
+     {"when": "Jun to Aug 2014", "title": "Summer Research Intern, U.S. Naval Research Laboratory", "text": "Naval Research Enterprise Internship Program, with Greg Trafton and Wallace Lawson. Touch recognition for a robotic firefighter, using the Octavia robot as a platform."},
+     {"when": "Jun 2009 to Aug 2010", "title": "Engineering Intern (Computer Vision Engineer), Universal Robotics Inc.", "text": "Part-time. Vision and robot path planning for automated material handling; particle-filter object tracking and feature-based object recognition."},
+     {"when": "Aug 2007 to Aug 2010", "title": "Teaching Assistant, Vanderbilt University", "text": "Led labs for embedded systems, microcontrollers, image processing and computer vision classes, alongside computer vision and machine learning research with Alan Peters."},
+     {"when": "Aug 2005 to Aug 2007", "title": "Assistant Lecturer, Mekelle University", "text": "Taught undergraduate courses and supervised senior projects; Faculty Officer of the Practicum office of the Faculty of Engineering."}]}]},
+   {"type": "section", "title": "Education", "blocks": [
+    {"type": "facts", "rows": [
+     ["PhD", "Electrical Engineering and Computer Science, Vanderbilt University. Dissertation issued December 2015", "https://ir.vanderbilt.edu/handle/1803/14764"],
+     ["MS", "Electrical Engineering and Computer Science, Vanderbilt University, 2009", "https://ir.vanderbilt.edu/handle/1803/11751"],
+     ["BS", "Electrical Engineering with Great Distinction, Bahir Dar University, Sep 2000 to Jul 2005"]]}]},
+   {"type": "section", "title": "Teaching", "cap": "Teaching assistant at Vanderbilt University.", "blocks": [
+    {"type": "facts", "rows": [["EECE 253", "Image Processing, Fall 2007"], ["EECE 270", "Microcontrollers, through Spring 2010"], ["EECE 276", "Embedded Systems, through Spring 2010"]]}]},
+   {"type": "section", "title": "Graduate coursework", "cap": "Vanderbilt University.", "blocks": [
+    {"type": "facts", "rows": [
+     ["Fall 2012", "Special Topics: Medical Image Processing in VR, EECE 395, B. Landman"], ["Spring 2012", "Machine Learning, CS 362, D. Fisher"],
+     ["Fall 2011", "Special Topics: Cyber Physical Systems, EECE 395, G. Karsai"], ["Spring 2011", "Foundations of Medical Imaging, BME 258, B. Welch"],
+     ["Fall 2010", "Intelligent Systems and Robotics, EECE 356, K. Kawamura"], ["Spring 2010", "Intermediate Software Design, CS 251, D. Schmidt"],
+     ["Spring 2010", "Algorithms, CS 250, J. Spinrad"], ["Spring 2009", "Detection and Estimation Theory, EECE 362, M. Wilkes"],
+     ["Fall 2008", "Digital Systems Architecture, EECE 343, W. Robinson"], ["Fall 2008", "Computer Vision, EECE 254, A. Peters"],
+     ["Fall 2007", "Advanced Artificial Intelligence, CS 360, G. Biswas"], ["Fall 2007", "Intro. to Robotics, EECE/ME 271, G. Cook"]]}]},
+   {"type": "section", "title": "Skills", "blocks": [
+    {"type": "facts", "rows": [
+     ["Research areas", "Computer Vision, Machine Learning, AI, Robotics, HCI/HRI, VR/MR, Signal Processing"],
+     ["Languages", "Python, C, C++, Java, JS, Matlab, Mathematica, HTML5, CSS, Lisp, LaTeX"],
+     ["Frameworks", "PyTorch (favourite), TensorFlow, Caffe, Keras, NumPy, Pandas, SciPy, OpenCV, Simulink, Hugo, Jekyll, Maya, Unity3D"],
+     ["Systems", "Linux, OS X, Windows"], ["Spoken languages", "English (fluent), Amharic (native)"]]}]},
+   {"type": "section", "title": "Giving back and speaking", "blocks": [
+    {"type": "timeline", "items": [{"when": "Dec 2025", "title": "Moderator, Agentic AI Startup Panel", "text": "National Cryptologic Foundation, AI Convening to ACT. [Agenda](%s)" % NCF}] +
+      [{"when": y, "title": "Organiser, ICLR workshop", "text": "%s. [ICLR page](%s)" % (t, u)} for y, t, u in ICLR]}]},
+   {"type": "section", "title": "Patent, fellowships and honours", "blocks": [
+    {"type": "facts", "rows": [
+     ["2015 to 2019", "National Research Council Research Associateship Program fellowship, U.S. Naval Research Laboratory"],
+     ["2015", "Patent: Walking Aid System and Method of Gait Monitoring, with N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani"],
+     ["2015", "3rd place and Competition Master rank, Kaggle, Grasp-and-Lift EEG Detection"],
+     ["2015", "Tennessee TechVenture Challenge, pitch of a 6-DOF laparoscopic tool"],
+     ["2014", "Naval Research Enterprise Internship Program (NREIP)"],
+     ["2013", "Doctoral Consortium, IEEE Virtual Reality Conference"],
+     ["2005", "Great Distinction, ranked 3rd in the Faculty of Engineering, Bahir Dar University"]]}]},
+   {"type": "section", "title": "Community and leadership", "blocks": [
+    {"type": "facts", "rows": [
+     ["2026", "Area Chair, CVPR 2026", "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"],
+     ["Journal", "Associate Editor-in-Chief, Pattern Recognition"],
+     ["2021", "Virtual Experience Chair, ICCV 2021", "https://iccv2021.thecvf.com/organizers"],
+     ["2020", "Logistics Chair, ICLR 2020", "https://iclr.cc/Conferences/2020/Committees"],
+     ["2020", "Program Committee, NeurIPS 2020 Competition Track", "https://neurips.cc/Conferences/2020/CompetitionTrack"],
+     ["2020 to 2024", "Organiser, ICLR Practical ML workshops (five editions)"],
+     ["2018 to 2020", "Reviewer, NeurIPS (meta-reviewer in 2018)"],
+     ["2019", "Organiser, Black in AI workshop at NeurIPS"],
+     ["2018", "Workshop Co-Chair and program committee, Black in AI", "https://www.blackinai.org/event/2018-black-in-ai-workshop"],
+     ["Vanderbilt", "Vice President for Academic Affairs, Graduate Student Council"],
+     ["Vanderbilt", "Secretary, Organization of Black Graduate and Professional Students"]]}]},
+   {"type": "section", "title": "In the news", "blocks": [
+    {"type": "list", "items": [
+     {"title": "News story on the ARIA humanoid robot project", "meta": "Medical Xpress · Mar 2013", "href": MX}]}]}
+  ]},
+  {"id": "contact", "label": "Contact", "blocks": [
+   {"type": "profile", "role": "Say hello", "name": "Esube Bekele", "position": "Vice President of Technology, IQT (In-Q-Tel). Alexandria, Virginia.",
+    "rows": [["Focus", "Applied AI, generative AI, computer vision"], ["Earlier", "NRC fellow, U.S. Naval Research Laboratory; PhD, Vanderbilt University"], ["ORCID", "0000-0002-3306-4583", "https://orcid.org/0000-0002-3306-4583"]],
+    "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]],
+    "text": "I'm always glad to talk about applied AI, computer vision, or machine learning for low-resource settings. LinkedIn or email is the easiest way to find me.\n\n**A small note.** This is my personal site. Views are my own and do not represent my employer."}
+  ]}
+ ]
+}
+MORE = {"Glimpses": ("See the full journey", "cv"), "Conference service": ("All service and leadership", "cv"), "The short version": ("Browse all publications", "publications"),
+        "Find me online": ("More ways to reach me", "contact"), "A bit more about me": ("Read the full CV", "cv"), "Interests": ("Explore my research", "research"),
+        "Education": ("See education and coursework", "cv"), "What I'm up to now": ("See what I've built", "projects")}
+for b in site["pages"][0]["blocks"]:
+    if b.get("type") == "section" and b.get("title") in MORE: b["more"] = {"text": MORE[b["title"]][0], "go": MORE[b["title"]][1]}
+assert sum(1 for b in site["pages"][0]["blocks"] if b.get("more")) == len(MORE)
+json.dump(site, open(os.path.join(HERE, "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+S = ["# Sources for esube.fyi (built December 16, 2026)", "",
+     "## Career, role and location", "- Owner's LinkedIn experience section, supplied as screenshots on December 16, 2026: %s (all role titles, dates, locations and role descriptions)" % LI,
+     "- IQT byline, February 25, 2026: %s" % IQT3, "- ExecutiveBiz, July 3, 2024: %s" % XB,
+     "- Vanderbilt repository, PhD dissertation: https://ir.vanderbilt.edu/handle/1803/14764", "- Vanderbilt repository, MS thesis: https://ir.vanderbilt.edu/handle/1803/11751",
+     "- Owner's previous CV page (BS details, research interests, fellowships and honours): %s" % CVP, "",
+     "## Service, speaking, press", "- ICLR 2020 Logistics Chairs: https://iclr.cc/Conferences/2020/Committees and https://iclr-conf.medium.com/gone-virtual-lessons-from-iclr2020-1743ce6164a3", "- CVPR 2026 Area Chairs: https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee", "- NeurIPS 2020 Competition Track program committee: https://neurips.cc/Conferences/2020/CompetitionTrack", "- NeurIPS reviewers: https://neurips.cc/Conferences/2018/Reviewers , https://neurips.cc/Conferences/2019/Reviewers , https://neurips.cc/Conferences/2020/ProgramCommittee", "- Black in AI 2018: https://www.blackinai.org/event/2018-black-in-ai-workshop ; 2019: https://media.neurips.cc/Conferences/NeurIPS2019/DiversityBrochure2019.pdf", "- ICCV 2021 Virtual Experience Chair: stated by the owner; official page https://iccv2021.thecvf.com/organizers not machine-readable, read on an aggregator copy (https://www.aconf.org/conf_178536.html)", "- Pattern Recognition Associate Editor-in-Chief: stated by the owner; an Elsevier editorial-board page for him existed (title and years not read)", "- NIPS 2018 meta-reviewer: owner's previous CV page", "- National Cryptologic Foundation agenda, December 2025: %s" % NCF] + ["- ICLR %s workshop: %s" % (y, u) for y, t, u in ICLR] + [
+     "- Medical Xpress, March 20, 2013: %s" % MX, "- Vanderbilt RASL project page: %s" % RASL, "",
+     "## Citation metrics", "- OpenAlex author record, retrieved December 16, 2026 (1,749 citations, h-index 21): %s" % OA, "",
+     "## Profile links", ] + ["- %s: %s" % (l, u) for l, u in PROFILES] + ["- Email: as published on the previous site", "",
+     "## Publications (%d items; each row on the site links to its source)" % len(P)] + ["- %d · %s · %s · %s" % (y, k, t, l) for y, k, t, a, v, l in P]
+open(os.path.join(HERE, "SOURCES.md"), "w", encoding="utf-8").write("\n".join(S) + "\n")
+print("ok", len(P))
