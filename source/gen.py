@@ -118,6 +118,32 @@ EXPERIENCE = [
  X(2005, "Aug 2005 to Aug 2007", "Assistant Lecturer, Mekelle University", "Mekelle University", "Taught undergraduate courses and supervised senior projects; Faculty Officer of the Practicum office of the Faculty of Engineering."),
 ]
 
+def Y(year, title, meta, where, text, when=None, **kw): return dict({"year": year, "title": title, "meta": meta, "where": where, "when": when or str(year), "text": text}, **kw)
+HONORS = [
+ Y(2026, "Strategy and Statecraft Fellow, CSIS", "Fellowship · 2026 to 2027", "Center for Strategic and International Studies (CSIS)", "A fellow of the Strategy and Statecraft Fellowship, a year-long program on foreign policy, national security and strategic thought.", when="2026 to 2027", links=[["2026-2027 fellows", CSIS]]),
+ Y(2015, "National Research Council Research Associateship Program fellowship", "Fellowship · 2015 to 2019", "U.S. Naval Research Laboratory", "A postdoctoral fellowship of the National Research Council Research Associateship Program, held at the U.S. Naval Research Laboratory.", when="2015 to 2019"),
+ Y(2015, "Patent: Walking Aid System and Method of Gait Monitoring", "Patent", "Vanderbilt University", "With N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani."),
+ Y(2015, "3rd place and Competition Master rank, Kaggle", "Award", "Kaggle", "Third place in the Grasp-and-Lift EEG Detection competition, and Competition Master rank."),
+ Y(2015, "Tennessee TechVenture Challenge", "Competition", "Tennessee TechVenture Challenge", "Pitch of a 6-DOF laparoscopic tool."),
+ Y(2014, "Naval Research Enterprise Internship Program (NREIP)", "Internship award", "U.S. Naval Research Laboratory", "Selected for the Naval Research Enterprise Internship Program."),
+ Y(2013, "Doctoral Consortium, IEEE Virtual Reality Conference", "Honor", "IEEE Virtual Reality Conference", "Selected for the Doctoral Consortium as a PhD student."),
+ Y(2005, "Great Distinction, Bahir Dar University", "Honor", "Bahir Dar University", "Graduated with Great Distinction, ranked 3rd in the Faculty of Engineering."),
+]
+EDUCATION = [
+ Y(2015, "PhD, Electrical Engineering and Computer Science", "Vanderbilt University", "Vanderbilt University, Nashville, Tennessee", "Dissertation issued December 2015: Intelligent Systems for Autism Spectrum Disorders and Schizophrenia Intervention.", when="Aug 2010 to Dec 2015", href="https://ir.vanderbilt.edu/handle/1803/14764", link_label="Dissertation"),
+ Y(2009, "MS, Electrical Engineering and Computer Science", "Vanderbilt University", "Vanderbilt University, Nashville, Tennessee", "Thesis: Object detection and localization using approximate nearest neighbor search.", when="Aug 2007 to May 2009", href="https://ir.vanderbilt.edu/handle/1803/11751", link_label="Thesis"),
+ Y(2005, "BS, Electrical Engineering", "Bahir Dar University", "Bahir Dar University", "Graduated with Great Distinction.", when="Sep 2000 to Jul 2005"),
+]
+def K(year, term, title, code, who): return Y(year, title, "%s %d · %s" % (term, year, code), "Vanderbilt University", "Taught by %s." % who, when="%s %d" % (term, year))
+COURSES = [
+ K(2012, "Fall", "Special Topics: Medical Image Processing in VR", "EECE 395", "B. Landman"), K(2012, "Spring", "Machine Learning", "CS 362", "D. Fisher"),
+ K(2011, "Fall", "Special Topics: Cyber Physical Systems", "EECE 395", "G. Karsai"), K(2011, "Spring", "Foundations of Medical Imaging", "BME 258", "B. Welch"),
+ K(2010, "Fall", "Intelligent Systems and Robotics", "EECE 356", "K. Kawamura"), K(2010, "Spring", "Intermediate Software Design", "CS 251", "D. Schmidt"), K(2010, "Spring", "Algorithms", "CS 250", "J. Spinrad"),
+ K(2009, "Spring", "Detection and Estimation Theory", "EECE 362", "M. Wilkes"),
+ K(2008, "Fall", "Digital Systems Architecture", "EECE 343", "W. Robinson"), K(2008, "Fall", "Computer Vision", "EECE 254", "A. Peters"),
+ K(2007, "Fall", "Advanced Artificial Intelligence", "CS 360", "G. Biswas"), K(2007, "Fall", "Intro. to Robotics", "EECE/ME 271", "G. Cook"),
+]
+
 site = {
  "title": "Esube Bekele",
  "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
@@ -164,7 +190,7 @@ site = {
    {"type": "section", "title": "Interests", "blocks": [
     {"type": "buttons", "style": "outline", "label": "Interests", "items": [["Computer vision", "#research"], ["Machine learning", "#research"], ["Robotics", "#research"], ["Signal processing", "#research"], ["Virtual and mixed reality", "#research"]]}]},
    {"type": "section", "title": "Education", "blocks": [
-    {"type": "facts", "rows": [["PhD", "Electrical Engineering and Computer Science, Vanderbilt University, 2015"], ["MS", "Electrical Engineering and Computer Science, Vanderbilt University, 2009"], ["BS", "Electrical Engineering, Bahir Dar University, 2005"]]}]},
+    {"type": "years", "timeline": True, "items": EDUCATION}]},
    {"type": "section", "title": "What I'm up to now", "blocks": [
     {"type": "rows", "items": [
      {"title": "Leading technology at IQT", "text": "Applied AI, generative AI, computer vision and whatever comes next.", "go": "cv"},
@@ -188,7 +214,7 @@ site = {
   {"id": "publications", "label": "Publications", "blocks": [
    {"type": "section", "title": "Papers and writing", "cap": "40 scholarly pieces from 2009 to 2019, plus five IQT articles. Search for anything, then tap a row for the authors, the venue and a link.", "blocks": [
     {"type": "text", "text": "OpenAlex counted **1,749 citations** and an **h-index of 21** for this record on December 16, 2026 ([OpenAlex](%s)). Other indexes count differently; my [Google Scholar profile](https://scholar.google.com/citations?user=XzrEiFUAAAAJ&hl=en) has the live figures." % OA},
-    {"type": "pubs", "items": pubs}]}
+    {"type": "pubs", "timeline": True, "items": pubs}]}
   ]},
   {"id": "projects", "label": "Projects", "blocks": [
    {"type": "section", "title": "Things I've built", "cap": "Systems I built or helped build, newest first. Tap a card to see the paper or project page.", "blocks": [
@@ -207,20 +233,11 @@ site = {
    {"type": "section", "title": "Where I've been", "cap": "From teaching in Mekelle to leading technology at IQT, newest first by the year each role began. Tap a row for detail.", "blocks": [
     {"type": "years", "timeline": True, "items": EXPERIENCE}]},
    {"type": "section", "title": "Education", "blocks": [
-    {"type": "facts", "rows": [
-     ["PhD", "Electrical Engineering and Computer Science, Vanderbilt University. Dissertation issued December 2015", "https://ir.vanderbilt.edu/handle/1803/14764"],
-     ["MS", "Electrical Engineering and Computer Science, Vanderbilt University, 2009", "https://ir.vanderbilt.edu/handle/1803/11751"],
-     ["BS", "Electrical Engineering with Great Distinction, Bahir Dar University, Sep 2000 to Jul 2005"]]}]},
+    {"type": "years", "timeline": True, "items": EDUCATION}]},
    {"type": "section", "title": "Teaching", "cap": "Teaching assistant at Vanderbilt University.", "blocks": [
     {"type": "facts", "rows": [["EECE 253", "Image Processing, Fall 2007"], ["EECE 270", "Microcontrollers, through Spring 2010"], ["EECE 276", "Embedded Systems, through Spring 2010"]]}]},
-   {"type": "section", "title": "Graduate coursework", "cap": "Vanderbilt University.", "blocks": [
-    {"type": "facts", "rows": [
-     ["Fall 2012", "Special Topics: Medical Image Processing in VR, EECE 395, B. Landman"], ["Spring 2012", "Machine Learning, CS 362, D. Fisher"],
-     ["Fall 2011", "Special Topics: Cyber Physical Systems, EECE 395, G. Karsai"], ["Spring 2011", "Foundations of Medical Imaging, BME 258, B. Welch"],
-     ["Fall 2010", "Intelligent Systems and Robotics, EECE 356, K. Kawamura"], ["Spring 2010", "Intermediate Software Design, CS 251, D. Schmidt"],
-     ["Spring 2010", "Algorithms, CS 250, J. Spinrad"], ["Spring 2009", "Detection and Estimation Theory, EECE 362, M. Wilkes"],
-     ["Fall 2008", "Digital Systems Architecture, EECE 343, W. Robinson"], ["Fall 2008", "Computer Vision, EECE 254, A. Peters"],
-     ["Fall 2007", "Advanced Artificial Intelligence, CS 360, G. Biswas"], ["Fall 2007", "Intro. to Robotics, EECE/ME 271, G. Cook"]]}]},
+   {"type": "section", "title": "Graduate coursework", "cap": "Vanderbilt University, newest first.", "blocks": [
+    {"type": "years", "timeline": True, "items": COURSES}]},
    {"type": "section", "title": "Skills", "blocks": [
     {"type": "facts", "rows": [
      ["Research areas", "Computer Vision, Machine Learning, AI, Robotics, HCI/HRI, VR/MR, Signal Processing"],
@@ -229,16 +246,8 @@ site = {
      ["Systems", "Linux, OS X, Windows"], ["Spoken languages", "English (fluent), Amharic (native)"]]}]},
    {"type": "section", "title": "Professional services", "cap": "Conference, editorial and professional service, newest first.", "blocks": [
     {"type": "years", "timeline": True, "items": SERVICE}]},
-   {"type": "section", "title": "Patent, fellowships and honors", "blocks": [
-    {"type": "facts", "rows": [
-     ["2026 to 2027", "Strategy and Statecraft Fellow, Center for Strategic and International Studies (CSIS)", CSIS],
-     ["2015 to 2019", "National Research Council Research Associateship Program fellowship, U.S. Naval Research Laboratory"],
-     ["2015", "Patent: Walking Aid System and Method of Gait Monitoring, with N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani"],
-     ["2015", "3rd place and Competition Master rank, Kaggle, Grasp-and-Lift EEG Detection"],
-     ["2015", "Tennessee TechVenture Challenge, pitch of a 6-DOF laparoscopic tool"],
-     ["2014", "Naval Research Enterprise Internship Program (NREIP)"],
-     ["2013", "Doctoral Consortium, IEEE Virtual Reality Conference"],
-     ["2005", "Great Distinction, ranked 3rd in the Faculty of Engineering, Bahir Dar University"]]}]},
+   {"type": "section", "title": "Patent, fellowships and honors", "cap": "Newest first. Tap a row for detail.", "blocks": [
+    {"type": "years", "timeline": True, "items": HONORS}]},
    {"type": "section", "title": "Student leadership", "cap": "At Vanderbilt University.", "blocks": [
     {"type": "facts", "rows": [
      ["Vanderbilt", "Vice President for Academic Affairs, Graduate Student Council"],

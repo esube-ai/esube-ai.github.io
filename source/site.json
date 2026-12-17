@@ -637,20 +637,37 @@
      "title": "Education",
      "blocks": [
       {
-       "type": "facts",
-       "rows": [
-        [
-         "PhD",
-         "Electrical Engineering and Computer Science, Vanderbilt University, 2015"
-        ],
-        [
-         "MS",
-         "Electrical Engineering and Computer Science, Vanderbilt University, 2009"
-        ],
-        [
-         "BS",
-         "Electrical Engineering, Bahir Dar University, 2005"
-        ]
+       "type": "years",
+       "timeline": true,
+       "items": [
+        {
+         "year": 2015,
+         "title": "PhD, Electrical Engineering and Computer Science",
+         "meta": "Vanderbilt University",
+         "where": "Vanderbilt University, Nashville, Tennessee",
+         "when": "Aug 2010 to Dec 2015",
+         "text": "Dissertation issued December 2015: Intelligent Systems for Autism Spectrum Disorders and Schizophrenia Intervention.",
+         "href": "https://ir.vanderbilt.edu/handle/1803/14764",
+         "link_label": "Dissertation"
+        },
+        {
+         "year": 2009,
+         "title": "MS, Electrical Engineering and Computer Science",
+         "meta": "Vanderbilt University",
+         "where": "Vanderbilt University, Nashville, Tennessee",
+         "when": "Aug 2007 to May 2009",
+         "text": "Thesis: Object detection and localization using approximate nearest neighbor search.",
+         "href": "https://ir.vanderbilt.edu/handle/1803/11751",
+         "link_label": "Thesis"
+        },
+        {
+         "year": 2005,
+         "title": "BS, Electrical Engineering",
+         "meta": "Bahir Dar University",
+         "where": "Bahir Dar University",
+         "when": "Sep 2000 to Jul 2005",
+         "text": "Graduated with Great Distinction."
+        }
        ]
       }
      ],
@@ -863,6 +880,7 @@
       },
       {
        "type": "pubs",
+       "timeline": true,
        "items": [
         {
          "year": 2026,
@@ -1455,22 +1473,37 @@
      "title": "Education",
      "blocks": [
       {
-       "type": "facts",
-       "rows": [
-        [
-         "PhD",
-         "Electrical Engineering and Computer Science, Vanderbilt University. Dissertation issued December 2015",
-         "https://ir.vanderbilt.edu/handle/1803/14764"
-        ],
-        [
-         "MS",
-         "Electrical Engineering and Computer Science, Vanderbilt University, 2009",
-         "https://ir.vanderbilt.edu/handle/1803/11751"
-        ],
-        [
-         "BS",
-         "Electrical Engineering with Great Distinction, Bahir Dar University, Sep 2000 to Jul 2005"
-        ]
+       "type": "years",
+       "timeline": true,
+       "items": [
+        {
+         "year": 2015,
+         "title": "PhD, Electrical Engineering and Computer Science",
+         "meta": "Vanderbilt University",
+         "where": "Vanderbilt University, Nashville, Tennessee",
+         "when": "Aug 2010 to Dec 2015",
+         "text": "Dissertation issued December 2015: Intelligent Systems for Autism Spectrum Disorders and Schizophrenia Intervention.",
+         "href": "https://ir.vanderbilt.edu/handle/1803/14764",
+         "link_label": "Dissertation"
+        },
+        {
+         "year": 2009,
+         "title": "MS, Electrical Engineering and Computer Science",
+         "meta": "Vanderbilt University",
+         "where": "Vanderbilt University, Nashville, Tennessee",
+         "when": "Aug 2007 to May 2009",
+         "text": "Thesis: Object detection and localization using approximate nearest neighbor search.",
+         "href": "https://ir.vanderbilt.edu/handle/1803/11751",
+         "link_label": "Thesis"
+        },
+        {
+         "year": 2005,
+         "title": "BS, Electrical Engineering",
+         "meta": "Bahir Dar University",
+         "where": "Bahir Dar University",
+         "when": "Sep 2000 to Jul 2005",
+         "text": "Graduated with Great Distinction."
+        }
        ]
       }
      ]
@@ -1502,59 +1535,108 @@
     {
      "type": "section",
      "title": "Graduate coursework",
-     "cap": "Vanderbilt University.",
+     "cap": "Vanderbilt University, newest first.",
      "blocks": [
       {
-       "type": "facts",
-       "rows": [
-        [
-         "Fall 2012",
-         "Special Topics: Medical Image Processing in VR, EECE 395, B. Landman"
-        ],
-        [
-         "Spring 2012",
-         "Machine Learning, CS 362, D. Fisher"
-        ],
-        [
-         "Fall 2011",
-         "Special Topics: Cyber Physical Systems, EECE 395, G. Karsai"
-        ],
-        [
-         "Spring 2011",
-         "Foundations of Medical Imaging, BME 258, B. Welch"
-        ],
-        [
-         "Fall 2010",
-         "Intelligent Systems and Robotics, EECE 356, K. Kawamura"
-        ],
-        [
-         "Spring 2010",
-         "Intermediate Software Design, CS 251, D. Schmidt"
-        ],
-        [
-         "Spring 2010",
-         "Algorithms, CS 250, J. Spinrad"
-        ],
-        [
-         "Spring 2009",
-         "Detection and Estimation Theory, EECE 362, M. Wilkes"
-        ],
-        [
-         "Fall 2008",
-         "Digital Systems Architecture, EECE 343, W. Robinson"
-        ],
-        [
-         "Fall 2008",
-         "Computer Vision, EECE 254, A. Peters"
-        ],
-        [
-         "Fall 2007",
-         "Advanced Artificial Intelligence, CS 360, G. Biswas"
-        ],
-        [
-         "Fall 2007",
-         "Intro. to Robotics, EECE/ME 271, G. Cook"
-        ]
+       "type": "years",
+       "timeline": true,
+       "items": [
+        {
+         "year": 2012,
+         "title": "Special Topics: Medical Image Processing in VR",
+         "meta": "Fall 2012 · EECE 395",
+         "where": "Vanderbilt University",
+         "when": "Fall 2012",
+         "text": "Taught by B. Landman."
+        },
+        {
+         "year": 2012,
+         "title": "Machine Learning",
+         "meta": "Spring 2012 · CS 362",
+         "where": "Vanderbilt University",
+         "when": "Spring 2012",
+         "text": "Taught by D. Fisher."
+        },
+        {
+         "year": 2011,
+         "title": "Special Topics: Cyber Physical Systems",
+         "meta": "Fall 2011 · EECE 395",
+         "where": "Vanderbilt University",
+         "when": "Fall 2011",
+         "text": "Taught by G. Karsai."
+        },
+        {
+         "year": 2011,
+         "title": "Foundations of Medical Imaging",
+         "meta": "Spring 2011 · BME 258",
+         "where": "Vanderbilt University",
+         "when": "Spring 2011",
+         "text": "Taught by B. Welch."
+        },
+        {
+         "year": 2010,
+         "title": "Intelligent Systems and Robotics",
+         "meta": "Fall 2010 · EECE 356",
+         "where": "Vanderbilt University",
+         "when": "Fall 2010",
+         "text": "Taught by K. Kawamura."
+        },
+        {
+         "year": 2010,
+         "title": "Intermediate Software Design",
+         "meta": "Spring 2010 · CS 251",
+         "where": "Vanderbilt University",
+         "when": "Spring 2010",
+         "text": "Taught by D. Schmidt."
+        },
+        {
+         "year": 2010,
+         "title": "Algorithms",
+         "meta": "Spring 2010 · CS 250",
+         "where": "Vanderbilt University",
+         "when": "Spring 2010",
+         "text": "Taught by J. Spinrad."
+        },
+        {
+         "year": 2009,
+         "title": "Detection and Estimation Theory",
+         "meta": "Spring 2009 · EECE 362",
+         "where": "Vanderbilt University",
+         "when": "Spring 2009",
+         "text": "Taught by M. Wilkes."
+        },
+        {
+         "year": 2008,
+         "title": "Digital Systems Architecture",
+         "meta": "Fall 2008 · EECE 343",
+         "where": "Vanderbilt University",
+         "when": "Fall 2008",
+         "text": "Taught by W. Robinson."
+        },
+        {
+         "year": 2008,
+         "title": "Computer Vision",
+         "meta": "Fall 2008 · EECE 254",
+         "where": "Vanderbilt University",
+         "when": "Fall 2008",
+         "text": "Taught by A. Peters."
+        },
+        {
+         "year": 2007,
+         "title": "Advanced Artificial Intelligence",
+         "meta": "Fall 2007 · CS 360",
+         "where": "Vanderbilt University",
+         "when": "Fall 2007",
+         "text": "Taught by G. Biswas."
+        },
+        {
+         "year": 2007,
+         "title": "Intro. to Robotics",
+         "meta": "Fall 2007 · EECE/ME 271",
+         "where": "Vanderbilt University",
+         "when": "Fall 2007",
+         "text": "Taught by G. Cook."
+        }
        ]
       }
      ]
@@ -1785,43 +1867,82 @@
     {
      "type": "section",
      "title": "Patent, fellowships and honors",
+     "cap": "Newest first. Tap a row for detail.",
      "blocks": [
       {
-       "type": "facts",
-       "rows": [
-        [
-         "2026 to 2027",
-         "Strategy and Statecraft Fellow, Center for Strategic and International Studies (CSIS)",
-         "https://www.csis.org/programs/strategy-and-statecraft/current-fellows"
-        ],
-        [
-         "2015 to 2019",
-         "National Research Council Research Associateship Program fellowship, U.S. Naval Research Laboratory"
-        ],
-        [
-         "2015",
-         "Patent: Walking Aid System and Method of Gait Monitoring, with N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani"
-        ],
-        [
-         "2015",
-         "3rd place and Competition Master rank, Kaggle, Grasp-and-Lift EEG Detection"
-        ],
-        [
-         "2015",
-         "Tennessee TechVenture Challenge, pitch of a 6-DOF laparoscopic tool"
-        ],
-        [
-         "2014",
-         "Naval Research Enterprise Internship Program (NREIP)"
-        ],
-        [
-         "2013",
-         "Doctoral Consortium, IEEE Virtual Reality Conference"
-        ],
-        [
-         "2005",
-         "Great Distinction, ranked 3rd in the Faculty of Engineering, Bahir Dar University"
-        ]
+       "type": "years",
+       "timeline": true,
+       "items": [
+        {
+         "year": 2026,
+         "title": "Strategy and Statecraft Fellow, CSIS",
+         "meta": "Fellowship · 2026 to 2027",
+         "where": "Center for Strategic and International Studies (CSIS)",
+         "when": "2026 to 2027",
+         "text": "A fellow of the Strategy and Statecraft Fellowship, a year-long program on foreign policy, national security and strategic thought.",
+         "links": [
+          [
+           "2026-2027 fellows",
+           "https://www.csis.org/programs/strategy-and-statecraft/current-fellows"
+          ]
+         ]
+        },
+        {
+         "year": 2015,
+         "title": "National Research Council Research Associateship Program fellowship",
+         "meta": "Fellowship · 2015 to 2019",
+         "where": "U.S. Naval Research Laboratory",
+         "when": "2015 to 2019",
+         "text": "A postdoctoral fellowship of the National Research Council Research Associateship Program, held at the U.S. Naval Research Laboratory."
+        },
+        {
+         "year": 2015,
+         "title": "Patent: Walking Aid System and Method of Gait Monitoring",
+         "meta": "Patent",
+         "where": "Vanderbilt University",
+         "when": "2015",
+         "text": "With N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani."
+        },
+        {
+         "year": 2015,
+         "title": "3rd place and Competition Master rank, Kaggle",
+         "meta": "Award",
+         "where": "Kaggle",
+         "when": "2015",
+         "text": "Third place in the Grasp-and-Lift EEG Detection competition, and Competition Master rank."
+        },
+        {
+         "year": 2015,
+         "title": "Tennessee TechVenture Challenge",
+         "meta": "Competition",
+         "where": "Tennessee TechVenture Challenge",
+         "when": "2015",
+         "text": "Pitch of a 6-DOF laparoscopic tool."
+        },
+        {
+         "year": 2014,
+         "title": "Naval Research Enterprise Internship Program (NREIP)",
+         "meta": "Internship award",
+         "where": "U.S. Naval Research Laboratory",
+         "when": "2014",
+         "text": "Selected for the Naval Research Enterprise Internship Program."
+        },
+        {
+         "year": 2013,
+         "title": "Doctoral Consortium, IEEE Virtual Reality Conference",
+         "meta": "Honor",
+         "where": "IEEE Virtual Reality Conference",
+         "when": "2013",
+         "text": "Selected for the Doctoral Consortium as a PhD student."
+        },
+        {
+         "year": 2005,
+         "title": "Great Distinction, Bahir Dar University",
+         "meta": "Honor",
+         "where": "Bahir Dar University",
+         "when": "2005",
+         "text": "Graduated with Great Distinction, ranked 3rd in the Faculty of Engineering."
+        }
        ]
       }
      ]
