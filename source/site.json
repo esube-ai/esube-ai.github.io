@@ -41,7 +41,7 @@
       "alt": "Portrait of Esube Bekele"
      },
      "title": "Hi, I'm Esube.",
-     "sub": "I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practise social skills.",
+     "sub": "I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
      "facts": [
       "**Alexandria, Virginia**",
       "**IQT (In-Q-Tel)**",
@@ -89,10 +89,11 @@
     {
      "type": "ticker",
      "label": "Highlights",
+     "sep": "   /   ",
      "items": [
       "Now: VP of Technology at IQT",
       "Thinking about world models and physical AI",
-      "40 papers on robots, virtual reality and computer vision",
+      "40 publications on robots, virtual reality and computer vision",
       "Five ICLR workshops on practical ML for developing countries",
       "Area Chair at CVPR 2026",
       "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021",
@@ -180,7 +181,7 @@
         },
         {
          "kicker": "NRL · 2017 to 2019",
-         "title": "Helping robots recognise people",
+         "title": "Helping robots recognize people",
          "text": "Deep networks that pick out person attributes and re-identify people in surveillance settings.",
          "sheet": {
           "text": "Work from my fellowship at the U.S. Naval Research Laboratory with Wallace Lawson and colleagues.",
@@ -207,7 +208,7 @@
           "5",
           "ICLR workshops"
          ],
-         "text": "A workshop series I help organise on machine learning when data and compute are scarce.",
+         "text": "A workshop series I've helped organize on machine learning when data and compute are scarce.",
          "go": "cv"
         },
         {
@@ -235,14 +236,14 @@
          "title": "Helping run ICLR and ICCV",
          "text": "Logistics Chair for ICLR 2020 and Virtual Experience Chair for ICCV 2021.",
          "sheet": {
-          "text": "I served on the organising committees of two major conferences: as a Logistics Chair for ICLR 2020 and as Virtual Experience Chair for ICCV 2021.",
+          "text": "I served on the organizing committees of two major conferences: as a Logistics Chair for ICLR 2020 and as Virtual Experience Chair for ICCV 2021.",
           "links": [
            [
             "ICLR 2020 committees",
             "https://iclr.cc/Conferences/2020/Committees"
            ],
            [
-            "ICCV 2021 organisers",
+            "ICCV 2021 organizers",
             "https://iccv2021.thecvf.com/organizers"
            ]
           ]
@@ -314,17 +315,17 @@
         {
          "kicker": "2021",
          "title": "Virtual Experience Chair, ICCV 2021",
-         "meta": "ICCV · organising committee",
+         "meta": "ICCV · organizing committee",
          "text": "Helped shape the virtual experience for the International Conference on Computer Vision.",
          "href": "https://iccv2021.thecvf.com/organizers"
         },
         {
          "kicker": "2020",
          "title": "Logistics Chair, ICLR 2020",
-         "meta": "ICLR · organising committee",
+         "meta": "ICLR · organizing committee",
          "text": "Co-chaired logistics with Timnit Gebru for the Eighth International Conference on Learning Representations.",
          "sheet": {
-          "text": "ICLR 2020 was planned for Addis Ababa and became the conference's first fully virtual edition. Timnit Gebru and I served as Logistics Chairs.",
+          "text": "ICLR 2020 was planned for Addis Ababa and was held fully online. Timnit Gebru and I served as Logistics Chairs.",
           "links": [
            [
             "ICLR 2020 committees",
@@ -339,11 +340,11 @@
         },
         {
          "kicker": "2020 to 2024",
-         "title": "Organiser, ICLR Practical ML workshops",
+         "title": "Organizer, ICLR Practical ML workshops",
          "meta": "ICLR · five editions",
          "text": "Practical ML for Developing Countries, later Practical ML for limited/low resource settings (PML4LRS).",
          "sheet": {
-          "text": "I co-organised all five editions of this ICLR workshop series.",
+          "text": "I co-organized all five editions of this ICLR workshop series.",
           "facts": [
            [
             "2024",
@@ -407,9 +408,9 @@
          "kicker": "2018 and 2019",
          "title": "Black in AI",
          "meta": "Workshops at NeurIPS",
-         "text": "Workshop Co-Chair and program committee member in 2018; organiser in 2019.",
+         "text": "Workshop Co-Chair and program committee member in 2018; organizer in 2019.",
          "sheet": {
-          "text": "I co-chaired the 2018 Black in AI workshop in Montreal and was an organiser of the 2019 workshop in Vancouver.",
+          "text": "I co-chaired the 2018 Black in AI workshop in Montreal and was an organizer of the 2019 workshop in Vancouver.",
           "links": [
            [
             "2018 workshop",
@@ -452,11 +453,11 @@
        "items": [
         {
          "value": "40",
-         "label": "papers, chapters and theses"
+         "label": "journal papers, conference papers and book chapters"
         },
         {
          "value": "13",
-         "label": "journal articles"
+         "label": "journal papers"
         },
         {
          "value": "21",
@@ -464,7 +465,7 @@
         },
         {
          "value": "5",
-         "label": "ICLR workshops co-organised"
+         "label": "ICLR workshops co-organized"
         }
        ]
       }
@@ -529,7 +530,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "I do applied research in computer vision, machine learning and robotics, mainly video analytics, human-centric vision and medical imaging.\n\nI studied electrical engineering at Bahir Dar University, graduating with great distinction and ranked 3rd in the Faculty of Engineering, then joined Mekelle University as junior faculty before moving to Vanderbilt for graduate school. My PhD in Vanderbilt's Robotics and Autonomous Systems Lab was on robotic and virtual reality systems for autism and schizophrenia therapy; it led to several papers, three book chapters and a patent.\n\nAt Vanderbilt I served as vice president for academic affairs of the Graduate Student Council and as secretary of the Organization of Black Graduate and Professional Students.\n\nOn the side I took on Kaggle machine learning competitions, winning 3rd place for EEG-based grasp detection for robotic prostheses and reaching Competition Master rank. I also pitched a dexterous 6-DOF laparoscopic manipulator at the Tennessee TechVenture Challenge and was a regular at Hack Nashville. I've worked with most of the major machine learning frameworks; PyTorch is my favourite."
+       "text": "I do applied research in computer vision, machine learning and robotics, mainly video analytics, human-centric vision and medical imaging.\n\nI studied electrical engineering at Bahir Dar University, graduating with great distinction and ranked 3rd in the Faculty of Engineering, then joined Mekelle University as junior faculty before moving to Vanderbilt for graduate school. My PhD in Vanderbilt's Robotics and Autonomous Systems Lab was on robotic and virtual reality systems for autism and schizophrenia therapy; it led to several papers, three book chapters and a patent.\n\nAt Vanderbilt I served as vice president for academic affairs of the Graduate Student Council and as secretary of the Organization of Black Graduate and Professional Students.\n\nOn the side I took on Kaggle machine learning competitions, winning 3rd place for EEG-based grasp detection for robotic prostheses and reaching Competition Master rank. I also pitched a dexterous 6-DOF laparoscopic manipulator at the Tennessee TechVenture Challenge and was a regular at Hack Nashville. I've worked with most of the major machine learning frameworks; PyTorch is my favorite."
       }
      ],
      "more": {
@@ -579,14 +580,14 @@
        "rows": [
         [
          "PhD",
-         "Electrical Engineering and Computer Science, Vanderbilt University"
+         "Electrical Engineering and Computer Science, Vanderbilt University, 2015"
         ],
         [
          "MS",
          "Electrical Engineering and Computer Science, Vanderbilt University, 2009"
         ],
         [
-         "BSc",
+         "BS",
          "Electrical Engineering, Bahir Dar University, 2005"
         ]
        ]
@@ -672,7 +673,7 @@
          "kicker": "Vanderbilt · 2010 to 2015",
          "title": "Virtual reality for social skills",
          "meta": "VR · affective computing",
-         "text": "VR environments that adapt to gaze, physiology and performance while teenagers with autism practise reading facial expressions.",
+         "text": "VR environments that adapt to gaze, physiology and performance while teenagers with autism practice reading facial expressions.",
          "sheet": {
           "text": "I developed and tested virtual reality based assistive technology for children and adolescents with autism. Selected papers:",
           "links": [
@@ -1461,11 +1462,11 @@
         ],
         [
          "Languages",
-         "Python, C, C++, Java, JS, Matlab, Mathematica, HTML5, CSS, Lisp, LaTeX"
+         "Python, C, C++, Java, JS, MATLAB, Mathematica, HTML5, CSS, Lisp, LaTeX"
         ],
         [
          "Frameworks",
-         "PyTorch (favourite), TensorFlow, Caffe, Keras, NumPy, Pandas, SciPy, OpenCV, Simulink, Hugo, Jekyll, Maya, Unity3D"
+         "PyTorch (favorite), TensorFlow, Caffe, Keras, NumPy, Pandas, SciPy, OpenCV, Simulink, Hugo, Jekyll, Maya, Unity3D"
         ],
         [
          "Systems",
@@ -1493,27 +1494,27 @@
         },
         {
          "when": "2024",
-         "title": "Organiser, ICLR workshop",
+         "title": "Organizer, ICLR workshop",
          "text": "5th Workshop on practical ML for limited/low resource settings (PML4LRS). [ICLR page](https://iclr.cc/virtual/2024/workshop/20580)"
         },
         {
          "when": "2023",
-         "title": "Organiser, ICLR workshop",
+         "title": "Organizer, ICLR workshop",
          "text": "4th Workshop on practical ML for Developing Countries. [ICLR page](https://iclr.cc/virtual/2023/workshop/12842)"
         },
         {
          "when": "2022",
-         "title": "Organiser, ICLR workshop",
+         "title": "Organizer, ICLR workshop",
          "text": "3rd Workshop on practical ML for Developing Countries. [ICLR page](https://iclr.cc/virtual/2022/workshop/4561)"
         },
         {
          "when": "2021",
-         "title": "Organiser, ICLR workshop",
+         "title": "Organizer, ICLR workshop",
          "text": "2nd Workshop on Practical ML for Developing Countries. [ICLR page](https://www.iclr.cc/virtual/2021/workshop/2121)"
         },
         {
          "when": "2020",
-         "title": "Organiser, ICLR workshop",
+         "title": "Organizer, ICLR workshop",
          "text": "Practical ML for Developing Countries: learning under limited/low resource scenarios. [ICLR page](https://iclr.cc/virtual/2020/workshop/1309)"
         }
        ]
@@ -1522,7 +1523,7 @@
     },
     {
      "type": "section",
-     "title": "Patent, fellowships and honours",
+     "title": "Patent, fellowships and honors",
      "blocks": [
       {
        "type": "facts",
@@ -1572,10 +1573,6 @@
          "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"
         ],
         [
-         "Journal",
-         "Associate Editor-in-Chief, Pattern Recognition"
-        ],
-        [
          "2021",
          "Virtual Experience Chair, ICCV 2021",
          "https://iccv2021.thecvf.com/organizers"
@@ -1592,20 +1589,24 @@
         ],
         [
          "2020 to 2024",
-         "Organiser, ICLR Practical ML workshops (five editions)"
+         "Organizer, ICLR Practical ML workshops (five editions)"
+        ],
+        [
+         "2019",
+         "Organizer, Black in AI workshop at NeurIPS"
         ],
         [
          "2018 to 2020",
          "Reviewer, NeurIPS (meta-reviewer in 2018)"
         ],
         [
-         "2019",
-         "Organiser, Black in AI workshop at NeurIPS"
-        ],
-        [
          "2018",
          "Workshop Co-Chair and program committee, Black in AI",
          "https://www.blackinai.org/event/2018-black-in-ai-workshop"
+        ],
+        [
+         "Journal",
+         "Associate Editor-in-Chief, Pattern Recognition"
         ],
         [
          "Vanderbilt",
@@ -1695,7 +1696,7 @@
        "mailto:esube.tamirat@gmail.com"
       ]
      ],
-     "text": "I'm always glad to talk about applied AI, computer vision, or machine learning for low-resource settings. LinkedIn or email is the easiest way to find me.\n\n**A small note.** This is my personal site. Views are my own and do not represent my employer."
+     "text": "I'm always glad to talk about applied AI, computer vision, or machine learning for low-resource settings. LinkedIn or email is the easiest way to reach me.\n\n**A small note.** This is my personal site. Views are my own and do not represent my employer."
     }
    ]
   }

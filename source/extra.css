@@ -229,3 +229,4 @@ html:not(.basic) .ph{animation:phin .8s cubic-bezier(.2,.9,.2,1) .05s both}
  @keyframes phin{from{opacity:0;transform:rotate(2.5deg) translateY(14px) scale(.96)}}
 }
 @media(min-width:860px){html:not([data-skin]):not(#_) .xbanner.hasph h1{font-size:clamp(3rem,5.9vw,5.4rem);white-space:nowrap}}
+.railnav button{min-width:44px;min-height:44px}
