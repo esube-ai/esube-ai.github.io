@@ -21,7 +21,7 @@
   "mark_domain": "person"
  },
  "footer": {
-  "text": "© 2026 Esube Bekele. Last updated December 16, 2026. Views are my own and do not represent my employer.",
+  "text": "© 2026 Esube Bekele. Last updated December 17, 2026. Views are my own and do not represent my employer.",
   "link": [
    "Contact",
    "contact"
@@ -45,7 +45,7 @@
      "facts": [
       "**Alexandria, Virginia**",
       "**IQT (In-Q-Tel)**",
-      "Updated **Dec 16, 2026**"
+      "Updated **Dec 17, 2026**"
      ],
      "byline": {
       "text": "How I got here: the **full journey**",
@@ -95,7 +95,7 @@
       "Thinking about world models and physical AI",
       "40 publications on robots, virtual reality and computer vision",
       "Five ICLR workshops on practical ML for developing countries",
-      "Area Chair at CVPR 2026",
+      "Area Chair at ICCV 2027 and CVPR 2026",
       "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021",
       "From Bahir Dar to Mekelle to Nashville to Washington, D.C."
      ]
@@ -226,10 +226,22 @@
          }
         },
         {
-         "kicker": "2026",
-         "title": "Area Chair at CVPR 2026",
-         "text": "On the program committee of the IEEE/CVF Conference on Computer Vision and Pattern Recognition.",
-         "href": "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"
+         "kicker": "2026 and 2027",
+         "title": "Area Chair at CVPR and ICCV",
+         "text": "On the program committees of CVPR 2026 and ICCV 2027.",
+         "sheet": {
+          "text": "I serve as an area chair for CVPR 2026 and for ICCV 2027, overseeing the review of submitted papers.",
+          "links": [
+           [
+            "ICCV 2027",
+            "https://iccv.thecvf.com/Conferences/2027"
+           ],
+           [
+            "CVPR 2026 program committee",
+            "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"
+           ]
+          ]
+         }
         },
         {
          "kicker": "2020 and 2021",
@@ -298,6 +310,13 @@
        "type": "cards",
        "swipe_on_phones": false,
        "items": [
+        {
+         "kicker": "2027",
+         "title": "Area Chair, ICCV 2027",
+         "meta": "ICCV · program committee",
+         "text": "Area chair for the International Conference on Computer Vision, overseeing the review of submitted papers.",
+         "href": "https://iccv.thecvf.com/Conferences/2027"
+        },
         {
          "kicker": "2026",
          "title": "Area Chair, CVPR 2026",
@@ -1567,6 +1586,11 @@
       {
        "type": "facts",
        "rows": [
+        [
+         "2027",
+         "Area Chair, ICCV 2027",
+         "https://iccv.thecvf.com/Conferences/2027"
+        ],
         [
          "2026",
          "Area Chair, CVPR 2026",
