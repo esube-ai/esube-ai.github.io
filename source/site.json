@@ -104,7 +104,7 @@
     "sameAs": [
      "https://www.linkedin.com/in/esube",
      "https://scholar.google.com/citations?user=XzrEiFUAAAAJ&hl=en",
-     "https://github.com/esube",
+     "https://github.com/esube-ai",
      "https://orcid.org/0000-0002-3306-4583",
      "https://www.researchgate.net/profile/Esube_Bekele",
      "https://www.academictree.org/etree/tree.php?pid=765276"
@@ -172,7 +172,7 @@
       ],
       [
        "GitHub",
-       "https://github.com/esube"
+       "https://github.com/esube-ai"
       ],
       [
        "ORCID",
@@ -388,7 +388,15 @@
          "kicker": "2015",
          "title": "3rd place on Kaggle",
          "text": "Grasp-and-Lift EEG Detection, and Competition Master rank.",
-         "go": "cv"
+         "sheet": {
+          "text": "Our team, HEDJ, placed third in Kaggle's Grasp-and-Lift EEG Detection competition: Tim Hochberg, Elena Cuoco, Jing Fan and me.",
+          "links": [
+           [
+            "Code on GitHub",
+            "https://github.com/esube/EEG-Grasp-Kaggle"
+           ]
+          ]
+         }
         },
         {
          "kicker": "2015",
@@ -666,7 +674,7 @@
         ],
         [
          "GitHub",
-         "https://github.com/esube"
+         "https://github.com/esube-ai"
         ],
         [
          "ORCID",
@@ -1462,6 +1470,48 @@
        ]
       }
      ]
+    },
+    {
+     "type": "section",
+     "title": "Open-source code",
+     "cap": "Code I've published, and where to find the rest.",
+     "blocks": [
+      {
+       "type": "cards",
+       "swipe_on_phones": false,
+       "items": [
+        {
+         "kicker": "2015",
+         "title": "Grasp-and-Lift EEG Detection, 3rd place on Kaggle",
+         "meta": "Python · convolutional networks",
+         "text": "Our team's third-place solution for detecting hand movements from EEG signals.",
+         "sheet": {
+          "text": "The third-place solution to Kaggle's Grasp-and-Lift EEG Detection competition, by Team HEDJ: Tim Hochberg, Elena Cuoco, Jing Fan and me. It relies on convolutional networks with very little preprocessing of the signals.",
+          "links": [
+           [
+            "Code on GitHub",
+            "https://github.com/esube/EEG-Grasp-Kaggle"
+           ]
+          ]
+         }
+        },
+        {
+         "kicker": "Earlier",
+         "title": "Earlier repositories",
+         "meta": "github.com/esube",
+         "text": "Public repositories from my Vanderbilt and Naval Research Laboratory years.",
+         "href": "https://github.com/esube"
+        },
+        {
+         "kicker": "Now",
+         "title": "Current GitHub",
+         "meta": "github.com/esube-ai",
+         "text": "Where my newer public work lives.",
+         "href": "https://github.com/esube-ai"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -2030,7 +2080,9 @@
          "meta": "Award",
          "where": "Kaggle",
          "when": "2015",
-         "text": "Third place in the Grasp-and-Lift EEG Detection competition, and Competition Master rank."
+         "text": "Third place in the Grasp-and-Lift EEG Detection competition with Team HEDJ (Tim Hochberg, Elena Cuoco, Jing Fan and me), and Competition Master rank.",
+         "href": "https://github.com/esube/EEG-Grasp-Kaggle",
+         "link_label": "Code on GitHub"
         },
         {
          "year": 2015,
@@ -2144,7 +2196,7 @@
       ],
       [
        "GitHub",
-       "https://github.com/esube"
+       "https://github.com/esube-ai"
       ],
       [
        "ORCID",
