@@ -269,6 +269,14 @@ MORE = {"Glimpses": ("See the full journey", "cv"), "Professional services": ("S
 for b in site["pages"][0]["blocks"]:
     if b.get("type") == "section" and b.get("title") in MORE: b["more"] = {"text": MORE[b["title"]][0], "go": MORE[b["title"]][1]}
 assert sum(1 for b in site["pages"][0]["blocks"] if b.get("more")) == len(MORE)
+for pg in site["pages"]:
+    secs = [b for b in pg["blocks"] if b.get("type") == "section" and b.get("title")]
+    if pg["id"] == "cv":
+        for b in secs: b["collapsible"] = True
+        pg["blocks"].insert(0, {"type": "foldall"})
+    elif pg["id"] == "home":
+        for b in secs:
+            if any(x.get("type") == "years" for x in b.get("blocks", [])): b["collapsible"] = True
 json.dump(site, open(os.path.join(HERE, "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 S = ["# Sources for esube.fyi (built December 16, 2026)", "",

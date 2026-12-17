@@ -502,7 +502,8 @@
      "more": {
       "text": "See the full CV",
       "go": "cv"
-     }
+     },
+     "collapsible": true
     },
     {
      "type": "section",
@@ -674,7 +675,8 @@
      "more": {
       "text": "See education and coursework",
       "go": "cv"
-     }
+     },
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1358,6 +1360,9 @@
    "label": "CV",
    "blocks": [
     {
+     "type": "foldall"
+    },
+    {
      "type": "section",
      "title": "Where I've been",
      "cap": "From teaching in Mekelle to leading technology at IQT, newest first by the year each role began. Tap a row for detail.",
@@ -1466,7 +1471,8 @@
         }
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1506,7 +1512,8 @@
         }
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1530,7 +1537,8 @@
         ]
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1639,7 +1647,8 @@
         }
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1670,7 +1679,8 @@
         ]
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1862,7 +1872,8 @@
         }
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1945,7 +1956,8 @@
         }
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1965,7 +1977,8 @@
         ]
        ]
       }
-     ]
+     ],
+     "collapsible": true
     },
     {
      "type": "section",
@@ -1981,7 +1994,8 @@
         }
        ]
       }
-     ]
+     ],
+     "collapsible": true
     }
    ]
   },

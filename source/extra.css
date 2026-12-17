@@ -247,3 +247,21 @@ html:not([data-skin]):not(#_) .sheet .acts2 .ghost{color:#0f4c81;background:line
 .yrs.tline .lst button{position:relative}
 .yrs.tline .puby .lst button::before{content:none}
 html[data-skin] .yrs.tline::before{box-shadow:none}html[data-skin] .yrs.tline .puby>h3::before{box-shadow:0 0 0 3px var(--bg,#000)}
+
+/* collapsible sections */
+details.fold>summary{padding:6px 0;margin-bottom:8px;border-radius:26px;-webkit-tap-highlight-color:transparent;transition:padding .25s,background .25s,box-shadow .25s}
+details.fold>summary:focus-visible{outline:2.5px solid var(--jade);outline-offset:4px}
+html:not([data-skin]):not(#_) .fchev{border:0;color:#0f4c81;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.28));box-shadow:var(--g-rim),0 8px 20px rgba(46,52,130,.16);transition:transform .3s cubic-bezier(.2,1.2,.3,1)}
+details.fold>summary:active .fchev{transform:scale(.92)}
+html:not([data-skin]):not(#_) details.fold:not([open])>summary{padding:14px 14px 14px 22px;background:var(--g-fill);box-shadow:var(--g-rim),var(--g-shadow)}
+html:not(.basic):not([data-skin]):not(#_) details.fold:not([open])>summary{-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html.basic:not([data-skin]):not(#_) details.fold:not([open])>summary{background:rgba(255,255,255,.82)}
+details.fold:not([open]){margin-top:22px}
+details.fold:not([open])+details.fold:not([open]){margin-top:12px}
+details.fold:not([open])>summary h2{font-size:clamp(1.3rem,4.2vw,1.7rem)}
+@keyframes foldin{from{opacity:0;transform:translateY(-8px)}}
+html:not(.basic) details.fold[open]>.foldb{animation:foldin .32s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){details.fold[open]>.foldb{animation:none!important}}
+.foldall button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;font-family:var(--sans);font-size:.98rem;font-weight:600}
+html:not([data-skin]):not(#_) .foldall button{color:#0f4c81;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22));box-shadow:var(--g-rim),0 10px 24px rgba(46,52,130,.16)}
+html[data-skin] .foldall button{background:var(--pane);color:var(--ink);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.5)}
