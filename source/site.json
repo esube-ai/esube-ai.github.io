@@ -590,7 +590,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "I do applied research in computer vision, machine learning and robotics, mainly video analytics, human-centric vision and medical imaging.\n\nI studied electrical engineering at Bahir Dar University, graduating with great distinction and ranked 3rd in the Faculty of Engineering, then joined Mekelle University as junior faculty before moving to Vanderbilt for graduate school. My PhD in Vanderbilt's Robotics and Autonomous Systems Lab was on robotic and virtual reality systems for autism and schizophrenia therapy; it led to several papers, three book chapters and a patent.\n\nAt Vanderbilt I served as vice president for academic affairs of the Graduate Student Council and as secretary of the Organization of Black Graduate and Professional Students.\n\nOn the side I took on Kaggle machine learning competitions, winning 3rd place for EEG-based grasp detection for robotic prostheses and reaching Competition Master rank. I also pitched a dexterous 6-DOF laparoscopic manipulator at the Tennessee TechVenture Challenge and was a regular at Hack Nashville. I've worked with most of the major machine learning frameworks; PyTorch is my favorite."
+       "text": "I do applied research in computer vision, machine learning and robotics, mainly video analytics, human-centric vision and medical imaging.\n\nI studied electrical engineering at Bahir Dar University, graduating with great distinction and ranked 3rd in the Faculty of Engineering, then joined Mekelle University as junior faculty before moving to Vanderbilt for graduate school. My PhD in Vanderbilt's Robotics and Autonomous Systems Lab was on robotic and virtual reality systems for autism and schizophrenia therapy; it led to several papers, three book chapters and a patent.\n\nAt Vanderbilt I served as vice president for academic affairs of the Graduate Student Council and as secretary of the Organization of Black Graduate and Professional Students.\n\nOn the side I took on Kaggle machine learning competitions, winning 3rd place for EEG-based grasp detection for robotic prostheses and reaching Competition Master rank. I also pitched a dexterous 6-DOF laparoscopic manipulator at the Tennessee TechVenture Challenge and was a regular at Hack Nashville. I've worked with most of the major machine learning frameworks; PyTorch is my favorite.\n\nIn 2026 I joined the Strategy and Statecraft Fellowship at the Center for Strategic and International Studies (CSIS), a year-long program on foreign policy, national security and strategic thought."
       }
      ],
      "more": {
@@ -1341,59 +1341,107 @@
     {
      "type": "section",
      "title": "Where I've been",
-     "cap": "From teaching in Mekelle to leading technology at IQT.",
+     "cap": "From teaching in Mekelle to leading technology at IQT, newest first by the year each role began. Tap a row for detail.",
      "blocks": [
       {
-       "type": "timeline",
+       "type": "years",
        "items": [
         {
-         "when": "Apr 2024 to present",
-         "title": "Vice President of Technology, IQT (In-Q-Tel)",
-         "text": "Alexandria, Virginia. Leading core technology areas of applied AI, generative AI, computer vision and related topics."
+         "year": 2026,
+         "title": "Strategy and Statecraft Fellow, CSIS",
+         "meta": "2026 to 2027",
+         "when": "2026 to 2027",
+         "where": "Center for Strategic and International Studies, Washington, D.C.",
+         "text": "A fellow of the Strategy and Statecraft Fellowship, a year-long program that brings together leaders from business, government and academia on foreign policy, national security and strategic thought.",
+         "links": [
+          [
+           "2026-2027 fellows",
+           "https://www.csis.org/programs/strategy-and-statecraft/current-fellows"
+          ],
+          [
+           "About the fellowship",
+           "https://www.csis.org/programs/strategy-and-statecraft/fellowship"
+          ]
+         ]
         },
         {
-         "when": "Apr 2022 to Apr 2024",
+         "year": 2024,
+         "title": "Vice President of Technology, IQT (In-Q-Tel)",
+         "meta": "Apr 2024 to present",
+         "when": "Apr 2024 to present",
+         "where": "Alexandria, Virginia",
+         "text": "Leading core technology areas of applied AI, generative AI, computer vision and related topics."
+        },
+        {
+         "year": 2022,
          "title": "Senior Technology Architect, IQT (In-Q-Tel)",
+         "meta": "Apr 2022 to Apr 2024",
+         "when": "Apr 2022 to Apr 2024",
+         "where": "IQT (In-Q-Tel)",
          "text": "Investing and innovating at the intersection of venture capital, technology and national security."
         },
         {
-         "when": "Apr 2021 to May 2022",
+         "year": 2021,
          "title": "Technology Architect, IQT (In-Q-Tel)",
-         "text": "Arlington, Virginia."
+         "meta": "Apr 2021 to May 2022",
+         "when": "Apr 2021 to May 2022",
+         "where": "Arlington, Virginia",
+         "text": "Technology architect at IQT."
         },
         {
-         "when": "Apr 2019 to Apr 2021",
+         "year": 2019,
          "title": "Member of Technical Staff, Computer Vision, IQT (In-Q-Tel)",
-         "text": "Arlington, Virginia."
+         "meta": "Apr 2019 to Apr 2021",
+         "when": "Apr 2019 to Apr 2021",
+         "where": "Arlington, Virginia",
+         "text": "Member of the technical staff for computer vision at IQT."
         },
         {
-         "when": "Dec 2015 to Mar 2019",
+         "year": 2015,
          "title": "National Research Council Fellow, U.S. Naval Research Laboratory",
-         "text": "Washington, D.C. Postdoctoral research fellow under the NRC Research Associateship Program, at the laboratory from January 2016. Machine learning and computer vision with Greg Trafton and Wallace Lawson."
+         "meta": "Dec 2015 to Mar 2019",
+         "when": "Dec 2015 to Mar 2019",
+         "where": "Washington, D.C.",
+         "text": "Postdoctoral research fellow under the NRC Research Associateship Program, at the laboratory from January 2016. Machine learning and computer vision with Greg Trafton and Wallace Lawson."
         },
         {
-         "when": "Aug 2010 to Dec 2015",
-         "title": "Research Assistant, Vanderbilt University",
-         "text": "Nashville. Developed and tested robot-mediated and virtual reality based assistive technology for children with autism; supervised undergraduate and high school interns. Robotics, VR/AR, signal processing and machine learning with Nilanjan Sarkar."
-        },
-        {
-         "when": "Jun to Aug 2014",
+         "year": 2014,
          "title": "Summer Research Intern, U.S. Naval Research Laboratory",
+         "meta": "Jun to Aug 2014",
+         "when": "Jun to Aug 2014",
+         "where": "Washington, D.C.",
          "text": "Naval Research Enterprise Internship Program, with Greg Trafton and Wallace Lawson. Touch recognition for a robotic firefighter, using the Octavia robot as a platform."
         },
         {
-         "when": "Jun 2009 to Aug 2010",
-         "title": "Engineering Intern (Computer Vision Engineer), Universal Robotics Inc.",
-         "text": "Part-time. Vision and robot path planning for automated material handling; particle-filter object tracking and feature-based object recognition."
+         "year": 2010,
+         "title": "Research Assistant, Vanderbilt University",
+         "meta": "Aug 2010 to Dec 2015",
+         "when": "Aug 2010 to Dec 2015",
+         "where": "Nashville, Tennessee",
+         "text": "Developed and tested robot-mediated and virtual reality based assistive technology for children with autism; supervised undergraduate and high school interns. Robotics, VR/AR, signal processing and machine learning with Nilanjan Sarkar."
         },
         {
-         "when": "Aug 2007 to Aug 2010",
+         "year": 2009,
+         "title": "Engineering Intern (Computer Vision Engineer), Universal Robotics Inc.",
+         "meta": "Jun 2009 to Aug 2010",
+         "when": "Jun 2009 to Aug 2010",
+         "where": "Universal Robotics Inc. · part-time",
+         "text": "Vision and robot path planning for automated material handling; particle-filter object tracking and feature-based object recognition."
+        },
+        {
+         "year": 2007,
          "title": "Teaching Assistant, Vanderbilt University",
+         "meta": "Aug 2007 to Aug 2010",
+         "when": "Aug 2007 to Aug 2010",
+         "where": "Nashville, Tennessee",
          "text": "Led labs for embedded systems, microcontrollers, image processing and computer vision classes, alongside computer vision and machine learning research with Alan Peters."
         },
         {
-         "when": "Aug 2005 to Aug 2007",
+         "year": 2005,
          "title": "Assistant Lecturer, Mekelle University",
+         "meta": "Aug 2005 to Aug 2007",
+         "when": "Aug 2005 to Aug 2007",
+         "where": "Mekelle University",
          "text": "Taught undergraduate courses and supervised senior projects; Faculty Officer of the Practicum office of the Faculty of Engineering."
         }
        ]
