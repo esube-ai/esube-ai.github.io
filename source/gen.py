@@ -144,10 +144,54 @@ COURSES = [
  K(2007, "Fall", "Advanced Artificial Intelligence", "CS 360", "G. Biswas"), K(2007, "Fall", "Intro. to Robotics", "EECE/ME 271", "G. Cook"),
 ]
 
+U = "https://esube.fyi/"
+JSONLD = {"@context": "https://schema.org", "@graph": [
+ {"@type": "WebSite", "@id": U + "#website", "url": U, "name": "Esube Bekele", "inLanguage": "en", "publisher": {"@id": U + "#person"}},
+ {"@type": "ProfilePage", "@id": U + "#profilepage", "url": U, "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision", "isPartOf": {"@id": U + "#website"}, "about": {"@id": U + "#person"}, "mainEntity": {"@id": U + "#person"}, "dateModified": "2026-12-17", "primaryImageOfPage": U + "portrait.jpg"},
+ {"@type": "Person", "@id": U + "#person", "name": "Esube Bekele", "givenName": "Esube", "familyName": "Bekele",
+  "alternateName": ["Esubalew Bekele", "Esubalew T. Bekele", "Esube Tamirat Bekele", "Esubalew Tamirat Bekele"],
+  "url": U, "mainEntityOfPage": {"@id": U + "#profilepage"}, "image": U + "portrait.jpg",
+  "description": "Vice President of Technology at IQT (In-Q-Tel), working on applied AI, generative AI and computer vision.",
+  "jobTitle": "Vice President of Technology",
+  "worksFor": {"@type": "Organization", "name": "IQT (In-Q-Tel)", "url": "https://www.iqt.org/"},
+  "workLocation": {"@type": "Place", "name": "Alexandria, Virginia, United States"},
+  "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Vanderbilt University"}, {"@type": "CollegeOrUniversity", "name": "Bahir Dar University"}],
+  "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "PhD, Electrical Engineering and Computer Science", "credentialCategory": "degree", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Vanderbilt University"}}],
+  "knowsAbout": ["Artificial intelligence", "Generative AI", "Computer vision", "Machine learning", "Robotics", "Virtual reality", "Human-robot interaction"],
+  "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0002-3306-4583"},
+  "sameAs": [u for _, u in PROFILES if "publons" not in u]}]}
+LLMS = """# Esube Bekele
+
+> Official personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel). This site, https://esube.fyi/, replaces the older page at esube.github.io, which is out of date (last updated 2018).
+
+Last updated: 2026-12-17
+
+## Who
+- Vice President of Technology at IQT (In-Q-Tel), Alexandria, Virginia, since April 2024; at IQT since April 2019.
+- Focus: applied AI, generative AI and computer vision.
+- Strategy and Statecraft Fellow, Center for Strategic and International Studies (CSIS), 2026 to 2027.
+- Previously: National Research Council fellow at the U.S. Naval Research Laboratory (Dec 2015 to Mar 2019).
+- PhD (2015) and MS (2009), Electrical Engineering and Computer Science, Vanderbilt University; BS (2005), Bahir Dar University.
+- Publishes as Esube Bekele, Esubalew Bekele and Esubalew T. Bekele.
+
+## Pages (one document, sections by anchor)
+- [Home](https://esube.fyi/#home): introduction, highlights, professional services by year
+- [Research](https://esube.fyi/#research): robots and virtual reality for autism and schizophrenia intervention; perception for human-robot teams
+- [Publications](https://esube.fyi/#publications): journal papers, conference papers, book chapters and IQT articles, by year
+- [Projects](https://esube.fyi/#projects): systems built
+- [CV](https://esube.fyi/#cv): experience, education, coursework, skills, services, honors
+- [Contact](https://esube.fyi/#contact): profile links
+
+## Profiles
+""" + "\n".join("- [%s](%s)" % (l, u) for l, u in PROFILES if "publons" not in u) + "\n"
+
 site = {
  "title": "Esube Bekele",
+ "title_tag": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
+ "site_name": "Esube Bekele", "updated": "2026-12-17", "extra_files": ["llms.txt"],
  "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
- "description": "Personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel): research, publications, projects and career.",
+ "description": "Official site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel) and CSIS Strategy and Statecraft Fellow. Research, publications, professional services and CV in AI and computer vision.",
+ "jsonld": JSONLD,
  "author": "Esube Bekele", "lang": "en", "site_url": "https://esube.fyi/", "host_subdomain_regex": "", "indexable": True, "skin": "light",
  "colours": {"primary": "#0f4c81", "second": "#3b1f6e", "third": "#0f8a6c"},
  "brand": {"word": "Esube", "accent_word": "Bekele", "tagline": "Applied AI · Computer Vision", "nav": "Esube Bekele", "mark_domain": "person"},
@@ -155,7 +199,7 @@ site = {
  "pages": [
   {"id": "home", "label": "Home", "blocks": [
    {"type": "banner", "frame": True, "photo": {"src": "portrait.jpg", "alt": "Portrait of Esube Bekele"}, "title": "Hi, I'm Esube.",
-    "sub": "I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
+    "sub": "I'm Esube Bekele. I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
     "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 17, 2026**"],
     "byline": {"text": "How I got here: the **full journey**", "go": "cv"},
     "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]},
@@ -277,6 +321,7 @@ for pg in site["pages"]:
     elif pg["id"] == "home":
         for b in secs:
             if any(x.get("type") == "years" for x in b.get("blocks", [])): b["collapsible"] = True
+open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(LLMS)
 json.dump(site, open(os.path.join(HERE, "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 S = ["# Sources for esube.fyi (built December 16, 2026)", "",

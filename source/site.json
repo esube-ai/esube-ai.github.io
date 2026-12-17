@@ -1,7 +1,117 @@
 {
  "title": "Esube Bekele",
+ "title_tag": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
+ "site_name": "Esube Bekele",
+ "updated": "2026-12-17",
+ "extra_files": [
+  "llms.txt"
+ ],
  "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
- "description": "Personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel): research, publications, projects and career.",
+ "description": "Official site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel) and CSIS Strategy and Statecraft Fellow. Research, publications, professional services and CV in AI and computer vision.",
+ "jsonld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "WebSite",
+    "@id": "https://esube.fyi/#website",
+    "url": "https://esube.fyi/",
+    "name": "Esube Bekele",
+    "inLanguage": "en",
+    "publisher": {
+     "@id": "https://esube.fyi/#person"
+    }
+   },
+   {
+    "@type": "ProfilePage",
+    "@id": "https://esube.fyi/#profilepage",
+    "url": "https://esube.fyi/",
+    "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
+    "isPartOf": {
+     "@id": "https://esube.fyi/#website"
+    },
+    "about": {
+     "@id": "https://esube.fyi/#person"
+    },
+    "mainEntity": {
+     "@id": "https://esube.fyi/#person"
+    },
+    "dateModified": "2026-12-17",
+    "primaryImageOfPage": "https://esube.fyi/portrait.jpg"
+   },
+   {
+    "@type": "Person",
+    "@id": "https://esube.fyi/#person",
+    "name": "Esube Bekele",
+    "givenName": "Esube",
+    "familyName": "Bekele",
+    "alternateName": [
+     "Esubalew Bekele",
+     "Esubalew T. Bekele",
+     "Esube Tamirat Bekele",
+     "Esubalew Tamirat Bekele"
+    ],
+    "url": "https://esube.fyi/",
+    "mainEntityOfPage": {
+     "@id": "https://esube.fyi/#profilepage"
+    },
+    "image": "https://esube.fyi/portrait.jpg",
+    "description": "Vice President of Technology at IQT (In-Q-Tel), working on applied AI, generative AI and computer vision.",
+    "jobTitle": "Vice President of Technology",
+    "worksFor": {
+     "@type": "Organization",
+     "name": "IQT (In-Q-Tel)",
+     "url": "https://www.iqt.org/"
+    },
+    "workLocation": {
+     "@type": "Place",
+     "name": "Alexandria, Virginia, United States"
+    },
+    "alumniOf": [
+     {
+      "@type": "CollegeOrUniversity",
+      "name": "Vanderbilt University"
+     },
+     {
+      "@type": "CollegeOrUniversity",
+      "name": "Bahir Dar University"
+     }
+    ],
+    "hasCredential": [
+     {
+      "@type": "EducationalOccupationalCredential",
+      "name": "PhD, Electrical Engineering and Computer Science",
+      "credentialCategory": "degree",
+      "recognizedBy": {
+       "@type": "CollegeOrUniversity",
+       "name": "Vanderbilt University"
+      }
+     }
+    ],
+    "knowsAbout": [
+     "Artificial intelligence",
+     "Generative AI",
+     "Computer vision",
+     "Machine learning",
+     "Robotics",
+     "Virtual reality",
+     "Human-robot interaction"
+    ],
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "ORCID",
+     "value": "0000-0002-3306-4583"
+    },
+    "sameAs": [
+     "https://www.linkedin.com/in/esube",
+     "https://scholar.google.com/citations?user=XzrEiFUAAAAJ&hl=en",
+     "https://github.com/esube",
+     "https://orcid.org/0000-0002-3306-4583",
+     "https://www.researchgate.net/profile/Esube_Bekele",
+     "https://www.academictree.org/etree/tree.php?pid=765276"
+    ]
+   }
+  ]
+ },
  "author": "Esube Bekele",
  "lang": "en",
  "site_url": "https://esube.fyi/",
@@ -41,7 +151,7 @@
       "alt": "Portrait of Esube Bekele"
      },
      "title": "Hi, I'm Esube.",
-     "sub": "I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
+     "sub": "I'm Esube Bekele. I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
      "facts": [
       "**Alexandria, Virginia**",
       "**IQT (In-Q-Tel)**",
