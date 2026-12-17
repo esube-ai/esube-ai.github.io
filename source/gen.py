@@ -79,6 +79,30 @@ PROFILES = [["LinkedIn", LI], ["Google Scholar", "https://scholar.google.com/cit
             ["ORCID", "https://orcid.org/0000-0002-3306-4583"], ["ResearchGate", "https://www.researchgate.net/profile/Esube_Bekele"],
             ["Academic Tree", "https://www.academictree.org/etree/tree.php?pid=765276"], ["Publons", "https://publons.com/author/1521761/esube-bekele"]]
 
+CSIS = "https://www.csis.org/programs/strategy-and-statecraft/current-fellows"
+CVPR26 = "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"
+PML = {y: (t, u) for y, t, u in ICLR}
+def pml(y): return {"year": int(y), "title": "Organizer, ICLR Practical ML workshop", "meta": "ICLR %s" % y, "text": "Co-organizer of the %s." % PML[y][0], "href": PML[y][1], "link_label": "ICLR workshop page"}
+SERVICE = [
+ {"year": 2027, "title": "Area Chair, ICCV 2027", "meta": "ICCV · program committee", "text": "Area chair for the International Conference on Computer Vision, overseeing the review of submitted papers.", "href": "https://iccv.thecvf.com/Conferences/2027", "link_label": "ICCV 2027"},
+ {"year": 2026, "title": "Strategy and Statecraft Fellow, CSIS", "meta": "CSIS · 2026 to 2027 cohort", "when": "2026 to 2027", "text": "A fellow of the Strategy and Statecraft Fellowship at the Center for Strategic and International Studies, a year-long program on foreign policy, national security and strategic thought.", "links": [["2026-2027 fellows", CSIS], ["About the fellowship", "https://www.csis.org/programs/strategy-and-statecraft/fellowship"]]},
+ {"year": 2026, "title": "Area Chair, CVPR 2026", "meta": "CVPR · program committee", "text": "Area chair for the IEEE/CVF Conference on Computer Vision and Pattern Recognition.", "href": CVPR26, "link_label": "CVPR 2026 program committee"},
+ {"year": 2026, "title": "Area Chair, ECCV 2026", "meta": "ECCV · program committee", "text": "Area chair for the European Conference on Computer Vision.", "href": CSIS, "link_label": "CSIS fellow biography"},
+ {"year": 2025, "title": "Panel moderator, AI Convening to ACT", "meta": "National Cryptologic Foundation", "when": "December 2025", "text": "Moderated the Agentic AI Startup Panel.", "href": NCF, "link_label": "Agenda"},
+ pml("2024"), pml("2023"), pml("2022"),
+ {"year": 2021, "title": "Virtual Experience Chair, ICCV 2021", "meta": "ICCV · organizing committee", "text": "Virtual Experience Chair for the International Conference on Computer Vision.", "links": [["ICCV 2021 organizers", "https://iccv2021.thecvf.com/organizers"], ["CSIS fellow biography", CSIS]]},
+ pml("2021"),
+ {"year": 2020, "title": "Logistics Chair, ICLR 2020", "meta": "ICLR · organizing committee", "text": "ICLR 2020 was planned for Addis Ababa and was held fully online. Timnit Gebru and I served as Logistics Chairs.", "links": [["ICLR 2020 committees", "https://iclr.cc/Conferences/2020/Committees"], ["Gone virtual: lessons from ICLR 2020", "https://iclr-conf.medium.com/gone-virtual-lessons-from-iclr2020-1743ce6164a3"]]},
+ pml("2020"),
+ {"year": 2020, "title": "Program Committee, NeurIPS Competition Track", "meta": "NeurIPS 2020", "text": "Reviewed and helped select competition proposals.", "href": "https://neurips.cc/Conferences/2020/CompetitionTrack", "link_label": "NeurIPS 2020 Competition Track"},
+ {"year": 2020, "title": "Reviewer, NeurIPS 2020", "meta": "NeurIPS", "text": "Reviewer for the conference.", "href": "https://neurips.cc/Conferences/2020/ProgramCommittee", "link_label": "2020 reviewers"},
+ {"year": 2019, "title": "Organizer, Black in AI workshop", "meta": "NeurIPS 2019", "text": "An organizer of the Black in AI workshop in Vancouver.", "href": "https://media.neurips.cc/Conferences/NeurIPS2019/DiversityBrochure2019.pdf", "link_label": "NeurIPS 2019 diversity brochure"},
+ {"year": 2019, "title": "Reviewer, NeurIPS 2019", "meta": "NeurIPS", "text": "Reviewer for the conference.", "href": "https://neurips.cc/Conferences/2019/Reviewers", "link_label": "2019 reviewers"},
+ {"year": 2018, "title": "Workshop Co-Chair, Black in AI", "meta": "NeurIPS 2018", "text": "Co-chaired the Black in AI workshop in Montreal and served on its program committee.", "href": "https://www.blackinai.org/event/2018-black-in-ai-workshop", "link_label": "2018 workshop"},
+ {"year": 2018, "title": "Reviewer and meta-reviewer, NeurIPS 2018", "meta": "NeurIPS", "text": "Reviewer and meta-reviewer for the conference.", "href": "https://neurips.cc/Conferences/2018/Reviewers", "link_label": "2018 reviewers"},
+ {"year": "Editorial", "title": "Associate Editor-in-Chief, Pattern Recognition", "meta": "Journal · Elsevier", "when": "Past role", "text": "Served as Associate Editor-in-Chief of the Pattern Recognition journal.", "href": CSIS, "link_label": "CSIS fellow biography"},
+]
+
 site = {
  "title": "Esube Bekele",
  "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
@@ -94,7 +118,7 @@ site = {
     "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 17, 2026**"],
     "byline": {"text": "How I got here: the **full journey**", "go": "cv"},
     "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]},
-   {"type": "ticker", "label": "Highlights", "sep": "   /   ", "items": ["Now: VP of Technology at IQT", "Thinking about world models and physical AI", "40 publications on robots, virtual reality and computer vision", "Five ICLR workshops on practical ML for developing countries", "Area Chair at ICCV 2027 and CVPR 2026", "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021", "From Bahir Dar to Mekelle to Nashville to Washington, D.C."]},
+   {"type": "ticker", "label": "Highlights", "sep": "   /   ", "items": ["Now: VP of Technology at IQT", "Thinking about world models and physical AI", "40 publications on robots, virtual reality and computer vision", "Five ICLR workshops on practical ML for developing countries", "CSIS Strategy and Statecraft Fellow, 2026 to 2027", "Area Chair at ICCV 2027, CVPR 2026 and ECCV 2026", "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021", "From Bahir Dar to Mekelle to Nashville to Washington, D.C."]},
    {"type": "buttons", "label": "Start here", "items": [["Say hello", "#contact"], ["See what I've built", "#projects"], ["Read my papers", "#publications"]]},
    {"type": "section", "title": "Glimpses", "cap": "A few moments from the journey. Tap a card and I'll tell you more.", "blocks": [
     {"type": "cards", "layout": "rail", "items": [
@@ -106,30 +130,16 @@ site = {
       "sheet": {"text": "Work from my fellowship at the U.S. Naval Research Laboratory with Wallace Lawson and colleagues.", "links": [["MAResNet, FG 2017", L("Multi-attribute Residual")], ["Explanatory bias, CVPR Workshops 2018", L("Implementing a Robust")], ["The Deeper, the Better, FG 2019", L("The Deeper")]]}},
      {"kicker": "Service · 2020 to 2024", "title": "Practical ML for developing countries", "figure": ["5", "ICLR workshops"], "text": "A workshop series I've helped organize on machine learning when data and compute are scarce.", "go": "cv"},
      {"kicker": "Dec 2025", "title": "Moderating the Agentic AI Startup Panel", "text": "At the National Cryptologic Foundation's AI Convening to ACT.", "sheet": {"text": "I moderated the Agentic AI Startup Panel at the National Cryptologic Foundation's AI Convening to ACT in December 2025.", "links": [["Agenda", NCF]]}},
-     {"kicker": "2026 and 2027", "title": "Area Chair at CVPR and ICCV", "text": "On the program committees of CVPR 2026 and ICCV 2027.", "sheet": {"text": "I serve as an area chair for CVPR 2026 and for ICCV 2027, overseeing the review of submitted papers.", "links": [["ICCV 2027", "https://iccv.thecvf.com/Conferences/2027"], ["CVPR 2026 program committee", "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"]]}},
+     {"kicker": "2026 and 2027", "title": "Area Chair at CVPR, ECCV and ICCV", "text": "On the program committees of CVPR 2026, ECCV 2026 and ICCV 2027.", "go": "cv"},
      {"kicker": "2020 and 2021", "title": "Helping run ICLR and ICCV", "text": "Logistics Chair for ICLR 2020 and Virtual Experience Chair for ICCV 2021.", "sheet": {"text": "I served on the organizing committees of two major conferences: as a Logistics Chair for ICLR 2020 and as Virtual Experience Chair for ICCV 2021.", "links": [["ICLR 2020 committees", "https://iclr.cc/Conferences/2020/Committees"], ["ICCV 2021 organizers", "https://iccv2021.thecvf.com/organizers"]]}},
+     {"kicker": "2026 to 2027", "title": "Strategy and Statecraft Fellow at CSIS", "text": "A year-long fellowship on foreign policy, national security and strategic thought.", "sheet": {"text": "I am a 2026-2027 fellow of the Strategy and Statecraft Fellowship at the Center for Strategic and International Studies, which brings together leaders from business, government and academia.", "links": [["2026-2027 fellows", CSIS], ["About the fellowship", "https://www.csis.org/programs/strategy-and-statecraft/fellowship"]]}},
      {"kicker": "2015 to 2019", "title": "NRC fellowship at the Naval Research Laboratory", "text": "A National Research Council postdoctoral fellowship in Washington, D.C.", "go": "cv"},
      {"kicker": "2015", "title": "3rd place on Kaggle", "text": "Grasp-and-Lift EEG Detection, and Competition Master rank.", "go": "cv"},
      {"kicker": "2015", "title": "A patent on gait monitoring", "text": "Walking Aid System and Method of Gait Monitoring, from the instrumented cane project.", "sheet": {"text": "Patent: Walking Aid System and Method of Gait Monitoring, with N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani. The related paper is linked here.", "links": [["Instrumented cane paper, ICRA 2015", L("Design and implementation of an instrumented")]]}},
      {"kicker": "2013", "title": "IEEE VR Doctoral Consortium", "text": "Selected for the Doctoral Consortium at the IEEE Virtual Reality Conference.", "go": "cv"}]}]},
-   {"type": "section", "title": "Conference service", "cap": "My papers have appeared at CVPR Workshops, IEEE FG, ICRA, IEEE VR, RO-MAN, ICORR, ACII, the AAAI Fall Symposium, NIPS and GTC. Here is where I've given back.", "blocks": [
-    {"type": "cards", "swipe_on_phones": False, "items": [
-     {"kicker": "2027", "title": "Area Chair, ICCV 2027", "meta": "ICCV · program committee", "text": "Area chair for the International Conference on Computer Vision, overseeing the review of submitted papers.", "href": "https://iccv.thecvf.com/Conferences/2027"},
-     {"kicker": "2026", "title": "Area Chair, CVPR 2026", "meta": "CVPR · program committee", "text": "Area chair for the IEEE/CVF Conference on Computer Vision and Pattern Recognition.", "href": "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"},
-     {"kicker": "Dec 2025", "title": "Panel moderator, AI Convening to ACT", "meta": "National Cryptologic Foundation", "text": "Moderated the Agentic AI Startup Panel.", "href": NCF},
-     {"kicker": "2021", "title": "Virtual Experience Chair, ICCV 2021", "meta": "ICCV · organizing committee", "text": "Helped shape the virtual experience for the International Conference on Computer Vision.", "href": "https://iccv2021.thecvf.com/organizers"},
-     {"kicker": "2020", "title": "Logistics Chair, ICLR 2020", "meta": "ICLR · organizing committee", "text": "Co-chaired logistics with Timnit Gebru for the Eighth International Conference on Learning Representations.",
-      "sheet": {"text": "ICLR 2020 was planned for Addis Ababa and was held fully online. Timnit Gebru and I served as Logistics Chairs.", "links": [["ICLR 2020 committees", "https://iclr.cc/Conferences/2020/Committees"], ["Gone virtual: lessons from ICLR 2020", "https://iclr-conf.medium.com/gone-virtual-lessons-from-iclr2020-1743ce6164a3"]]}},
-     {"kicker": "2020 to 2024", "title": "Organizer, ICLR Practical ML workshops", "meta": "ICLR · five editions", "text": "Practical ML for Developing Countries, later Practical ML for limited/low resource settings (PML4LRS).",
-      "sheet": {"text": "I co-organized all five editions of this ICLR workshop series.", "facts": [[y, t, u] for y, t, u in ICLR]}},
-     {"kicker": "2020", "title": "Program Committee, NeurIPS Competition Track", "meta": "NeurIPS 2020", "text": "Reviewed and helped select competition proposals.", "href": "https://neurips.cc/Conferences/2020/CompetitionTrack"},
-     {"kicker": "2018 to 2020", "title": "Reviewer, NeurIPS", "meta": "NeurIPS 2018, 2019, 2020", "text": "Reviewer for three editions, and meta-reviewer in 2018.",
-      "sheet": {"text": "Reviewer lists published by the conference.", "links": [["2018 reviewers", "https://neurips.cc/Conferences/2018/Reviewers"], ["2019 reviewers", "https://neurips.cc/Conferences/2019/Reviewers"], ["2020 reviewers", "https://neurips.cc/Conferences/2020/ProgramCommittee"]]}},
-     {"kicker": "2018 and 2019", "title": "Black in AI", "meta": "Workshops at NeurIPS", "text": "Workshop Co-Chair and program committee member in 2018; organizer in 2019.",
-      "sheet": {"text": "I co-chaired the 2018 Black in AI workshop in Montreal and was an organizer of the 2019 workshop in Vancouver.", "links": [["2018 workshop", "https://www.blackinai.org/event/2018-black-in-ai-workshop"], ["NeurIPS 2019 diversity brochure", "https://media.neurips.cc/Conferences/NeurIPS2019/DiversityBrochure2019.pdf"]]}},
-     {"kicker": "Journal", "title": "Associate Editor-in-Chief, Pattern Recognition", "meta": "Editorial board · Elsevier", "text": "Editorial leadership for the Pattern Recognition journal."},
-     {"kicker": "2013", "title": "Doctoral Consortium, IEEE VR", "meta": "IEEE Virtual Reality", "text": "Took part in the Doctoral Consortium as a PhD student."}]}]},
-   {"type": "section", "title": "The short version", "cap": "Counted on December 16, 2026.", "blocks": [
+   {"type": "section", "title": "Service by year", "cap": "Conference, editorial and professional service, newest first. Tap a row for detail and a link. My papers have appeared at CVPR Workshops, IEEE FG, ICRA, IEEE VR, RO-MAN, ICORR, ACII, the AAAI Fall Symposium, NIPS and GTC.", "blocks": [
+    {"type": "years", "items": SERVICE}]},
+   {"type": "section", "title": "The short version", "cap": "Counted on December 17, 2026.", "blocks": [
     {"type": "tiles", "items": [{"value": "40", "label": "journal papers, conference papers and book chapters"}, {"value": "13", "label": "journal papers"}, {"value": "21", "label": "conference papers"}, {"value": "5", "label": "ICLR workshops co-organized"}]}]},
 
    {"type": "section", "title": "Find me online", "blocks": [
@@ -212,11 +222,11 @@ site = {
      ["Languages", "Python, C, C++, Java, JS, MATLAB, Mathematica, HTML5, CSS, Lisp, LaTeX"],
      ["Frameworks", "PyTorch (favorite), TensorFlow, Caffe, Keras, NumPy, Pandas, SciPy, OpenCV, Simulink, Hugo, Jekyll, Maya, Unity3D"],
      ["Systems", "Linux, OS X, Windows"], ["Spoken languages", "English (fluent), Amharic (native)"]]}]},
-   {"type": "section", "title": "Giving back and speaking", "blocks": [
-    {"type": "timeline", "items": [{"when": "Dec 2025", "title": "Moderator, Agentic AI Startup Panel", "text": "National Cryptologic Foundation, AI Convening to ACT. [Agenda](%s)" % NCF}] +
-      [{"when": y, "title": "Organizer, ICLR workshop", "text": "%s. [ICLR page](%s)" % (t, u)} for y, t, u in ICLR]}]},
+   {"type": "section", "title": "Service by year", "cap": "Conference, editorial and professional service, newest first.", "blocks": [
+    {"type": "years", "items": SERVICE}]},
    {"type": "section", "title": "Patent, fellowships and honors", "blocks": [
     {"type": "facts", "rows": [
+     ["2026 to 2027", "Strategy and Statecraft Fellow, Center for Strategic and International Studies (CSIS)", CSIS],
      ["2015 to 2019", "National Research Council Research Associateship Program fellowship, U.S. Naval Research Laboratory"],
      ["2015", "Patent: Walking Aid System and Method of Gait Monitoring, with N. Sarkar, T. Withrow, J. Wade, R. Boyles, A. Myszka and M. Beccani"],
      ["2015", "3rd place and Competition Master rank, Kaggle, Grasp-and-Lift EEG Detection"],
@@ -224,18 +234,8 @@ site = {
      ["2014", "Naval Research Enterprise Internship Program (NREIP)"],
      ["2013", "Doctoral Consortium, IEEE Virtual Reality Conference"],
      ["2005", "Great Distinction, ranked 3rd in the Faculty of Engineering, Bahir Dar University"]]}]},
-   {"type": "section", "title": "Community and leadership", "blocks": [
+   {"type": "section", "title": "Student leadership", "cap": "At Vanderbilt University.", "blocks": [
     {"type": "facts", "rows": [
-     ["2027", "Area Chair, ICCV 2027", "https://iccv.thecvf.com/Conferences/2027"],
-     ["2026", "Area Chair, CVPR 2026", "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee"],
-     ["2021", "Virtual Experience Chair, ICCV 2021", "https://iccv2021.thecvf.com/organizers"],
-     ["2020", "Logistics Chair, ICLR 2020", "https://iclr.cc/Conferences/2020/Committees"],
-     ["2020", "Program Committee, NeurIPS 2020 Competition Track", "https://neurips.cc/Conferences/2020/CompetitionTrack"],
-     ["2020 to 2024", "Organizer, ICLR Practical ML workshops (five editions)"],
-     ["2019", "Organizer, Black in AI workshop at NeurIPS"],
-     ["2018 to 2020", "Reviewer, NeurIPS (meta-reviewer in 2018)"],
-     ["2018", "Workshop Co-Chair and program committee, Black in AI", "https://www.blackinai.org/event/2018-black-in-ai-workshop"],
-     ["Journal", "Associate Editor-in-Chief, Pattern Recognition"],
      ["Vanderbilt", "Vice President for Academic Affairs, Graduate Student Council"],
      ["Vanderbilt", "Secretary, Organization of Black Graduate and Professional Students"]]}]},
    {"type": "section", "title": "In the news", "blocks": [
@@ -250,7 +250,7 @@ site = {
   ]}
  ]
 }
-MORE = {"Glimpses": ("See the full journey", "cv"), "Conference service": ("All service and leadership", "cv"), "The short version": ("Browse all publications", "publications"),
+MORE = {"Glimpses": ("See the full journey", "cv"), "Service by year": ("See the full CV", "cv"), "The short version": ("Browse all publications", "publications"),
         "Find me online": ("More ways to reach me", "contact"), "A bit more about me": ("Read the full CV", "cv"), "Education": ("See education and coursework", "cv"), "What I'm up to now": ("See what I've built", "projects")}
 for b in site["pages"][0]["blocks"]:
     if b.get("type") == "section" and b.get("title") in MORE: b["more"] = {"text": MORE[b["title"]][0], "go": MORE[b["title"]][1]}
@@ -262,7 +262,7 @@ S = ["# Sources for esube.fyi (built December 16, 2026)", "",
      "- IQT byline, February 25, 2026: %s" % IQT3, "- ExecutiveBiz, July 3, 2024: %s" % XB,
      "- Vanderbilt repository, PhD dissertation: https://ir.vanderbilt.edu/handle/1803/14764", "- Vanderbilt repository, MS thesis: https://ir.vanderbilt.edu/handle/1803/11751",
      "- Owner's previous CV page (BS details, research interests, fellowships and honors): %s" % CVP, "",
-     "## Service, speaking, press", "- ICCV 2027 Area Chair: invitation email and OpenReview acceptance page supplied by the owner, December 17, 2026; conference site https://iccv.thecvf.com/Conferences/2027", "- ICLR 2020 Logistics Chairs: https://iclr.cc/Conferences/2020/Committees and https://iclr-conf.medium.com/gone-virtual-lessons-from-iclr2020-1743ce6164a3", "- CVPR 2026 Area Chairs: https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee", "- NeurIPS 2020 Competition Track program committee: https://neurips.cc/Conferences/2020/CompetitionTrack", "- NeurIPS reviewers: https://neurips.cc/Conferences/2018/Reviewers , https://neurips.cc/Conferences/2019/Reviewers , https://neurips.cc/Conferences/2020/ProgramCommittee", "- Black in AI 2018: https://www.blackinai.org/event/2018-black-in-ai-workshop ; 2019: https://media.neurips.cc/Conferences/NeurIPS2019/DiversityBrochure2019.pdf", "- ICCV 2021 Virtual Experience Chair: stated by the owner; official page https://iccv2021.thecvf.com/organizers not machine-readable, read on an aggregator copy (https://www.aconf.org/conf_178536.html)", "- Pattern Recognition Associate Editor-in-Chief: stated by the owner; an Elsevier editorial-board page for him existed (title and years not read)", "- NIPS 2018 meta-reviewer: owner's previous CV page", "- National Cryptologic Foundation agenda, December 2025: %s" % NCF] + ["- ICLR %s workshop: %s" % (y, u) for y, t, u in ICLR] + [
+     "## Service, speaking, press", "- CSIS Strategy and Statecraft Fellowship, 2026-2027 fellows (also states: area chair CVPR 2026 and ECCV 2026, ICLR 2020 logistics chair, ICCV 2021 virtual experience chair, Pattern Recognition associate editor-in-chief): https://www.csis.org/programs/strategy-and-statecraft/current-fellows", "- Fellowship description: https://www.csis.org/programs/strategy-and-statecraft/fellowship", "- ICCV 2027 Area Chair: invitation email and OpenReview acceptance page supplied by the owner, December 17, 2026; conference site https://iccv.thecvf.com/Conferences/2027", "- ICLR 2020 Logistics Chairs: https://iclr.cc/Conferences/2020/Committees and https://iclr-conf.medium.com/gone-virtual-lessons-from-iclr2020-1743ce6164a3", "- CVPR 2026 Area Chairs: https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee", "- NeurIPS 2020 Competition Track program committee: https://neurips.cc/Conferences/2020/CompetitionTrack", "- NeurIPS reviewers: https://neurips.cc/Conferences/2018/Reviewers , https://neurips.cc/Conferences/2019/Reviewers , https://neurips.cc/Conferences/2020/ProgramCommittee", "- Black in AI 2018: https://www.blackinai.org/event/2018-black-in-ai-workshop ; 2019: https://media.neurips.cc/Conferences/NeurIPS2019/DiversityBrochure2019.pdf", "- ICCV 2021 Virtual Experience Chair: stated by the owner; official page https://iccv2021.thecvf.com/organizers not machine-readable, read on an aggregator copy (https://www.aconf.org/conf_178536.html)", "- Pattern Recognition Associate Editor-in-Chief: stated by the owner; an Elsevier editorial-board page for him existed (title and years not read)", "- NIPS 2018 meta-reviewer: owner's previous CV page", "- National Cryptologic Foundation agenda, December 2025: %s" % NCF] + ["- ICLR %s workshop: %s" % (y, u) for y, t, u in ICLR] + [
      "- Medical Xpress, March 20, 2013: %s" % MX, "- Vanderbilt RASL project page: %s" % RASL, "",
      "## Citation metrics", "- OpenAlex author record, retrieved December 16, 2026 (1,749 citations, h-index 21): %s" % OA, "",
      "## Profile links", ] + ["- %s: %s" % (l, u) for l, u in PROFILES] + ["- Email: as published on the previous site", "",

@@ -230,3 +230,9 @@ html:not(.basic) .ph{animation:phin .8s cubic-bezier(.2,.9,.2,1) .05s both}
 }
 @media(min-width:860px){html:not([data-skin]):not(#_) .xbanner.hasph h1{font-size:clamp(3rem,5.9vw,5.4rem);white-space:nowrap}}
 .railnav button{min-width:44px;min-height:44px}
+/* sheets follow the sentence-case type and give links a full touch target */
+.sheet h3{text-transform:none;font-family:var(--disp);font-size:1.45rem;line-height:1.12;letter-spacing:-.02em}
+.sheet h4{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600}.sheet h4::before{content:none}
+.sheet .acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sheet .acts2 .ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-size:.98rem;font-weight:600;text-decoration:none}
+html:not([data-skin]):not(#_) .sheet .acts2 .ghost{color:#0f4c81;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.4));box-shadow:var(--g-rim),0 8px 20px rgba(46,52,130,.14)}
