@@ -236,3 +236,14 @@ html:not(.basic) .ph{animation:phin .8s cubic-bezier(.2,.9,.2,1) .05s both}
 .sheet .acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .sheet .acts2 .ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-size:.98rem;font-weight:600;text-decoration:none}
 html:not([data-skin]):not(#_) .sheet .acts2 .ghost{color:#0f4c81;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.4));box-shadow:var(--g-rim),0 8px 20px rgba(46,52,130,.14)}
+
+/* year list as a timeline: a rail on the left with a bead at each year */
+.yrs.tline{position:relative;padding-left:34px}
+.yrs.tline::before{content:"";position:absolute;left:10px;top:14px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,#2dd4a7 0,#4f9dff 45%,#a184ff 100%);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 0 18px rgba(79,157,255,.45)}
+.yrs.tline .puby{position:relative}
+.yrs.tline .puby>h3{position:relative}
+.yrs.tline .puby>h3::before{content:"";position:absolute;left:-31px;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#bff3e4 22%,#2dd4a7 58%,#0f8568 100%);box-shadow:0 0 0 4px rgba(255,255,255,.85),0 4px 12px rgba(15,133,104,.45)}
+.yrs.tline .puby:first-child>h3::before{width:21px;height:21px;left:-33px;margin-top:-10.5px;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 0 9px rgba(45,212,167,.22),0 4px 14px rgba(15,133,104,.5)}
+.yrs.tline .lst button{position:relative}
+.yrs.tline .puby .lst button::before{content:none}
+html[data-skin] .yrs.tline::before{box-shadow:none}html[data-skin] .yrs.tline .puby>h3::before{box-shadow:0 0 0 3px var(--bg,#000)}

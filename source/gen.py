@@ -205,7 +205,7 @@ site = {
   ]},
   {"id": "cv", "label": "CV", "blocks": [
    {"type": "section", "title": "Where I've been", "cap": "From teaching in Mekelle to leading technology at IQT, newest first by the year each role began. Tap a row for detail.", "blocks": [
-    {"type": "years", "items": EXPERIENCE}]},
+    {"type": "years", "timeline": True, "items": EXPERIENCE}]},
    {"type": "section", "title": "Education", "blocks": [
     {"type": "facts", "rows": [
      ["PhD", "Electrical Engineering and Computer Science, Vanderbilt University. Dissertation issued December 2015", "https://ir.vanderbilt.edu/handle/1803/14764"],

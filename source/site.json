@@ -1345,6 +1345,7 @@
      "blocks": [
       {
        "type": "years",
+       "timeline": true,
        "items": [
         {
          "year": 2026,
