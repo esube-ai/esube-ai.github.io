@@ -1,8 +1,61 @@
 {
  "title": "Esube Bekele",
+ "kit": "glass",
+ "theme": "ocean",
+ "glass": {
+  "material": "crystal",
+  "look": "liquid",
+  "nav": "sidebar",
+  "sidebar": {
+   "search": "Search pages",
+   "night": true,
+   "groups": [
+    {
+     "title": "Explore",
+     "items": [
+      {
+       "go": "home",
+       "icon": "home"
+      },
+      {
+       "go": "research",
+       "icon": "spark"
+      },
+      {
+       "go": "publications",
+       "icon": "book",
+       "badge": 45
+      },
+      {
+       "go": "projects",
+       "icon": "layers"
+      }
+     ]
+    },
+    {
+     "title": "About me",
+     "items": [
+      {
+       "go": "cv",
+       "label": "CV",
+       "icon": "list"
+      },
+      {
+       "go": "contact",
+       "icon": "chat"
+      }
+     ]
+    }
+   ],
+   "foot": {
+    "title": "Esube Bekele",
+    "text": "Views are my own"
+   }
+  }
+ },
  "title_tag": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
  "site_name": "Esube Bekele",
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
  "extra_files": [
   "llms.txt"
  ],
@@ -35,7 +88,7 @@
     "mainEntity": {
      "@id": "https://esube.fyi/#person"
     },
-    "dateModified": "2026-12-17",
+    "dateModified": "2026-12-20",
     "primaryImageOfPage": "https://esube.fyi/portrait.jpg"
    },
    {
@@ -131,7 +184,7 @@
   "mark_domain": "person"
  },
  "footer": {
-  "text": "© 2026 Esube Bekele. Last updated December 17, 2026. Views are my own and do not represent my employer.",
+  "text": "© 2026 Esube Bekele. Last updated December 20, 2026. Views are my own and do not represent my employer.",
   "link": [
    "Contact",
    "contact"
@@ -155,7 +208,7 @@
      "facts": [
       "**Alexandria, Virginia**",
       "**IQT (In-Q-Tel)**",
-      "Updated **Dec 17, 2026**"
+      "Updated **Dec 20, 2026**"
      ],
      "byline": {
       "text": "How I got here: the **full journey**",
@@ -195,6 +248,12 @@
        "mailto:esube.tamirat@gmail.com"
       ]
      ]
+    },
+    {
+     "type": "callout",
+     "icon": "✦",
+     "kicker": "New",
+     "text": "Area Chair for **ICCV 2027**, and a 2026 to 2027 **Strategy and Statecraft Fellow** at CSIS."
     },
     {
      "type": "ticker",
@@ -428,6 +487,78 @@
     },
     {
      "type": "section",
+     "title": "Three chapters",
+     "cap": "The journey so far, newest first.",
+     "more": {
+      "text": "See the full journey",
+      "go": "cv"
+     },
+     "blocks": [
+      {
+       "type": "days",
+       "items": [
+        {
+         "day": "IQT",
+         "date": "2019 to now",
+         "tag": "Now",
+         "hot": true,
+         "slots": [
+          [
+           "Role",
+           "Vice President of Technology since April 2024"
+          ],
+          [
+           "Focus",
+           "Applied AI, generative AI and computer vision"
+          ],
+          [
+           "Alongside",
+           "Strategy and Statecraft Fellow at CSIS, 2026 to 2027"
+          ]
+         ]
+        },
+        {
+         "day": "Naval Research Laboratory",
+         "date": "2015 to 2019",
+         "slots": [
+          [
+           "Role",
+           "National Research Council postdoctoral fellow"
+          ],
+          [
+           "Focus",
+           "Machine learning and computer vision for robots that work alongside people"
+          ],
+          [
+           "Where",
+           "Washington, D.C."
+          ]
+         ]
+        },
+        {
+         "day": "Vanderbilt University",
+         "date": "2007 to 2015",
+         "slots": [
+          [
+           "Role",
+           "Teaching assistant, then research assistant"
+          ],
+          [
+           "Focus",
+           "Robots and virtual reality for children with autism"
+          ],
+          [
+           "Degrees",
+           "MS and PhD"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "section",
      "title": "Professional services",
      "cap": "Conference, editorial and professional service, newest first. Tap a row for detail and a link. My papers have appeared at CVPR Workshops, IEEE FG, ICRA, IEEE VR, RO-MAN, ICORR, ACII, the AAAI Fall Symposium, NIPS and GTC.",
      "blocks": [
@@ -629,7 +760,7 @@
      "cap": "Counted on December 17, 2026.",
      "blocks": [
       {
-       "type": "tiles",
+       "type": "stats",
        "items": [
         {
          "value": "40",
@@ -642,10 +773,6 @@
         {
          "value": "21",
          "label": "conference papers"
-        },
-        {
-         "value": "5",
-         "label": "ICLR workshops co-organized"
         }
        ]
       }
@@ -801,17 +928,50 @@
      "title": "What I'm up to now",
      "blocks": [
       {
-       "type": "rows",
+       "type": "info",
        "items": [
         {
+         "kicker": "Day job",
          "title": "Leading technology at IQT",
+         "where": "Alexandria, Virginia",
+         "hot": true,
          "text": "Applied AI, generative AI, computer vision and whatever comes next.",
-         "go": "cv"
+         "facts": [
+          [
+           "Since",
+           "April 2024"
+          ]
+         ],
+         "href": "https://www.linkedin.com/in/esube",
+         "link_text": "LinkedIn"
         },
         {
-         "title": "Writing about where AI is heading",
-         "text": "Recent IQT pieces on world models, physical AI and the layers underneath it all.",
-         "go": "publications"
+         "kicker": "Writing",
+         "title": "Where AI is heading",
+         "where": "IQT Library",
+         "text": "Recent pieces on world models, physical AI and the layers underneath it all.",
+         "facts": [
+          [
+           "Latest",
+           "February 25, 2026"
+          ]
+         ],
+         "href": "https://www.iqt.org/library/whats-next-world-models-and-their-importance-in-physical-ai",
+         "link_text": "Read the latest"
+        },
+        {
+         "kicker": "Fellowship",
+         "title": "Strategy and statecraft at CSIS",
+         "where": "Washington, D.C.",
+         "text": "A year-long fellowship on foreign policy, national security and strategic thought.",
+         "facts": [
+          [
+           "Term",
+           "2026 to 2027"
+          ]
+         ],
+         "href": "https://www.csis.org/programs/strategy-and-statecraft/current-fellows",
+         "link_text": "Current fellows"
         }
        ]
       }
@@ -819,6 +979,38 @@
      "more": {
       "text": "See what I've built",
       "go": "projects"
+     }
+    },
+    {
+     "type": "section",
+     "title": "Make it yours",
+     "cap": "Two switches for how this site looks on your screen. The colour and night controls are in the menu.",
+     "blocks": [
+      {
+       "type": "toggles",
+       "items": [
+        {
+         "name": "compact",
+         "label": "Compact timelines",
+         "text": "Tighter rows in every timeline",
+         "html_class": true
+        },
+        {
+         "name": "calm",
+         "label": "Calm background",
+         "text": "Hide the coloured ground behind the glass",
+         "html_class": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pager",
+     "next": {
+      "go": "research",
+      "small": "Next",
+      "label": "Research"
      }
     }
    ]
@@ -828,9 +1020,27 @@
    "label": "Research",
    "blocks": [
     {
-     "type": "section",
+     "type": "hero",
+     "kicker": "Research",
      "title": "What I've explored",
-     "cap": "Computer vision, machine learning, robotics, signal processing, and virtual and mixed reality.",
+     "sub": "Computer vision, machine learning, robotics, signal processing, and virtual and mixed reality.",
+     "jump": [
+      [
+       "Publications",
+       "publications"
+      ],
+      [
+       "Projects",
+       "projects"
+      ],
+      [
+       "Full CV",
+       "cv"
+      ]
+     ]
+    },
+    {
+     "type": "section",
      "blocks": [
       {
        "type": "text",
@@ -982,6 +1192,23 @@
        ]
       }
      ]
+    },
+    {
+     "type": "pager",
+     "prev": {
+      "go": "home",
+      "small": "Back",
+      "label": "Home"
+     },
+     "next": {
+      "go": "publications",
+      "small": "Next",
+      "label": "Publications"
+     },
+     "all": {
+      "go": "home",
+      "label": "Home"
+     }
     }
    ]
   },
@@ -999,372 +1226,731 @@
        "text": "OpenAlex counted **1,749 citations** and an **h-index of 21** for this record on December 16, 2026 ([OpenAlex](https://api.openalex.org/authors?search=Esubalew%20Bekele)). Other indexes count differently; my [Google Scholar profile](https://scholar.google.com/citations?user=XzrEiFUAAAAJ&hl=en) has the live figures."
       },
       {
-       "type": "pubs",
-       "timeline": true,
+       "type": "segmented",
+       "label": "Choose a view of the publications",
        "items": [
         {
-         "year": 2026,
-         "kind": "IQT article",
-         "title": "What's Next: World Models and Their Importance in Physical AI",
-         "authors": "Esube Bekele, Natalie Golota, Kevin Schaeffer",
-         "venue": "IQT Library, February 25, 2026",
-         "href": "https://www.iqt.org/library/whats-next-world-models-and-their-importance-in-physical-ai"
+         "label": "The list",
+         "blocks": [
+          {
+           "type": "pubs",
+           "timeline": true,
+           "items": [
+            {
+             "year": 2026,
+             "kind": "IQT article",
+             "title": "What's Next: World Models and Their Importance in Physical AI",
+             "authors": "Esube Bekele, Natalie Golota, Kevin Schaeffer",
+             "venue": "IQT Library, February 25, 2026",
+             "href": "https://www.iqt.org/library/whats-next-world-models-and-their-importance-in-physical-ai"
+            },
+            {
+             "year": 2025,
+             "kind": "IQT article",
+             "title": "Solving AI's Bottlenecks – The Critical Role of Physical and Software Layers",
+             "authors": "Rita Waite, Esube Bekele, Abi Sivananthan",
+             "venue": "IQT Library, January 9, 2025",
+             "href": "https://www.iqt.org/library/solving-ais-bottlenecks---the-critical-role-of-physical-and-software-layers"
+            },
+            {
+             "year": 2024,
+             "kind": "IQT article",
+             "title": "Why AI Needs a New Digital Infrastructure",
+             "authors": "Rita Waite, Esube Bekele, Abi Sivananthan",
+             "venue": "IQT Library, December 12, 2024",
+             "href": "https://www.iqt.org/library/why-ai-infrastructure-needs-a-new-digital-infrastructure"
+            },
+            {
+             "year": 2021,
+             "kind": "IQT article",
+             "title": "On Our Mind: MLOps",
+             "authors": "Esube Bekele, Morgan Mahlock",
+             "venue": "IQT Library, May 17, 2021",
+             "href": "https://www.iqt.org/library/on-our-mind-mlops"
+            },
+            {
+             "year": 2021,
+             "kind": "IQT article",
+             "title": "Text Extraction via Optical Character Recognition",
+             "authors": "Esube Bekele, Rishi Ratan",
+             "venue": "IQT Library, July 15, 2021",
+             "href": "https://www.iqt.org/library/text-extraction-via-optical-character-recognition"
+            },
+            {
+             "year": 2019,
+             "kind": "Journal",
+             "title": "Decoupling of spontaneous facial mimicry from emotion recognition in schizophrenia",
+             "authors": "Torregrossa LJ, Bian D, Wade J, Adery LH, Ichinose M, Nichols H, Bekele E, Sarkar N, Park S",
+             "venue": "Psychiatry Research 275:169-176",
+             "href": "https://doi.org/10.1016/j.psychres.2019.03.035"
+            },
+            {
+             "year": 2019,
+             "kind": "Conference",
+             "title": "The Deeper, the Better: Analysis of Person Attributes Recognition",
+             "authors": "Bekele E, Lawson W",
+             "venue": "IEEE FG 2019, pp. 1-8",
+             "href": "https://doi.org/10.1109/fg.2019.8756526"
+            },
+            {
+             "year": 2019,
+             "kind": "Abstract",
+             "title": "Lost in Translation: Adequate Facial Mimicry Yields Incorrect Emotion Recognition in Schizophrenia",
+             "authors": "Torregrossa L, Bian D, Wade J, Adery LH, Ichinose M, Nichols H, Bekele E, Sarkar N, Park S",
+             "venue": "Schizophrenia Bulletin 45(Suppl 2):S299",
+             "href": "https://doi.org/10.1093/schbul/sbz018.532"
+            },
+            {
+             "year": 2018,
+             "kind": "Journal",
+             "title": "The acceptability and feasibility of a novel virtual reality based social skills training game for schizophrenia: Preliminary findings",
+             "authors": "Adery LH, Ichinose M, Torregrossa LJ, Wade J, Nichols H, Bekele E, Bian D, Gizdic A, Granholm E, Sarkar N, Park S",
+             "venue": "Psychiatry Research 270:496-502",
+             "href": "https://doi.org/10.1016/j.psychres.2018.10.014"
+            },
+            {
+             "year": 2018,
+             "kind": "Journal",
+             "title": "Extraction of Emotional Information via Visual Scanning Patterns: A Feasibility Study of Participants with Schizophrenia and Neurotypical Individuals",
+             "authors": "Wade J, Nichols HS, Ichinose M, Bian D, Bekele E, Snodgress M, Amat AZ, Granholm E, Park S, Sarkar N",
+             "venue": "ACM Transactions on Accessible Computing 11(4):1-20",
+             "href": "https://doi.org/10.1145/3282434"
+            },
+            {
+             "year": 2018,
+             "kind": "Conference",
+             "title": "Implementing a Robust Explanatory Bias in a Person Re-identification Network",
+             "authors": "Bekele E, Lawson WE, Horne Z, Khemlani S",
+             "venue": "IEEE/CVF CVPR Workshops 2018",
+             "href": "https://doi.org/10.1109/cvprw.2018.00291"
+            },
+            {
+             "year": 2017,
+             "kind": "Journal",
+             "title": "Design of a Virtual Reality System for Affect Analysis in Facial Expressions (VR-SAAFE); Application to Schizophrenia",
+             "authors": "Bekele E, Bian D, Peterman J, Park S, Sarkar N",
+             "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering 25(6):739-749",
+             "href": "https://doi.org/10.1109/tnsre.2016.2591556"
+            },
+            {
+             "year": 2017,
+             "kind": "Journal",
+             "title": "Human modeling for human–robot collaboration",
+             "authors": "Hiatt LM, Narber C, Bekele E, Khemlani SS, Trafton JG",
+             "venue": "International Journal of Robotics Research 36(5-7):580-596",
+             "href": "https://doi.org/10.1177/0278364917690592"
+            },
+            {
+             "year": 2017,
+             "kind": "Conference",
+             "title": "Multi-attribute Residual Network (MAResNet) for Soft-Biometrics Recognition in Surveillance Scenarios",
+             "authors": "Bekele E, Narber C, Lawson W",
+             "venue": "IEEE FG 2017, pp. 386-393",
+             "href": "https://doi.org/10.1109/fg.2017.55"
+            },
+            {
+             "year": 2017,
+             "kind": "Conference",
+             "title": "Finding Anomalies with Generative Adversarial Networks for a Patrolbot",
+             "authors": "Lawson W, Bekele E, Sullivan K",
+             "venue": "IEEE CVPR Workshops 2017, pp. 484-485",
+             "href": "https://doi.org/10.1109/cvprw.2017.68"
+            },
+            {
+             "year": 2017,
+             "kind": "Conference",
+             "title": "EEG analysis of facial affect recognition process of individuals with ASD performance prediction leveraging social context",
+             "authors": "Fan J, Bekele E, Warren Z, Sarkar N",
+             "venue": "ACII Workshops and Demos 2017, pp. 38-43",
+             "href": "https://doi.org/10.1109/aciiw.2017.8272583"
+            },
+            {
+             "year": 2017,
+             "kind": "Book chapter",
+             "title": "The impact of robots on children with autism spectrum disorder",
+             "authors": "Zheng Z, Bekele E, Swanson A, Weitlauf A, Warren Z, Sarkar N",
+             "venue": "In Autism Imaging and Devices, CRC Press",
+             "href": "https://doi.org/10.1201/9781315371375-20"
+            },
+            {
+             "year": 2017,
+             "kind": "Conference",
+             "title": "Learning by Generating Mental Imagery from Limited Labeled Dataset",
+             "authors": "Bekele E, Lawson W",
+             "venue": "NIPS 2017",
+             "note": "Listed on my CV; no publisher page to link."
+            },
+            {
+             "year": 2016,
+             "kind": "Conference",
+             "title": "Multimodal adaptive social interaction in virtual environment (MASI-VR) for children with Autism spectrum disorders (ASD)",
+             "authors": "Bekele E, Wade J, Bian D, Fan J, Swanson A, Warren Z, Sarkar N",
+             "venue": "IEEE Virtual Reality 2016, pp. 121-130",
+             "href": "https://doi.org/10.1109/vr.2016.7504695"
+            },
+            {
+             "year": 2016,
+             "kind": "Conference",
+             "title": "Touch recognition and learning from demonstration (LfD) for collaborative human-robot firefighting teams",
+             "authors": "Lawson W, Sullivan K, Narber C, Bekele E, Hiatt LM",
+             "venue": "IEEE RO-MAN 2016, pp. 994-999",
+             "href": "https://doi.org/10.1109/roman.2016.7745230"
+            },
+            {
+             "year": 2016,
+             "kind": "Conference",
+             "title": "Automated Surveillance from a Mobile Robot",
+             "authors": "Lawson W, Sullivan K, Bekele E, Hiatt LM, Goring R, Trafton JG",
+             "venue": "AAAI Fall Symposium technical report, 2016",
+             "href": "https://dblp.uni-trier.de/db/conf/aaaifs/aaaifs2016.html#LawsonSBHGT16"
+            },
+            {
+             "year": 2015,
+             "kind": "Thesis",
+             "title": "Intelligent Systems for Autism Spectrum Disorders and Schizophrenia Intervention – Design, Development and User Studies",
+             "authors": "Esube Tamirat Bekele",
+             "venue": "Doctoral dissertation, Vanderbilt University",
+             "href": "https://ir.vanderbilt.edu/handle/1803/14764"
+            },
+            {
+             "year": 2015,
+             "kind": "Journal",
+             "title": "Can Robotic Interaction Improve Joint Attention Skills?",
+             "authors": "Warren ZE, Zheng Z, Swanson AR, Bekele E, Zhang L, Crittendon JA, Weitlauf AS, Sarkar N",
+             "venue": "Journal of Autism and Developmental Disorders 45(11):3726-3734",
+             "href": "https://doi.org/10.1007/s10803-013-1918-4"
+            },
+            {
+             "year": 2015,
+             "kind": "Journal",
+             "title": "A Physiologically Informed Virtual Reality Based Social Communication System for Individuals with Autism",
+             "authors": "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N",
+             "venue": "Journal of Autism and Developmental Disorders 45(4):919-931",
+             "href": "https://doi.org/10.1007/s10803-014-2240-5"
+            },
+            {
+             "year": 2015,
+             "kind": "Journal",
+             "title": "Complexities of emotional responses to social and non-social affective stimuli in schizophrenia",
+             "authors": "Peterman JS, Bekele E, Bian D, Sarkar N, Park S",
+             "venue": "Frontiers in Psychology 6:320",
+             "href": "https://doi.org/10.3389/fpsyg.2015.00320"
+            },
+            {
+             "year": 2015,
+             "kind": "Conference",
+             "title": "Design and implementation of an instrumented cane for gait recognition",
+             "authors": "Wade J, Beccani M, Myszka A, Bekele E, Valdastri P, Flemming P, de Riesthal M, Withrow T, Sarkar N",
+             "venue": "IEEE ICRA 2015, pp. 5904-5909",
+             "href": "https://doi.org/10.1109/icra.2015.7140026"
+            },
+            {
+             "year": 2014,
+             "kind": "Journal",
+             "title": "Pilot clinical application of an adaptive robotic system for young children with autism",
+             "authors": "Bekele E, Crittendon JA, Swanson A, Sarkar N, Warren ZE",
+             "venue": "Autism 18(5):598-608",
+             "href": "https://doi.org/10.1177/1362361313479454"
+            },
+            {
+             "year": 2014,
+             "kind": "Journal",
+             "title": "Assessing the Utility of a Virtual Environment for Enhancing Facial Affect Recognition in Adolescents with Autism",
+             "authors": "Bekele E, Crittendon J, Zheng Z, Swanson A, Weitlauf A, Warren Z, Sarkar N",
+             "venue": "Journal of Autism and Developmental Disorders 44(7):1641-1650",
+             "href": "https://doi.org/10.1007/s10803-014-2035-8"
+            },
+            {
+             "year": 2014,
+             "kind": "Conference",
+             "title": "Responses during Facial Emotional Expression Recognition Tasks Using Virtual Reality and Static IAPS Pictures for Adults with Schizophrenia",
+             "authors": "Bekele E, Bian D, Zheng Z, Peterman J, Park S, Sarkar N",
+             "venue": "Lecture Notes in Computer Science, pp. 225-235",
+             "href": "https://doi.org/10.1007/978-3-319-07464-1_21"
+            },
+            {
+             "year": 2014,
+             "kind": "Conference",
+             "title": "Multimodal Interfaces and Sensory Fusion in VR for Social Interactions",
+             "authors": "Bekele E, Wade J, Bian D, Zhang L, Zheng Z, Swanson A, Sarkar M, Warren Z, Sarkar N",
+             "venue": "Lecture Notes in Computer Science, pp. 14-24",
+             "href": "https://doi.org/10.1007/978-3-319-07458-0_2"
+            },
+            {
+             "year": 2014,
+             "kind": "Book chapter",
+             "title": "Psychophysiological Feedback for Adaptive Human–Robot Interaction (HRI)",
+             "authors": "Bekele E, Sarkar N",
+             "venue": "In Advances in Physiological Computing, Springer, pp. 141-167",
+             "href": "https://doi.org/10.1007/978-1-4471-6392-3_7"
+            },
+            {
+             "year": 2014,
+             "kind": "Book chapter",
+             "title": "Adaptive virtual reality and its application in autism therapy",
+             "authors": "Bekele E, Lahiri U, Welch KC, Sarkar N",
+             "venue": "In Virtual Reality: Technologies, Medical Applications and Challenges, Nova Science Publishers",
+             "href": "http://repository.iitgn.ac.in/handle/123456789/2384"
+            },
+            {
+             "year": 2013,
+             "kind": "Journal",
+             "title": "Design of a Virtual Reality Based Adaptive Response Technology for Children With Autism",
+             "authors": "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N",
+             "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering 21(1):55-64",
+             "href": "https://doi.org/10.1109/tnsre.2012.2218618"
+            },
+            {
+             "year": 2013,
+             "kind": "Journal",
+             "title": "A Step Towards Developing Adaptive Robot-Mediated Intervention Architecture (ARIA) for Children With Autism",
+             "authors": "Bekele ET, Lahiri U, Swanson AR, Crittendon JA, Warren ZE, Sarkar N",
+             "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering 21(2):289-299",
+             "href": "https://doi.org/10.1109/TNSRE.2012.2230188"
+            },
+            {
+             "year": 2013,
+             "kind": "Journal",
+             "title": "Understanding How Adolescents with Autism Respond to Facial Expressions in Virtual Reality Environments",
+             "authors": "Bekele E, Zheng Z, Swanson A, Crittendon J, Warren Z, Sarkar N",
+             "venue": "IEEE Transactions on Visualization and Computer Graphics 19(4):711-720",
+             "href": "https://doi.org/10.1109/tvcg.2013.42"
+            },
+            {
+             "year": 2013,
+             "kind": "Conference",
+             "title": "A Novel Virtual Reality Driving Environment for Autism Intervention",
+             "authors": "Bian D, Wade JW, Zhang L, Bekele E, Swanson A, Crittendon JA, Sarkar M, Warren Z, Sarkar N",
+             "venue": "Lecture Notes in Computer Science, pp. 474-483",
+             "href": "https://doi.org/10.1007/978-3-642-39191-0_52"
+            },
+            {
+             "year": 2013,
+             "kind": "Conference",
+             "title": "Virtual Reality-Based Facial Expressions Understanding for Teenagers with Autism",
+             "authors": "Bekele E, Zheng Z, Swanson A, Davidson J, Warren Z, Sarkar N",
+             "venue": "Lecture Notes in Computer Science, pp. 454-463",
+             "href": "https://doi.org/10.1007/978-3-642-39191-0_50"
+            },
+            {
+             "year": 2013,
+             "kind": "Conference",
+             "title": "A Step towards Adaptive Multimodal Virtual Social Interaction Platform for Children with Autism",
+             "authors": "Bekele E, Young M, Zheng Z, Zhang L, Swanson A, Johnston R, Davidson J, Warren Z, Sarkar N",
+             "venue": "Lecture Notes in Computer Science, pp. 464-473",
+             "href": "https://doi.org/10.1007/978-3-642-39191-0_51"
+            },
+            {
+             "year": 2013,
+             "kind": "Conference",
+             "title": "Gesture Recognition Using Commodity RGB-D Sensor for Imitation Learning Platform for Children with Autism",
+             "authors": "Bekele E, Bumpus J, Das S, Crittendon J, Warren Z, Sarkar N",
+             "venue": "Communications in Computer and Information Science, pp. 197-201",
+             "href": "https://doi.org/10.1007/978-3-642-39473-7_40"
+            },
+            {
+             "year": 2013,
+             "kind": "Conference",
+             "title": "Impact of robot-mediated interaction system on joint attention skills for children with autism",
+             "authors": "Zheng Z, Zhang L, Bekele E, Swanson A, Crittendon JA, Warren Z, Sarkar N",
+             "venue": "IEEE ICORR 2013, pp. 1-8",
+             "href": "https://doi.org/10.1109/icorr.2013.6650408"
+            },
+            {
+             "year": 2012,
+             "kind": "Conference",
+             "title": "Design of a novel virtual reality-based autism intervention system for facial emotional expressions identification",
+             "authors": "Bekele E, Zheng Z, Lahiri U, Swanson A, Davidson J, Warren Z, Sarkar N",
+             "venue": "ICDVRAT 2012, Laval, France",
+             "href": "https://oneswitch.org.uk/OS-REPOSITORY/MUSEUM/VARIOUS/VR/ICDArchive2021/2012/P/2012_SP03_Bekele_etal.pdf"
+            },
+            {
+             "year": 2011,
+             "kind": "Conference",
+             "title": "Design of a Virtual Reality Based Adaptive Response Technology for Children with Autism Spectrum Disorder",
+             "authors": "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N",
+             "venue": "Lecture Notes in Computer Science, pp. 165-174",
+             "href": "https://doi.org/10.1007/978-3-642-24600-5_20"
+            },
+            {
+             "year": 2011,
+             "kind": "Conference",
+             "title": "Development of a novel robot-mediated adaptive response system for joint attention task for children with autism",
+             "authors": "Bekele E, Lahiri U, Davidson J, Warren Z, Sarkar N",
+             "venue": "IEEE RO-MAN 2011, pp. 276-281",
+             "href": "https://doi.org/10.1109/roman.2011.6005270"
+            },
+            {
+             "year": 2010,
+             "kind": "Conference",
+             "title": "Dense Stereo Vision on GPU",
+             "authors": "Bekele E, Peters R",
+             "venue": "GPU Technology Conference (GTC) 2010",
+             "note": "Listed on my CV; no publisher page to link."
+            },
+            {
+             "year": 2009,
+             "kind": "Thesis",
+             "title": "Object detection and localization using approximate nearest neighbor search: random tree implementation",
+             "authors": "Esubalew Tamirat Bekele",
+             "venue": "Master's thesis, Vanderbilt University",
+             "href": "https://ir.vanderbilt.edu/handle/1803/11751"
+            }
+           ]
+          }
+         ]
         },
         {
-         "year": 2025,
-         "kind": "IQT article",
-         "title": "Solving AI's Bottlenecks – The Critical Role of Physical and Software Layers",
-         "authors": "Rita Waite, Esube Bekele, Abi Sivananthan",
-         "venue": "IQT Library, January 9, 2025",
-         "href": "https://www.iqt.org/library/solving-ais-bottlenecks---the-critical-role-of-physical-and-software-layers"
-        },
-        {
-         "year": 2024,
-         "kind": "IQT article",
-         "title": "Why AI Needs a New Digital Infrastructure",
-         "authors": "Rita Waite, Esube Bekele, Abi Sivananthan",
-         "venue": "IQT Library, December 12, 2024",
-         "href": "https://www.iqt.org/library/why-ai-infrastructure-needs-a-new-digital-infrastructure"
-        },
-        {
-         "year": 2021,
-         "kind": "IQT article",
-         "title": "On Our Mind: MLOps",
-         "authors": "Esube Bekele, Morgan Mahlock",
-         "venue": "IQT Library, May 17, 2021",
-         "href": "https://www.iqt.org/library/on-our-mind-mlops"
-        },
-        {
-         "year": 2021,
-         "kind": "IQT article",
-         "title": "Text Extraction via Optical Character Recognition",
-         "authors": "Esube Bekele, Rishi Ratan",
-         "venue": "IQT Library, July 15, 2021",
-         "href": "https://www.iqt.org/library/text-extraction-via-optical-character-recognition"
-        },
-        {
-         "year": 2019,
-         "kind": "Journal",
-         "title": "Decoupling of spontaneous facial mimicry from emotion recognition in schizophrenia",
-         "authors": "Torregrossa LJ, Bian D, Wade J, Adery LH, Ichinose M, Nichols H, Bekele E, Sarkar N, Park S",
-         "venue": "Psychiatry Research 275:169-176",
-         "href": "https://doi.org/10.1016/j.psychres.2019.03.035"
-        },
-        {
-         "year": 2019,
-         "kind": "Conference",
-         "title": "The Deeper, the Better: Analysis of Person Attributes Recognition",
-         "authors": "Bekele E, Lawson W",
-         "venue": "IEEE FG 2019, pp. 1-8",
-         "href": "https://doi.org/10.1109/fg.2019.8756526"
-        },
-        {
-         "year": 2019,
-         "kind": "Abstract",
-         "title": "Lost in Translation: Adequate Facial Mimicry Yields Incorrect Emotion Recognition in Schizophrenia",
-         "authors": "Torregrossa L, Bian D, Wade J, Adery LH, Ichinose M, Nichols H, Bekele E, Sarkar N, Park S",
-         "venue": "Schizophrenia Bulletin 45(Suppl 2):S299",
-         "href": "https://doi.org/10.1093/schbul/sbz018.532"
-        },
-        {
-         "year": 2018,
-         "kind": "Journal",
-         "title": "The acceptability and feasibility of a novel virtual reality based social skills training game for schizophrenia: Preliminary findings",
-         "authors": "Adery LH, Ichinose M, Torregrossa LJ, Wade J, Nichols H, Bekele E, Bian D, Gizdic A, Granholm E, Sarkar N, Park S",
-         "venue": "Psychiatry Research 270:496-502",
-         "href": "https://doi.org/10.1016/j.psychres.2018.10.014"
-        },
-        {
-         "year": 2018,
-         "kind": "Journal",
-         "title": "Extraction of Emotional Information via Visual Scanning Patterns: A Feasibility Study of Participants with Schizophrenia and Neurotypical Individuals",
-         "authors": "Wade J, Nichols HS, Ichinose M, Bian D, Bekele E, Snodgress M, Amat AZ, Granholm E, Park S, Sarkar N",
-         "venue": "ACM Transactions on Accessible Computing 11(4):1-20",
-         "href": "https://doi.org/10.1145/3282434"
-        },
-        {
-         "year": 2018,
-         "kind": "Conference",
-         "title": "Implementing a Robust Explanatory Bias in a Person Re-identification Network",
-         "authors": "Bekele E, Lawson WE, Horne Z, Khemlani S",
-         "venue": "IEEE/CVF CVPR Workshops 2018",
-         "href": "https://doi.org/10.1109/cvprw.2018.00291"
-        },
-        {
-         "year": 2017,
-         "kind": "Journal",
-         "title": "Design of a Virtual Reality System for Affect Analysis in Facial Expressions (VR-SAAFE); Application to Schizophrenia",
-         "authors": "Bekele E, Bian D, Peterman J, Park S, Sarkar N",
-         "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering 25(6):739-749",
-         "href": "https://doi.org/10.1109/tnsre.2016.2591556"
-        },
-        {
-         "year": 2017,
-         "kind": "Journal",
-         "title": "Human modeling for human–robot collaboration",
-         "authors": "Hiatt LM, Narber C, Bekele E, Khemlani SS, Trafton JG",
-         "venue": "International Journal of Robotics Research 36(5-7):580-596",
-         "href": "https://doi.org/10.1177/0278364917690592"
-        },
-        {
-         "year": 2017,
-         "kind": "Conference",
-         "title": "Multi-attribute Residual Network (MAResNet) for Soft-Biometrics Recognition in Surveillance Scenarios",
-         "authors": "Bekele E, Narber C, Lawson W",
-         "venue": "IEEE FG 2017, pp. 386-393",
-         "href": "https://doi.org/10.1109/fg.2017.55"
-        },
-        {
-         "year": 2017,
-         "kind": "Conference",
-         "title": "Finding Anomalies with Generative Adversarial Networks for a Patrolbot",
-         "authors": "Lawson W, Bekele E, Sullivan K",
-         "venue": "IEEE CVPR Workshops 2017, pp. 484-485",
-         "href": "https://doi.org/10.1109/cvprw.2017.68"
-        },
-        {
-         "year": 2017,
-         "kind": "Conference",
-         "title": "EEG analysis of facial affect recognition process of individuals with ASD performance prediction leveraging social context",
-         "authors": "Fan J, Bekele E, Warren Z, Sarkar N",
-         "venue": "ACII Workshops and Demos 2017, pp. 38-43",
-         "href": "https://doi.org/10.1109/aciiw.2017.8272583"
-        },
-        {
-         "year": 2017,
-         "kind": "Book chapter",
-         "title": "The impact of robots on children with autism spectrum disorder",
-         "authors": "Zheng Z, Bekele E, Swanson A, Weitlauf A, Warren Z, Sarkar N",
-         "venue": "In Autism Imaging and Devices, CRC Press",
-         "href": "https://doi.org/10.1201/9781315371375-20"
-        },
-        {
-         "year": 2017,
-         "kind": "Conference",
-         "title": "Learning by Generating Mental Imagery from Limited Labeled Dataset",
-         "authors": "Bekele E, Lawson W",
-         "venue": "NIPS 2017",
-         "note": "Listed on my CV; no publisher page to link."
-        },
-        {
-         "year": 2016,
-         "kind": "Conference",
-         "title": "Multimodal adaptive social interaction in virtual environment (MASI-VR) for children with Autism spectrum disorders (ASD)",
-         "authors": "Bekele E, Wade J, Bian D, Fan J, Swanson A, Warren Z, Sarkar N",
-         "venue": "IEEE Virtual Reality 2016, pp. 121-130",
-         "href": "https://doi.org/10.1109/vr.2016.7504695"
-        },
-        {
-         "year": 2016,
-         "kind": "Conference",
-         "title": "Touch recognition and learning from demonstration (LfD) for collaborative human-robot firefighting teams",
-         "authors": "Lawson W, Sullivan K, Narber C, Bekele E, Hiatt LM",
-         "venue": "IEEE RO-MAN 2016, pp. 994-999",
-         "href": "https://doi.org/10.1109/roman.2016.7745230"
-        },
-        {
-         "year": 2016,
-         "kind": "Conference",
-         "title": "Automated Surveillance from a Mobile Robot",
-         "authors": "Lawson W, Sullivan K, Bekele E, Hiatt LM, Goring R, Trafton JG",
-         "venue": "AAAI Fall Symposium technical report, 2016",
-         "href": "https://dblp.uni-trier.de/db/conf/aaaifs/aaaifs2016.html#LawsonSBHGT16"
-        },
-        {
-         "year": 2015,
-         "kind": "Thesis",
-         "title": "Intelligent Systems for Autism Spectrum Disorders and Schizophrenia Intervention – Design, Development and User Studies",
-         "authors": "Esube Tamirat Bekele",
-         "venue": "Doctoral dissertation, Vanderbilt University",
-         "href": "https://ir.vanderbilt.edu/handle/1803/14764"
-        },
-        {
-         "year": 2015,
-         "kind": "Journal",
-         "title": "Can Robotic Interaction Improve Joint Attention Skills?",
-         "authors": "Warren ZE, Zheng Z, Swanson AR, Bekele E, Zhang L, Crittendon JA, Weitlauf AS, Sarkar N",
-         "venue": "Journal of Autism and Developmental Disorders 45(11):3726-3734",
-         "href": "https://doi.org/10.1007/s10803-013-1918-4"
-        },
-        {
-         "year": 2015,
-         "kind": "Journal",
-         "title": "A Physiologically Informed Virtual Reality Based Social Communication System for Individuals with Autism",
-         "authors": "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N",
-         "venue": "Journal of Autism and Developmental Disorders 45(4):919-931",
-         "href": "https://doi.org/10.1007/s10803-014-2240-5"
-        },
-        {
-         "year": 2015,
-         "kind": "Journal",
-         "title": "Complexities of emotional responses to social and non-social affective stimuli in schizophrenia",
-         "authors": "Peterman JS, Bekele E, Bian D, Sarkar N, Park S",
-         "venue": "Frontiers in Psychology 6:320",
-         "href": "https://doi.org/10.3389/fpsyg.2015.00320"
-        },
-        {
-         "year": 2015,
-         "kind": "Conference",
-         "title": "Design and implementation of an instrumented cane for gait recognition",
-         "authors": "Wade J, Beccani M, Myszka A, Bekele E, Valdastri P, Flemming P, de Riesthal M, Withrow T, Sarkar N",
-         "venue": "IEEE ICRA 2015, pp. 5904-5909",
-         "href": "https://doi.org/10.1109/icra.2015.7140026"
-        },
-        {
-         "year": 2014,
-         "kind": "Journal",
-         "title": "Pilot clinical application of an adaptive robotic system for young children with autism",
-         "authors": "Bekele E, Crittendon JA, Swanson A, Sarkar N, Warren ZE",
-         "venue": "Autism 18(5):598-608",
-         "href": "https://doi.org/10.1177/1362361313479454"
-        },
-        {
-         "year": 2014,
-         "kind": "Journal",
-         "title": "Assessing the Utility of a Virtual Environment for Enhancing Facial Affect Recognition in Adolescents with Autism",
-         "authors": "Bekele E, Crittendon J, Zheng Z, Swanson A, Weitlauf A, Warren Z, Sarkar N",
-         "venue": "Journal of Autism and Developmental Disorders 44(7):1641-1650",
-         "href": "https://doi.org/10.1007/s10803-014-2035-8"
-        },
-        {
-         "year": 2014,
-         "kind": "Conference",
-         "title": "Responses during Facial Emotional Expression Recognition Tasks Using Virtual Reality and Static IAPS Pictures for Adults with Schizophrenia",
-         "authors": "Bekele E, Bian D, Zheng Z, Peterman J, Park S, Sarkar N",
-         "venue": "Lecture Notes in Computer Science, pp. 225-235",
-         "href": "https://doi.org/10.1007/978-3-319-07464-1_21"
-        },
-        {
-         "year": 2014,
-         "kind": "Conference",
-         "title": "Multimodal Interfaces and Sensory Fusion in VR for Social Interactions",
-         "authors": "Bekele E, Wade J, Bian D, Zhang L, Zheng Z, Swanson A, Sarkar M, Warren Z, Sarkar N",
-         "venue": "Lecture Notes in Computer Science, pp. 14-24",
-         "href": "https://doi.org/10.1007/978-3-319-07458-0_2"
-        },
-        {
-         "year": 2014,
-         "kind": "Book chapter",
-         "title": "Psychophysiological Feedback for Adaptive Human–Robot Interaction (HRI)",
-         "authors": "Bekele E, Sarkar N",
-         "venue": "In Advances in Physiological Computing, Springer, pp. 141-167",
-         "href": "https://doi.org/10.1007/978-1-4471-6392-3_7"
-        },
-        {
-         "year": 2014,
-         "kind": "Book chapter",
-         "title": "Adaptive virtual reality and its application in autism therapy",
-         "authors": "Bekele E, Lahiri U, Welch KC, Sarkar N",
-         "venue": "In Virtual Reality: Technologies, Medical Applications and Challenges, Nova Science Publishers",
-         "href": "http://repository.iitgn.ac.in/handle/123456789/2384"
-        },
-        {
-         "year": 2013,
-         "kind": "Journal",
-         "title": "Design of a Virtual Reality Based Adaptive Response Technology for Children With Autism",
-         "authors": "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N",
-         "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering 21(1):55-64",
-         "href": "https://doi.org/10.1109/tnsre.2012.2218618"
-        },
-        {
-         "year": 2013,
-         "kind": "Journal",
-         "title": "A Step Towards Developing Adaptive Robot-Mediated Intervention Architecture (ARIA) for Children With Autism",
-         "authors": "Bekele ET, Lahiri U, Swanson AR, Crittendon JA, Warren ZE, Sarkar N",
-         "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering 21(2):289-299",
-         "href": "https://doi.org/10.1109/TNSRE.2012.2230188"
-        },
-        {
-         "year": 2013,
-         "kind": "Journal",
-         "title": "Understanding How Adolescents with Autism Respond to Facial Expressions in Virtual Reality Environments",
-         "authors": "Bekele E, Zheng Z, Swanson A, Crittendon J, Warren Z, Sarkar N",
-         "venue": "IEEE Transactions on Visualization and Computer Graphics 19(4):711-720",
-         "href": "https://doi.org/10.1109/tvcg.2013.42"
-        },
-        {
-         "year": 2013,
-         "kind": "Conference",
-         "title": "A Novel Virtual Reality Driving Environment for Autism Intervention",
-         "authors": "Bian D, Wade JW, Zhang L, Bekele E, Swanson A, Crittendon JA, Sarkar M, Warren Z, Sarkar N",
-         "venue": "Lecture Notes in Computer Science, pp. 474-483",
-         "href": "https://doi.org/10.1007/978-3-642-39191-0_52"
-        },
-        {
-         "year": 2013,
-         "kind": "Conference",
-         "title": "Virtual Reality-Based Facial Expressions Understanding for Teenagers with Autism",
-         "authors": "Bekele E, Zheng Z, Swanson A, Davidson J, Warren Z, Sarkar N",
-         "venue": "Lecture Notes in Computer Science, pp. 454-463",
-         "href": "https://doi.org/10.1007/978-3-642-39191-0_50"
-        },
-        {
-         "year": 2013,
-         "kind": "Conference",
-         "title": "A Step towards Adaptive Multimodal Virtual Social Interaction Platform for Children with Autism",
-         "authors": "Bekele E, Young M, Zheng Z, Zhang L, Swanson A, Johnston R, Davidson J, Warren Z, Sarkar N",
-         "venue": "Lecture Notes in Computer Science, pp. 464-473",
-         "href": "https://doi.org/10.1007/978-3-642-39191-0_51"
-        },
-        {
-         "year": 2013,
-         "kind": "Conference",
-         "title": "Gesture Recognition Using Commodity RGB-D Sensor for Imitation Learning Platform for Children with Autism",
-         "authors": "Bekele E, Bumpus J, Das S, Crittendon J, Warren Z, Sarkar N",
-         "venue": "Communications in Computer and Information Science, pp. 197-201",
-         "href": "https://doi.org/10.1007/978-3-642-39473-7_40"
-        },
-        {
-         "year": 2013,
-         "kind": "Conference",
-         "title": "Impact of robot-mediated interaction system on joint attention skills for children with autism",
-         "authors": "Zheng Z, Zhang L, Bekele E, Swanson A, Crittendon JA, Warren Z, Sarkar N",
-         "venue": "IEEE ICORR 2013, pp. 1-8",
-         "href": "https://doi.org/10.1109/icorr.2013.6650408"
-        },
-        {
-         "year": 2012,
-         "kind": "Conference",
-         "title": "Design of a novel virtual reality-based autism intervention system for facial emotional expressions identification",
-         "authors": "Bekele E, Zheng Z, Lahiri U, Swanson A, Davidson J, Warren Z, Sarkar N",
-         "venue": "ICDVRAT 2012, Laval, France",
-         "href": "https://oneswitch.org.uk/OS-REPOSITORY/MUSEUM/VARIOUS/VR/ICDArchive2021/2012/P/2012_SP03_Bekele_etal.pdf"
-        },
-        {
-         "year": 2011,
-         "kind": "Conference",
-         "title": "Design of a Virtual Reality Based Adaptive Response Technology for Children with Autism Spectrum Disorder",
-         "authors": "Lahiri U, Bekele E, Dohrmann E, Warren Z, Sarkar N",
-         "venue": "Lecture Notes in Computer Science, pp. 165-174",
-         "href": "https://doi.org/10.1007/978-3-642-24600-5_20"
-        },
-        {
-         "year": 2011,
-         "kind": "Conference",
-         "title": "Development of a novel robot-mediated adaptive response system for joint attention task for children with autism",
-         "authors": "Bekele E, Lahiri U, Davidson J, Warren Z, Sarkar N",
-         "venue": "IEEE RO-MAN 2011, pp. 276-281",
-         "href": "https://doi.org/10.1109/roman.2011.6005270"
-        },
-        {
-         "year": 2010,
-         "kind": "Conference",
-         "title": "Dense Stereo Vision on GPU",
-         "authors": "Bekele E, Peters R",
-         "venue": "GPU Technology Conference (GTC) 2010",
-         "note": "Listed on my CV; no publisher page to link."
-        },
-        {
-         "year": 2009,
-         "kind": "Thesis",
-         "title": "Object detection and localization using approximate nearest neighbor search: random tree implementation",
-         "authors": "Esubalew Tamirat Bekele",
-         "venue": "Master's thesis, Vanderbilt University",
-         "href": "https://ir.vanderbilt.edu/handle/1803/11751"
+         "label": "By the numbers",
+         "blocks": [
+          {
+           "type": "tiers",
+           "items": [
+            {
+             "label": "Journals",
+             "title": "Journal papers",
+             "tone": "high",
+             "note": "Peer-reviewed journal articles.",
+             "bars": [
+              [
+               "2013 to 2015",
+               8
+              ],
+              [
+               "2016 to 2019",
+               5
+              ]
+             ],
+             "rows": [
+              [
+               "First",
+               "2013"
+              ],
+              [
+               "Latest",
+               "2019"
+              ]
+             ],
+             "total": [
+              "Total",
+              "13"
+             ]
+            },
+            {
+             "label": "Conferences",
+             "title": "Conference papers",
+             "tone": "mid",
+             "note": "Papers in conference proceedings.",
+             "bars": [
+              [
+               "2009 to 2012",
+               4
+              ],
+              [
+               "2013 to 2015",
+               8
+              ],
+              [
+               "2016 to 2019",
+               9
+              ]
+             ],
+             "rows": [
+              [
+               "First",
+               "2010"
+              ],
+              [
+               "Latest",
+               "2019"
+              ]
+             ],
+             "total": [
+              "Total",
+              "21"
+             ]
+            },
+            {
+             "label": "Books and theses",
+             "title": "Chapters, theses and an abstract",
+             "tone": "low",
+             "note": "Three book chapters, two theses and one abstract.",
+             "bars": [
+              [
+               "2009 to 2012",
+               1
+              ],
+              [
+               "2013 to 2015",
+               3
+              ],
+              [
+               "2016 to 2019",
+               2
+              ]
+             ],
+             "rows": [
+              [
+               "First",
+               "2009"
+              ],
+              [
+               "Latest",
+               "2019"
+              ]
+             ],
+             "total": [
+              "Total",
+              "6"
+             ]
+            }
+           ]
+          },
+          {
+           "type": "matrix",
+           "label": "Publications by year and type",
+           "corner": "Year",
+           "groups": [
+            {
+             "title": "Scholarly",
+             "cols": [
+              "Conference",
+              "Journal",
+              "Book chapter",
+              "Thesis",
+              "Abstract"
+             ]
+            },
+            {
+             "title": "Other",
+             "cols": [
+              "IQT article"
+             ]
+            },
+            {
+             "cols": [
+              "All"
+             ],
+             "strong": true
+            }
+           ],
+           "rows": [
+            {
+             "label": "2026",
+             "cells": [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "1",
+              "1"
+             ]
+            },
+            {
+             "label": "2025",
+             "cells": [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "1",
+              "1"
+             ]
+            },
+            {
+             "label": "2024",
+             "cells": [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "1",
+              "1"
+             ]
+            },
+            {
+             "label": "2021",
+             "cells": [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "2",
+              "2"
+             ]
+            },
+            {
+             "label": "2019",
+             "cells": [
+              "1",
+              "1",
+              "·",
+              "·",
+              "1",
+              "·",
+              "3"
+             ]
+            },
+            {
+             "label": "2018",
+             "cells": [
+              "1",
+              "2",
+              "·",
+              "·",
+              "·",
+              "·",
+              "3"
+             ]
+            },
+            {
+             "label": "2017",
+             "cells": [
+              "4",
+              "2",
+              "1",
+              "·",
+              "·",
+              "·",
+              "7"
+             ]
+            },
+            {
+             "label": "2016",
+             "cells": [
+              "3",
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "3"
+             ]
+            },
+            {
+             "label": "2015",
+             "cells": [
+              "1",
+              "3",
+              "·",
+              "1",
+              "·",
+              "·",
+              "5"
+             ]
+            },
+            {
+             "label": "2014",
+             "cells": [
+              "2",
+              "2",
+              "2",
+              "·",
+              "·",
+              "·",
+              "6"
+             ]
+            },
+            {
+             "label": "2013",
+             "cells": [
+              "5",
+              "3",
+              "·",
+              "·",
+              "·",
+              "·",
+              "8"
+             ]
+            },
+            {
+             "label": "2012",
+             "cells": [
+              "1",
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "1"
+             ]
+            },
+            {
+             "label": "2011",
+             "cells": [
+              "2",
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "2"
+             ]
+            },
+            {
+             "label": "2010",
+             "cells": [
+              "1",
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "1"
+             ]
+            },
+            {
+             "label": "2009",
+             "cells": [
+              "·",
+              "·",
+              "·",
+              "1",
+              "·",
+              "·",
+              "1"
+             ]
+            },
+            {
+             "label": "Total",
+             "cells": [
+              "21",
+              "13",
+              "3",
+              "2",
+              "1",
+              "5",
+              "45"
+             ]
+            }
+           ]
+          }
+         ]
         }
        ]
       }
      ]
+    },
+    {
+     "type": "pager",
+     "prev": {
+      "go": "research",
+      "small": "Back",
+      "label": "Research"
+     },
+     "next": {
+      "go": "projects",
+      "small": "Next",
+      "label": "Projects"
+     },
+     "all": {
+      "go": "home",
+      "label": "Home"
+     }
     }
    ]
   },
@@ -1375,59 +1961,223 @@
     {
      "type": "section",
      "title": "Things I've built",
-     "cap": "Systems I built or helped build, newest first. Tap a card to see the paper or project page.",
+     "cap": "Systems I built or helped build, and the code I've published. Filter by where the work happened, or tap a card for the paper, project page or repository.",
      "blocks": [
       {
-       "type": "cards",
-       "swipe_on_phones": false,
+       "type": "deck",
+       "all": "Everything",
+       "filters": [
+        [
+         "Naval Research Laboratory",
+         "nrl"
+        ],
+        [
+         "Vanderbilt",
+         "vanderbilt"
+        ],
+        [
+         "Industry",
+         "industry"
+        ],
+        [
+         "Open-source code",
+         "code"
+        ]
+       ],
+       "sort": [
+        [
+         "As listed",
+         "order"
+        ],
+        [
+         "Newest",
+         "year"
+        ],
+        [
+         "Oldest",
+         "old"
+        ]
+       ],
        "items": [
         {
          "kicker": "2017",
          "title": "MAResNet",
-         "meta": "NRL · deep learning",
          "text": "A multi-attribute residual network for soft-biometrics recognition in surveillance scenarios.",
-         "href": "https://doi.org/10.1109/fg.2017.55"
+         "tags": [
+          "nrl"
+         ],
+         "pills": [
+          [
+           "",
+           "NRL",
+           "mid"
+          ],
+          [
+           "",
+           "deep learning",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2017,
+          "old": 2017
+         },
+         "href": "https://doi.org/10.1109/fg.2017.55",
+         "more": "Open"
         },
         {
          "kicker": "2017",
          "title": "Anomaly detection for a patrol robot",
-         "meta": "NRL · generative models",
          "text": "Finding anomalies with generative adversarial networks for a Patrolbot.",
-         "href": "https://doi.org/10.1109/cvprw.2017.68"
+         "tags": [
+          "nrl"
+         ],
+         "pills": [
+          [
+           "",
+           "NRL",
+           "mid"
+          ],
+          [
+           "",
+           "generative models",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2017,
+          "old": 2017
+         },
+         "href": "https://doi.org/10.1109/cvprw.2017.68",
+         "more": "Open"
         },
         {
          "kicker": "2014 to 2016",
          "title": "Touch recognition for a firefighting robot",
-         "meta": "NRL · human-robot teams",
          "text": "As a summer intern I developed a touch recognition system using force sensors and a 3D gesture camera, with NRL's Octavia robot as the platform.",
-         "href": "https://doi.org/10.1109/roman.2016.7745230"
+         "tags": [
+          "nrl"
+         ],
+         "pills": [
+          [
+           "",
+           "NRL",
+           "mid"
+          ],
+          [
+           "",
+           "human-robot teams",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2016,
+          "old": 2016
+         },
+         "href": "https://doi.org/10.1109/roman.2016.7745230",
+         "more": "Open"
         },
         {
          "kicker": "2016",
          "title": "MASI-VR",
-         "meta": "Vanderbilt · virtual reality",
          "text": "Multimodal adaptive social interaction in a virtual environment for children with autism spectrum disorders.",
-         "href": "https://doi.org/10.1109/vr.2016.7504695"
+         "tags": [
+          "vanderbilt"
+         ],
+         "pills": [
+          [
+           "",
+           "Vanderbilt",
+           "mid"
+          ],
+          [
+           "",
+           "virtual reality",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2016,
+          "old": 2016
+         },
+         "href": "https://doi.org/10.1109/vr.2016.7504695",
+         "more": "Open"
         },
         {
          "kicker": "2016",
          "title": "VR-SAAFE",
-         "meta": "Vanderbilt · virtual reality",
          "text": "A virtual reality system for affect analysis in facial expressions, applied to schizophrenia.",
-         "href": "https://doi.org/10.1109/tnsre.2016.2591556"
+         "tags": [
+          "vanderbilt"
+         ],
+         "pills": [
+          [
+           "",
+           "Vanderbilt",
+           "mid"
+          ],
+          [
+           "",
+           "virtual reality",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2016,
+          "old": 2016
+         },
+         "href": "https://doi.org/10.1109/tnsre.2016.2591556",
+         "more": "Open"
         },
         {
          "kicker": "2015",
          "title": "Instrumented cane",
-         "meta": "Vanderbilt · sensing",
          "text": "Design and implementation of an instrumented cane for gait recognition.",
-         "href": "https://doi.org/10.1109/icra.2015.7140026"
+         "tags": [
+          "vanderbilt"
+         ],
+         "pills": [
+          [
+           "",
+           "Vanderbilt",
+           "mid"
+          ],
+          [
+           "",
+           "sensing",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2015,
+          "old": 2015
+         },
+         "href": "https://doi.org/10.1109/icra.2015.7140026",
+         "more": "Open"
         },
         {
          "kicker": "2013",
          "title": "ARIA",
-         "meta": "Vanderbilt · robotics",
          "text": "Adaptive Robot-Mediated Intervention Architecture for children with autism.",
+         "tags": [
+          "vanderbilt"
+         ],
+         "pills": [
+          [
+           "",
+           "Vanderbilt",
+           "mid"
+          ],
+          [
+           "",
+           "robotics",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2013,
+          "old": 2013
+         },
          "sheet": {
           "text": "A humanoid robot system for joint attention training, developed in the Robotics and Autonomous Systems Lab.",
           "links": [
@@ -1440,13 +2190,32 @@
             "https://medicalxpress.com/news/2013-03-humanoid-robot-children-autism.pdf"
            ]
           ]
-         }
+         },
+         "more": "More"
         },
         {
          "kicker": "2013",
          "title": "VR system for social skills in teenagers with autism",
-         "meta": "Vanderbilt · virtual reality",
          "text": "A VR platform for facial expression understanding and social interaction.",
+         "tags": [
+          "vanderbilt"
+         ],
+         "pills": [
+          [
+           "",
+           "Vanderbilt",
+           "mid"
+          ],
+          [
+           "",
+           "virtual reality",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2013,
+          "old": 2013
+         },
          "sheet": {
           "text": "Listed as a past research project of Vanderbilt's Robotics and Autonomous Systems Lab.",
           "links": [
@@ -1459,32 +2228,56 @@
             "https://doi.org/10.1109/tvcg.2013.42"
            ]
           ]
-         }
+         },
+         "more": "More"
         },
         {
          "kicker": "2009 to 2010",
          "title": "Vision and path planning for material handling",
-         "meta": "Universal Robotics · part-time",
-         "text": "Vision and robot path planning algorithms for automated material handling, including a GPU port of the path planner."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "section",
-     "title": "Open-source code",
-     "cap": "Code I've published, and where to find the rest.",
-     "blocks": [
-      {
-       "type": "cards",
-       "swipe_on_phones": false,
-       "items": [
+         "text": "Vision and robot path planning algorithms for automated material handling, including a GPU port of the path planner.",
+         "tags": [
+          "industry"
+         ],
+         "pills": [
+          [
+           "",
+           "Universal Robotics",
+           "mid"
+          ],
+          [
+           "",
+           "part-time",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2010,
+          "old": 2010
+         }
+        },
         {
          "kicker": "2015",
          "title": "Grasp-and-Lift EEG Detection, 3rd place on Kaggle",
-         "meta": "Python · convolutional networks",
          "text": "Our team's third-place solution for detecting hand movements from EEG signals.",
+         "tags": [
+          "code"
+         ],
+         "pills": [
+          [
+           "",
+           "Python",
+           "mid"
+          ],
+          [
+           "",
+           "convolutional networks",
+           "low"
+          ]
+         ],
+         "sort": {
+          "year": -2015,
+          "old": 2015
+         },
          "sheet": {
           "text": "The third-place solution to Kaggle's Grasp-and-Lift EEG Detection competition, by Team HEDJ: Tim Hochberg, Elena Cuoco, Jing Fan and me. It relies on convolutional networks with very little preprocessing of the signals.",
           "links": [
@@ -1493,25 +2286,71 @@
             "https://github.com/esube/EEG-Grasp-Kaggle"
            ]
           ]
-         }
+         },
+         "more": "More"
         },
         {
          "kicker": "Earlier",
          "title": "Earlier repositories",
-         "meta": "github.com/esube",
          "text": "Public repositories from my Vanderbilt and Naval Research Laboratory years.",
-         "href": "https://github.com/esube"
+         "tags": [
+          "code"
+         ],
+         "pills": [
+          [
+           "",
+           "github.com/esube",
+           "mid"
+          ]
+         ],
+         "sort": {
+          "year": -2014,
+          "old": 2014
+         },
+         "href": "https://github.com/esube",
+         "more": "Open"
         },
         {
          "kicker": "Now",
          "title": "Current GitHub",
-         "meta": "github.com/esube-ai",
          "text": "Where my newer public work lives.",
-         "href": "https://github.com/esube-ai"
+         "tags": [
+          "code"
+         ],
+         "pills": [
+          [
+           "",
+           "github.com/esube-ai",
+           "mid"
+          ]
+         ],
+         "sort": {
+          "year": -2026,
+          "old": 2026
+         },
+         "href": "https://github.com/esube-ai",
+         "more": "Open"
         }
        ]
       }
      ]
+    },
+    {
+     "type": "pager",
+     "prev": {
+      "go": "publications",
+      "small": "Back",
+      "label": "Publications"
+     },
+     "next": {
+      "go": "cv",
+      "small": "Next",
+      "label": "CV"
+     },
+     "all": {
+      "go": "home",
+      "label": "Home"
+     }
     }
    ]
   },
@@ -2158,6 +2997,23 @@
       }
      ],
      "collapsible": true
+    },
+    {
+     "type": "pager",
+     "prev": {
+      "go": "projects",
+      "small": "Back",
+      "label": "Projects"
+     },
+     "next": {
+      "go": "contact",
+      "small": "Next",
+      "label": "Contact"
+     },
+     "all": {
+      "go": "home",
+      "label": "Home"
+     }
     }
    ]
   },
@@ -2219,7 +3075,44 @@
        "mailto:esube.tamirat@gmail.com"
       ]
      ],
-     "text": "I'm always glad to talk about applied AI, computer vision, or machine learning for low-resource settings. LinkedIn or email is the easiest way to reach me.\n\n**A small note.** This is my personal site. Views are my own and do not represent my employer."
+     "text": "I'm always glad to hear from people. LinkedIn or email is the easiest way to reach me."
+    },
+    {
+     "type": "section",
+     "title": "Good to know",
+     "blocks": [
+      {
+       "type": "notes",
+       "items": [
+        {
+         "title": "Happy to talk about",
+         "text": "Applied AI, computer vision, and machine learning for low-resource settings."
+        },
+        {
+         "title": "Easiest way to reach me",
+         "text": "LinkedIn or email.",
+         "href": "https://www.linkedin.com/in/esube",
+         "link_text": "LinkedIn"
+        },
+        {
+         "title": "A small note",
+         "text": "This is my personal site. Views are my own and do not represent my employer."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pager",
+     "prev": {
+      "go": "cv",
+      "small": "Back",
+      "label": "CV"
+     },
+     "all": {
+      "go": "home",
+      "label": "Home"
+     }
     }
    ]
   }

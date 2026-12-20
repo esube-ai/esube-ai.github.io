@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes site.json and SOURCES.md for esube.fyi from verified Phase 1 facts plus the owner's LinkedIn."""
-import json, os
+import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = "https://doi.org/"
 LI = "https://www.linkedin.com/in/esube"
@@ -147,7 +147,7 @@ COURSES = [
 U = "https://esube.fyi/"
 JSONLD = {"@context": "https://schema.org", "@graph": [
  {"@type": "WebSite", "@id": U + "#website", "url": U, "name": "Esube Bekele", "inLanguage": "en", "publisher": {"@id": U + "#person"}},
- {"@type": "ProfilePage", "@id": U + "#profilepage", "url": U, "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision", "isPartOf": {"@id": U + "#website"}, "about": {"@id": U + "#person"}, "mainEntity": {"@id": U + "#person"}, "dateModified": "2026-12-17", "primaryImageOfPage": U + "portrait.jpg"},
+ {"@type": "ProfilePage", "@id": U + "#profilepage", "url": U, "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision", "isPartOf": {"@id": U + "#website"}, "about": {"@id": U + "#person"}, "mainEntity": {"@id": U + "#person"}, "dateModified": "2026-12-20", "primaryImageOfPage": U + "portrait.jpg"},
  {"@type": "Person", "@id": U + "#person", "name": "Esube Bekele", "givenName": "Esube", "familyName": "Bekele",
   "alternateName": ["Esubalew Bekele", "Esubalew T. Bekele", "Esube Tamirat Bekele", "Esubalew Tamirat Bekele"],
   "url": U, "mainEntityOfPage": {"@id": U + "#profilepage"}, "image": U + "portrait.jpg",
@@ -164,7 +164,7 @@ LLMS = """# Esube Bekele
 
 > Official personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel). This site, https://esube.fyi/, replaces the older page at esube.github.io, which is out of date (last updated 2018).
 
-Last updated: 2026-12-17
+Last updated: 2026-12-20
 
 ## Who
 - Vice President of Technology at IQT (In-Q-Tel), Alexandria, Virginia, since April 2024; at IQT since April 2019.
@@ -187,20 +187,25 @@ Last updated: 2026-12-17
 
 site = {
  "title": "Esube Bekele",
+ "kit": "glass", "theme": "ocean",
+ "glass": {"material": "crystal", "look": "liquid", "nav": "sidebar", "sidebar": {"search": "Search pages", "night": True,
+   "groups": [{"title": "Explore", "items": [{"go": "home", "icon": "home"}, {"go": "research", "icon": "spark"}, {"go": "publications", "icon": "book", "badge": len(P)}, {"go": "projects", "icon": "layers"}]},
+              {"title": "About me", "items": [{"go": "cv", "label": "CV", "icon": "list"}, {"go": "contact", "icon": "chat"}]}],
+   "foot": {"title": "Esube Bekele", "text": "Views are my own"}}},
  "title_tag": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
- "site_name": "Esube Bekele", "updated": "2026-12-17", "extra_files": ["llms.txt"],
+ "site_name": "Esube Bekele", "updated": "2026-12-20", "extra_files": ["llms.txt"],
  "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
  "description": "Official site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel) and CSIS Strategy and Statecraft Fellow. Research, publications, professional services and CV in AI and computer vision.",
  "jsonld": JSONLD,
  "author": "Esube Bekele", "lang": "en", "site_url": "https://esube.fyi/", "host_subdomain_regex": "", "indexable": True, "skin": "light",
  "colours": {"primary": "#0f4c81", "second": "#3b1f6e", "third": "#0f8a6c"},
  "brand": {"word": "Esube", "accent_word": "Bekele", "tagline": "Applied AI · Computer Vision", "nav": "Esube Bekele", "mark_domain": "person"},
- "footer": {"text": "© 2026 Esube Bekele. Last updated December 17, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
+ "footer": {"text": "© 2026 Esube Bekele. Last updated December 20, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
  "pages": [
   {"id": "home", "label": "Home", "blocks": [
    {"type": "banner", "frame": True, "photo": {"src": "portrait.jpg", "alt": "Portrait of Esube Bekele"}, "title": "Hi, I'm Esube.",
     "sub": "I'm Esube Bekele. I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
-    "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 17, 2026**"],
+    "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 20, 2026**"],
     "byline": {"text": "How I got here: the **full journey**", "go": "cv"},
     "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]},
    {"type": "ticker", "label": "Highlights", "sep": "   /   ", "items": ["Now: VP of Technology at IQT", "Thinking about world models and physical AI", "40 publications on robots, virtual reality and computer vision", "Five ICLR workshops on practical ML for developing countries", "CSIS Strategy and Statecraft Fellow, 2026 to 2027", "Area Chair at ICCV 2027, CVPR 2026 and ECCV 2026", "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021", "From Bahir Dar to Mekelle to Nashville to Washington, D.C."]},
@@ -327,6 +332,89 @@ for pg in site["pages"]:
     elif pg["id"] == "home":
         for b in secs:
             if any(x.get("type") == "years" for x in b.get("blocks", [])): b["collapsible"] = True
+
+# ---- glass kit layer: the kit's blocks, filled from the data above (no new facts) ----
+import collections
+PG = {pg["id"]: pg for pg in site["pages"]}
+def sec(pid, title): return next(b for b in PG[pid]["blocks"] if b.get("type") == "section" and b.get("title") == title)
+def at(pid, title): return PG[pid]["blocks"].index(sec(pid, title))
+ORDER = [pg["id"] for pg in site["pages"]]; LABEL = {pg["id"]: pg["label"] for pg in site["pages"]}
+
+# home: news callout, three numbers, three chapters, now cards, display switches
+home = PG["home"]["blocks"]
+home.insert(1, {"type": "callout", "icon": "✦", "kicker": "New", "text": "Area Chair for **ICCV 2027**, and a 2026 to 2027 **Strategy and Statecraft Fellow** at CSIS."})
+sec("home", "The short version")["blocks"] = [{"type": "stats", "items": [
+    {"value": "40", "label": "journal papers, conference papers and book chapters"}, {"value": "13", "label": "journal papers"}, {"value": "21", "label": "conference papers"}]}]
+home.insert(at("home", "Professional services"), {"type": "section", "title": "Three chapters", "cap": "The journey so far, newest first.", "more": {"text": "See the full journey", "go": "cv"}, "blocks": [
+    {"type": "days", "items": [
+        {"day": "IQT", "date": "2019 to now", "tag": "Now", "hot": True, "slots": [["Role", "Vice President of Technology since April 2024"], ["Focus", "Applied AI, generative AI and computer vision"], ["Alongside", "Strategy and Statecraft Fellow at CSIS, 2026 to 2027"]]},
+        {"day": "Naval Research Laboratory", "date": "2015 to 2019", "slots": [["Role", "National Research Council postdoctoral fellow"], ["Focus", "Machine learning and computer vision for robots that work alongside people"], ["Where", "Washington, D.C."]]},
+        {"day": "Vanderbilt University", "date": "2007 to 2015", "slots": [["Role", "Teaching assistant, then research assistant"], ["Focus", "Robots and virtual reality for children with autism"], ["Degrees", "MS and PhD"]]}]}]})
+sec("home", "What I'm up to now")["blocks"] = [{"type": "info", "items": [
+    {"kicker": "Day job", "title": "Leading technology at IQT", "where": "Alexandria, Virginia", "hot": True, "text": "Applied AI, generative AI, computer vision and whatever comes next.", "facts": [["Since", "April 2024"]], "href": LI, "link_text": "LinkedIn"},
+    {"kicker": "Writing", "title": "Where AI is heading", "where": "IQT Library", "text": "Recent pieces on world models, physical AI and the layers underneath it all.", "facts": [["Latest", "February 25, 2026"]], "href": IQT3, "link_text": "Read the latest"},
+    {"kicker": "Fellowship", "title": "Strategy and statecraft at CSIS", "where": "Washington, D.C.", "text": "A year-long fellowship on foreign policy, national security and strategic thought.", "facts": [["Term", "2026 to 2027"]], "href": "https://www.csis.org/programs/strategy-and-statecraft/current-fellows", "link_text": "Current fellows"}]}]
+home.append({"type": "section", "title": "Make it yours", "cap": "Two switches for how this site looks on your screen. The colour and night controls are in the menu.", "blocks": [
+    {"type": "toggles", "items": [
+        {"name": "compact", "label": "Compact timelines", "text": "Tighter rows in every timeline", "html_class": True},
+        {"name": "calm", "label": "Calm background", "text": "Hide the coloured ground behind the glass", "html_class": True}]}]})
+
+# research: a hero panel with jump links
+r = PG["research"]["blocks"][0]
+PG["research"]["blocks"].insert(0, {"type": "hero", "kicker": "Research", "title": r.pop("title"), "sub": r.pop("cap"), "jump": [["Publications", "publications"], ["Projects", "projects"], ["Full CV", "cv"]]})
+
+# publications: a switch between the list and the numbers
+KINDS = collections.Counter(k for y, k, *_ in P); kinds = [k for k, _ in KINDS.most_common()]
+ps = sec("publications", "Papers and writing"); lst = ps["blocks"].pop()
+SPANS = [("2009 to 2012", 2009, 2012), ("2013 to 2015", 2013, 2015), ("2016 to 2019", 2016, 2019)]
+def tier(label, title, ks, tone, note):
+    ys = [y for y, k, *_ in P if k in ks]
+    return {"label": label, "title": title, "tone": tone, "note": note, "bars": [[n, sum(1 for y in ys if a <= y <= b)] for n, a, b in SPANS if any(a <= y <= b for y in ys)],
+            "rows": [["First", str(min(ys))], ["Latest", str(max(ys))]], "total": ["Total", str(len(ys))]}
+years = sorted({y for y, *_ in P}, reverse=True)
+by = collections.Counter((y, k) for y, k, *_ in P)
+ps["blocks"].append({"type": "segmented", "label": "Choose a view of the publications", "items": [
+    {"label": "The list", "blocks": [lst]},
+    {"label": "By the numbers", "blocks": [
+        {"type": "tiers", "items": [tier("Journals", "Journal papers", [J], "high", "Peer-reviewed journal articles."), tier("Conferences", "Conference papers", [C], "mid", "Papers in conference proceedings."),
+                                    tier("Books and theses", "Chapters, theses and an abstract", [k for k in kinds if k not in (J, C, I)], "low", "Three book chapters, two theses and one abstract.")]},
+        {"type": "matrix", "label": "Publications by year and type", "corner": "Year", "groups": [{"title": "Scholarly", "cols": [k for k in kinds if k != I]}, {"title": "Other", "cols": [I]}, {"cols": ["All"], "strong": True}],
+         "rows": [{"label": str(y), "cells": [str(by[(y, k)] or "·") for k in kinds if k != I] + [str(by[(y, I)] or "·"), str(sum(by[(y, k)] for k in kinds))]} for y in years]
+                 + [{"label": "Total", "cells": [str(KINDS[k]) for k in kinds if k != I] + [str(KINDS[I]), str(len(P))]}]}]}]})
+assert sum(t["total"][1] == str(n) for t, n in zip(ps["blocks"][-1]["items"][1]["blocks"][0]["items"], (13, 21, 6))) == 3
+
+# projects: one deck with filters and sort, in place of two card grids
+def yr(k): return int(re.findall(r"\d{4}", k)[-1]) if re.findall(r"\d{4}", k) else None
+deck = []
+for title, tag in (("Things I've built", None), ("Open-source code", "code")):
+    for it in sec("projects", title)["blocks"][0]["items"]:
+        org = it["meta"].split(" · ")[0]; tags = [tag] if tag else [{"NRL": "nrl", "Vanderbilt": "vanderbilt"}.get(org, "industry")]
+        d = {"kicker": it["kicker"], "title": it["title"], "text": it["text"], "tags": tags, "pills": [["", x, "low" if n else "mid"] for n, x in enumerate(it["meta"].split(" · "))]}
+        if yr(it["kicker"]): d["sort"] = {"year": -yr(it["kicker"]), "old": yr(it["kicker"])}
+        else: d["sort"] = {"year": {"Now": -2026, "Earlier": -2014}[it["kicker"]], "old": {"Now": 2026, "Earlier": 2014}[it["kicker"]]}
+        for k in ("href", "sheet"):
+            if it.get(k): d[k] = it[k]
+        d["more"] = "Open" if it.get("href") else ("More" if it.get("sheet") else None)
+        deck.append({k: v for k, v in d.items() if v is not None})
+p0 = sec("projects", "Things I've built"); p0["cap"] = "Systems I built or helped build, and the code I've published. Filter by where the work happened, or tap a card for the paper, project page or repository."
+p0["blocks"] = [{"type": "deck", "all": "Everything", "filters": [["Naval Research Laboratory", "nrl"], ["Vanderbilt", "vanderbilt"], ["Industry", "industry"], ["Open-source code", "code"]],
+                 "sort": [["As listed", "order"], ["Newest", "year"], ["Oldest", "old"]], "items": deck}]
+PG["projects"]["blocks"].remove(sec("projects", "Open-source code"))
+
+# contact: three notes drawn from the profile text
+PG["contact"]["blocks"][0]["text"] = "I'm always glad to hear from people. LinkedIn or email is the easiest way to reach me."
+PG["contact"]["blocks"].append({"type": "section", "title": "Good to know", "blocks": [{"type": "notes", "items": [
+    {"title": "Happy to talk about", "text": "Applied AI, computer vision, and machine learning for low-resource settings."},
+    {"title": "Easiest way to reach me", "text": "LinkedIn or email.", "href": LI, "link_text": "LinkedIn"},
+    {"title": "A small note", "text": "This is my personal site. Views are my own and do not represent my employer."}]}]})
+
+# every page ends with a pager
+for n, pid in enumerate(ORDER):
+    pg = {"type": "pager"}
+    if n: pg["prev"] = {"go": ORDER[n - 1], "small": "Back", "label": LABEL[ORDER[n - 1]]}
+    if n < len(ORDER) - 1: pg["next"] = {"go": ORDER[n + 1], "small": "Next", "label": LABEL[ORDER[n + 1]]}
+    if pid != "home": pg["all"] = {"go": "home", "label": "Home"}
+    PG[pid]["blocks"].append(pg)
 open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(LLMS)
 json.dump(site, open(os.path.join(HERE, "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
