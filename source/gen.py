@@ -210,7 +210,7 @@ site = {
     "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]},
    {"type": "ticker", "label": "Highlights", "sep": "   /   ", "items": ["Now: VP of Technology at IQT", "Thinking about world models and physical AI", "40 publications on robots, virtual reality and computer vision", "Five ICLR workshops on practical ML for developing countries", "CSIS Strategy and Statecraft Fellow, 2026 to 2027", "Area Chair at ICCV 2027, CVPR 2026 and ECCV 2026", "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021", "From Bahir Dar to Mekelle to Nashville to Washington, D.C."]},
    {"type": "buttons", "label": "Start here", "items": [["Say hello", "#contact"], ["See what I've built", "#projects"], ["Read my papers", "#publications"]]},
-   {"type": "section", "title": "Glimpses", "cap": "A few moments from the journey. Tap a card and I'll tell you more.", "blocks": [
+   {"type": "section", "title": "Projects at a Glimpse", "cap": "A few moments from the journey. Tap a card and I'll tell you more.", "blocks": [
     {"type": "cards", "layout": "rail", "items": [
      {"kicker": "IQT · 2026", "title": "World models and physical AI", "text": "My latest piece for the IQT Library, written with Natalie Golota and Kevin Schaeffer.",
       "sheet": {"text": "\"What's Next: World Models and Their Importance in Physical AI\", published in the IQT Library on February 25, 2026.", "facts": [["Authors", "Esube Bekele, Natalie Golota, Kevin Schaeffer"], ["Published", "February 25, 2026"]], "links": [["Read at IQT", IQT3]]}},
@@ -319,7 +319,7 @@ site = {
   ]}
  ]
 }
-MORE = {"Glimpses": ("See the full journey", "cv"), "Professional services": ("See the full CV", "cv"), "The short version": ("Browse all publications", "publications"),
+MORE = {"Projects at a Glimpse": ("See the full journey", "cv"), "Professional services": ("See the full CV", "cv"), "The short version": ("Browse all publications", "publications"),
         "Find me online": ("More ways to reach me", "contact"), "A bit more about me": ("Read the full CV", "cv"), "Education": ("See education and coursework", "cv"), "What I'm up to now": ("See what I've built", "projects")}
 for b in site["pages"][0]["blocks"]:
     if b.get("type") == "section" and b.get("title") in MORE: b["more"] = {"text": MORE[b["title"]][0], "go": MORE[b["title"]][1]}
