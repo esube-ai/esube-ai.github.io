@@ -147,7 +147,7 @@ COURSES = [
 U = "https://esube.fyi/"
 JSONLD = {"@context": "https://schema.org", "@graph": [
  {"@type": "WebSite", "@id": U + "#website", "url": U, "name": "Esube Bekele", "inLanguage": "en", "publisher": {"@id": U + "#person"}},
- {"@type": "ProfilePage", "@id": U + "#profilepage", "url": U, "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision", "isPartOf": {"@id": U + "#website"}, "about": {"@id": U + "#person"}, "mainEntity": {"@id": U + "#person"}, "dateModified": "2026-12-20", "primaryImageOfPage": U + "portrait.jpg"},
+ {"@type": "ProfilePage", "@id": U + "#profilepage", "url": U, "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision", "isPartOf": {"@id": U + "#website"}, "about": {"@id": U + "#person"}, "mainEntity": {"@id": U + "#person"}, "dateModified": "2026-12-21", "primaryImageOfPage": U + "portrait.jpg"},
  {"@type": "Person", "@id": U + "#person", "name": "Esube Bekele", "givenName": "Esube", "familyName": "Bekele",
   "alternateName": ["Esubalew Bekele", "Esubalew T. Bekele", "Esube Tamirat Bekele", "Esubalew Tamirat Bekele"],
   "url": U, "mainEntityOfPage": {"@id": U + "#profilepage"}, "image": U + "portrait.jpg",
@@ -164,7 +164,7 @@ LLMS = """# Esube Bekele
 
 > Official personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel). This site, https://esube.fyi/, replaces the older page at esube.github.io, which is out of date (last updated 2018).
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Who
 - Vice President of Technology at IQT (In-Q-Tel), Alexandria, Virginia, since April 2024; at IQT since April 2019.
@@ -187,25 +187,25 @@ Last updated: 2026-12-20
 
 site = {
  "title": "Esube Bekele",
- "kit": "glass", "theme": "ocean",
- "glass": {"material": "crystal", "look": "liquid", "nav": "sidebar", "sidebar": {"search": "Search pages", "night": True,
+ "kit": "glass", "theme": "linen",
+ "ground": ["#ffae5e", "#ff8db3", "#6fc0ff", "#b39aff", "#52dfba"],
+ "glass": {"material": "crystal", "look": "liquid", "nav": "sidebar", "sidebar": {"search": "Search pages", "night": False,
    "groups": [{"title": "Explore", "items": [{"go": "home", "icon": "home"}, {"go": "research", "icon": "spark"}, {"go": "publications", "icon": "book", "badge": len(P)}, {"go": "projects", "icon": "layers"}]},
               {"title": "About me", "items": [{"go": "cv", "label": "CV", "icon": "list"}, {"go": "contact", "icon": "chat"}]}],
    "foot": {"title": "Esube Bekele", "text": "Views are my own"}}},
  "title_tag": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
- "site_name": "Esube Bekele", "updated": "2026-12-20", "extra_files": ["llms.txt"],
+ "site_name": "Esube Bekele", "updated": "2026-12-21", "extra_files": ["llms.txt"],
  "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
  "description": "Official site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel) and CSIS Strategy and Statecraft Fellow. Research, publications, professional services and CV in AI and computer vision.",
  "jsonld": JSONLD,
  "author": "Esube Bekele", "lang": "en", "site_url": "https://esube.fyi/", "host_subdomain_regex": "", "indexable": True, "skin": "light",
- "colours": {"primary": "#0f4c81", "second": "#3b1f6e", "third": "#0f8a6c"},
  "brand": {"word": "Esube", "accent_word": "Bekele", "tagline": "Applied AI · Computer Vision", "nav": "Esube Bekele", "mark_domain": "person"},
- "footer": {"text": "© 2026 Esube Bekele. Last updated December 20, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
+ "footer": {"text": "© 2026 Esube Bekele. Last updated December 21, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
  "pages": [
   {"id": "home", "label": "Home", "blocks": [
    {"type": "banner", "frame": True, "photo": {"src": "portrait.jpg", "alt": "Portrait of Esube Bekele"}, "title": "Hi, I'm Esube.",
     "sub": "I'm Esube Bekele. I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
-    "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 20, 2026**"],
+    "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 21, 2026**"],
     "byline": {"text": "How I got here: the **full journey**", "go": "cv"},
     "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]},
    {"type": "ticker", "label": "Highlights", "sep": "   /   ", "items": ["Now: VP of Technology at IQT", "Thinking about world models and physical AI", "40 publications on robots, virtual reality and computer vision", "Five ICLR workshops on practical ML for developing countries", "CSIS Strategy and Statecraft Fellow, 2026 to 2027", "Area Chair at ICCV 2027, CVPR 2026 and ECCV 2026", "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021", "From Bahir Dar to Mekelle to Nashville to Washington, D.C."]},
@@ -354,10 +354,8 @@ sec("home", "What I'm up to now")["blocks"] = [{"type": "info", "items": [
     {"kicker": "Day job", "title": "Leading technology at IQT", "where": "Alexandria, Virginia", "hot": True, "text": "Applied AI, generative AI, computer vision and whatever comes next.", "facts": [["Since", "April 2024"]], "href": LI, "link_text": "LinkedIn"},
     {"kicker": "Writing", "title": "Where AI is heading", "where": "IQT Library", "text": "Recent pieces on world models, physical AI and the layers underneath it all.", "facts": [["Latest", "February 25, 2026"]], "href": IQT3, "link_text": "Read the latest"},
     {"kicker": "Fellowship", "title": "Strategy and statecraft at CSIS", "where": "Washington, D.C.", "text": "A year-long fellowship on foreign policy, national security and strategic thought.", "facts": [["Term", "2026 to 2027"]], "href": "https://www.csis.org/programs/strategy-and-statecraft/current-fellows", "link_text": "Current fellows"}]}]
-home.append({"type": "section", "title": "Make it yours", "cap": "Two switches for how this site looks on your screen. The colour and night controls are in the menu.", "blocks": [
-    {"type": "toggles", "items": [
-        {"name": "compact", "label": "Compact timelines", "text": "Tighter rows in every timeline", "html_class": True},
-        {"name": "calm", "label": "Calm background", "text": "Hide the coloured ground behind the glass", "html_class": True}]}]})
+home.append({"type": "section", "title": "Say hello", "cap": "Hold the button until it fills and I'll take you to my contact page.", "blocks": [
+    {"type": "bench", "columns": 1, "items": [{"label": "Contact", "block": {"type": "hold", "name": "hello", "text": "Hold to say hello", "done": "Opening contact", "ms": 1200, "go": "contact"}}]}]})
 
 # research: a hero panel with jump links
 r = PG["research"]["blocks"][0]
@@ -373,7 +371,7 @@ def tier(label, title, ks, tone, note):
             "rows": [["First", str(min(ys))], ["Latest", str(max(ys))]], "total": ["Total", str(len(ys))]}
 years = sorted({y for y, *_ in P}, reverse=True)
 by = collections.Counter((y, k) for y, k, *_ in P)
-ps["blocks"].append({"type": "segmented", "label": "Choose a view of the publications", "items": [
+ps["blocks"].append({"type": "segmented", "well": True, "label": "Choose a view of the publications", "items": [
     {"label": "The list", "blocks": [lst]},
     {"label": "By the numbers", "blocks": [
         {"type": "tiers", "items": [tier("Journals", "Journal papers", [J], "high", "Peer-reviewed journal articles."), tier("Conferences", "Conference papers", [C], "mid", "Papers in conference proceedings."),

@@ -45,12 +45,148 @@ html:not(.basic) details.fold[open]>.foldb{animation:foldin .32s cubic-bezier(.2
 html:not([data-skin]):not(#_) .foldall button{color:#0f4c81;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22));box-shadow:var(--g-rim),0 10px 24px rgba(46,52,130,.16)}
 html[data-skin] .foldall button{background:var(--pane);color:var(--ink);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.5)}
 
-/* the two display switches on the home page */
+/* timeline spacing, set from the menu */
 html.gx-on-compact .yrs .lst button{padding-top:5px;padding-bottom:5px;min-height:44px}
 html.gx-on-compact .yrs .puby{margin-top:10px}
-html.gx-on-calm .gx-ground{display:none}
 /* project cards have no photographs: the drawn band stays slim and each card gets its own hue */
 .gx-deck .gx-card .gx-cart{aspect-ratio:auto;height:58px;min-height:0}
 .gx-deck .gx-card:nth-child(4n+2) .gx-cart{filter:hue-rotate(38deg)}
 .gx-deck .gx-card:nth-child(4n+3) .gx-cart{filter:hue-rotate(-46deg)}
 .gx-deck .gx-card:nth-child(4n+4) .gx-cart{filter:hue-rotate(96deg)}
+
+/* display and type controls at the bottom of the menu; the floating colour button and the footer graphics row are replaced by them */
+#skin,.foot .gfx{display:none!important}
+html:not(.gx-side-open) .es-ctl,.gx-side-open .es-gear{display:none}
+.es-gear{justify-content:center}
+.es-ctl{flex:none;padding:6px 14px 14px;display:grid;gap:12px}
+/* the open menu scrolls as one sheet: pages first, controls at the bottom; the head with the close button stays in view */
+.gx-side-open .gx-side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.gx-side-open .gx-side .gx-snav,.gx-side-open .gx-side .gx-sfoot{flex:none;overflow:visible}
+.gx-side-open .gx-side .gx-shead{position:sticky;top:0;z-index:3;flex:none}
+/* a menu that floats over the page needs a dense fill to stay readable */
+.es-ctl .es-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+.es-ctl .es-ct{margin:8px 0 0}
+.es-ctl .gx-cell{border-radius:0;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;display:grid;gap:6px}
+.es-ctl .gx-cell-h{font-size:.72rem}
+.es-ctl .es-rb{display:flex;justify-content:center;min-height:0}
+.es-ctl .es-r2{grid-template-columns:1fr auto;align-items:center}
+.es-ctl .es-r2 .gx-cell-h{flex-direction:column;gap:2px}
+.es-ctl .es-r2 .gx-cell-s{text-align:left}
+.es-ctl .gx-dn{width:124px}
+.es-ctl .gx-dial{width:112px}
+.es-ctl .gx-dial-face b{font-size:1.25rem}
+.es-ctl .gx-dial-face small{display:none}
+.es-ctl .gx-seg.gx-well.glx{display:flex;width:100%;padding:4px;overflow:hidden}
+.es-ctl .gx-seg.gx-well button{flex:1 1 0;min-width:0;min-height:40px;padding:0 4px;font-size:.8rem}
+.es-ctl .gx-seg.gx-well .gx-thumb{top:4px;bottom:4px}
+.es-ctl .gx-segp{display:none}
+.es-ctl .gx-sound{min-height:40px}
+
+/* ---- more glass, and glow ---- */
+/* thinner panes: more of the ground shows through, with a brighter rim to keep the edges crisp */
+:root{--gx-a1:.10;--gx-a2:.02;--gx-a3:.06;--gx-dk:.12;--gx-blur:14px;--gx-sat:190%;--es-glow:var(--bx-hot,#ff8a1f);--es-cool:#7cc4ff}
+html:not([data-skin]):not(#_){--g-fill:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.13));
+  --g-shadow:0 1px 1px rgba(60,40,10,.05),0 20px 46px rgba(120,70,10,.14),0 0 34px rgba(255,170,80,.10)}
+html[data-skin]:not(#_) .glx{border-color:rgba(255,255,255,.2);box-shadow:var(--gx-shadow),inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 0 26px rgba(255,255,255,.035),0 0 30px color-mix(in srgb,var(--es-glow) 9%,transparent)}
+/* the ground gets two soft lights of its own, still (nothing moves under the blur) */
+.gx-ground::after{content:"";position:absolute;inset:0;background:radial-gradient(38% 26% at 82% 4%,color-mix(in srgb,var(--es-glow) 34%,transparent),transparent 70%),radial-gradient(34% 24% at 8% 62%,color-mix(in srgb,var(--es-glow) 20%,transparent),transparent 72%),radial-gradient(30% 22% at 92% 88%,color-mix(in srgb,var(--bx-ok,#22c38a) 16%,transparent),transparent 72%)}
+/* the menu is see-through glass on every tier that can blur: a thin fill, a heavy blur behind it and a bright rim.
+   Where the browser cannot blur, or on the basic tier, it falls back to a solid fill so it always reads. */
+html.gx-side-open:not(#_) .gx-side .gx-scap{background:rgba(247,242,233,.975)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 18px 44px rgba(90,60,20,.2),0 0 36px rgba(255,170,80,.16)}
+html[data-skin].gx-side-open:not(#_) .gx-side .gx-scap{background:rgba(21,21,23,.985)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 18px 44px rgba(0,0,0,.5),0 0 40px color-mix(in srgb,var(--es-glow) 18%,transparent)}
+@supports ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
+ html.gx-kit:not(#_):not(.basic) .gx-side .gx-scap{-webkit-backdrop-filter:blur(28px) saturate(185%)!important;backdrop-filter:blur(28px) saturate(185%)!important}
+ html.gx-side-open:not(#_):not(.basic) .gx-side .gx-scap{background:linear-gradient(160deg,rgba(255,252,246,.46),rgba(250,244,234,.30))!important;
+   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 28px rgba(255,255,255,.16),0 18px 44px rgba(90,60,20,.22),0 0 40px rgba(255,170,80,.18)}
+ html[data-skin].gx-side-open:not(#_):not(.basic) .gx-side .gx-scap{background:linear-gradient(160deg,rgba(34,34,38,.44),rgba(12,12,14,.34))!important;
+   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 28px rgba(255,255,255,.04),0 18px 44px rgba(0,0,0,.55),0 0 44px color-mix(in srgb,var(--es-glow) 20%,transparent)}
+ /* the closed dock and rail are the same thin glass */
+ html:not(.gx-side-open):not(#_):not(.basic) .gx-side .gx-scap{background:linear-gradient(160deg,rgba(255,252,246,.40),rgba(250,244,234,.24))!important}
+ html[data-skin]:not(.gx-side-open):not(#_):not(.basic) .gx-side .gx-scap{background:linear-gradient(160deg,rgba(34,34,38,.42),rgba(12,12,14,.30))!important}
+ /* wells and caps inside the menu let the glass show too */
+ html:not(.basic) .es-ctl{--bx-well:rgba(120,96,60,.20);--bx-well2:rgba(120,96,60,.10);--bx-cap1:rgba(255,255,255,.86);--bx-cap2:rgba(255,250,240,.58)}
+ html[data-skin]:not(.basic) .es-ctl{--bx-well:rgba(0,0,0,.42);--bx-well2:rgba(0,0,0,.22);--bx-cap1:rgba(255,255,255,.20);--bx-cap2:rgba(255,255,255,.05)}
+ html:not(.basic) .gx-side .gx-ssearch,html:not(.basic) .gx-side .gx-sit[aria-current="page"]{background:rgba(255,255,255,.38)}
+ html[data-skin]:not(.basic) .gx-side .gx-ssearch,html[data-skin]:not(.basic) .gx-side .gx-sit[aria-current="page"]{background:rgba(255,255,255,.10)}
+ /* a dimmer behind the open menu keeps its words ahead of the page */
+ html.gx-has-side.gx-side-open:not(.basic) .gx-sscrim{background:rgba(40,28,10,.16)}
+ html[data-skin].gx-has-side.gx-side-open:not(.basic) .gx-sscrim{background:rgba(0,0,0,.34)}
+}
+/* words on thin glass get a soft halo of the glass colour so they hold over anything */
+.gx-side-open .gx-side .gx-sl,.gx-side-open .gx-side .gx-sgt,.gx-side-open .es-ctl .gx-cell-h,.gx-side-open .gx-sbrand{text-shadow:0 0 10px rgba(250,245,236,.9),0 0 2px rgba(250,245,236,.9)}
+html[data-skin].gx-side-open .gx-side .gx-sl,html[data-skin].gx-side-open .gx-side .gx-sgt,html[data-skin].gx-side-open .es-ctl .gx-cell-h,html[data-skin].gx-side-open .gx-sbrand{text-shadow:0 0 10px rgba(10,10,12,.95),0 0 2px rgba(10,10,12,.95)}
+/* glow on the thing that is on: current page, chosen segment, the lens over sun or moon, the lit dial, the held button */
+.gx-sit[aria-current="page"]{box-shadow:0 6px 16px rgba(120,70,10,.12),inset 0 1.5px 0 #fff,0 0 22px color-mix(in srgb,var(--es-glow) 30%,transparent)}
+html[data-skin] .gx-sit[aria-current="page"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 24px color-mix(in srgb,var(--es-glow) 38%,transparent)}
+.gx-sit[aria-current="page"] svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--es-glow) 70%,transparent))}
+.gx-seg.gx-well .gx-thumb{box-shadow:inset 0 1px 0 var(--bx-rim),inset 0 -2px 0 rgba(255,255,255,.5),inset 0 0 0 1px var(--bx-edge),var(--bx-drop),0 0 20px color-mix(in srgb,var(--es-glow) 34%,transparent),0 8px 18px -8px var(--es-glow)}
+html:not([data-skin]) .gx-seg.gx-well .gx-thumb{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px var(--bx-edge),var(--bx-drop),0 0 18px color-mix(in srgb,var(--es-glow) 30%,transparent),0 8px 16px -8px var(--es-glow)}
+.gx-dn-lens{box-shadow:inset 0 1px 0 var(--bx-rim),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px var(--bx-edge),var(--bx-drop),0 0 26px color-mix(in srgb,var(--es-glow) 42%,transparent)}
+.gx-dn[aria-checked="true"] .gx-dn-lens{box-shadow:inset 0 1px 0 var(--bx-rim),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px var(--bx-edge),var(--bx-drop),0 0 28px color-mix(in srgb,var(--es-cool) 46%,transparent)}
+.gx-dn[aria-checked="false"] .gx-dn-sun{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--es-glow) 85%,transparent))}
+.gx-dn[aria-checked="true"] .gx-dn-moon{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--es-cool) 80%,transparent))}
+.gx-dial-arc{filter:drop-shadow(0 0 4px var(--bx-hot)) drop-shadow(0 0 12px color-mix(in srgb,var(--bx-hot) 60%,transparent))}
+.gx-dial-ticks line.gx-lit{filter:drop-shadow(0 0 3px var(--bx-hot))}
+.gx-dial-ring{box-shadow:var(--bx-drop),0 0 0 1px rgba(0,0,0,.35),0 0 34px color-mix(in srgb,var(--es-glow) calc(10% + var(--gx-dp,0)*30%),transparent)}
+.gx-hold{box-shadow:inset 0 1px 0 var(--bx-rim),inset 0 -2px 0 rgba(255,255,255,.4),inset 0 0 0 1px var(--bx-edge),0 0 0 9px var(--bx-well),0 0 0 10px var(--bx-edge),var(--bx-drop),0 0 calc(var(--gx-hp,0)*46px) calc(var(--gx-hp,0)*6px) color-mix(in srgb,var(--es-glow) 60%,transparent)}
+.gx-sound[aria-checked="true"]{box-shadow:0 0 18px color-mix(in srgb,var(--es-glow) 40%,transparent)}
+/* page furniture: the news note, the dock, timeline beads, the start buttons and the portrait frame pick up the same light */
+.gx-call{box-shadow:var(--gx-shadow),inset 0 1.5px 0 rgba(255,255,255,.9),0 0 30px color-mix(in srgb,var(--es-glow) 22%,transparent)}
+.gx-call-i{filter:drop-shadow(0 0 8px var(--es-glow));color:var(--es-glow)}
+html:not(.gx-side-open) .gx-side .gx-scap{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 14px 34px rgba(60,40,10,.2),0 0 28px color-mix(in srgb,var(--es-glow) 20%,transparent)}
+.yrs.tline .puby:first-child>h3::before{box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 0 9px rgba(45,212,167,.22),0 0 20px 4px rgba(45,212,167,.6)}
+.yrs.tline::before{box-shadow:0 0 0 3px rgba(255,255,255,.45),0 0 22px rgba(79,157,255,.65)}
+.gx-card:hover,.gx-info:hover,.gx-note:hover,.gx-cell:hover{box-shadow:var(--gx-shadow),inset 0 1.5px 0 rgba(255,255,255,.9),0 0 34px color-mix(in srgb,var(--es-glow) 22%,transparent)}
+html.basic .gx-ground::after{display:none}
+html.basic .gx-dial-arc,html.basic .gx-dial-ticks line.gx-lit,html.basic .gx-dn svg,html.basic .gx-call-i,html.basic .gx-sit svg{filter:none}
+/* rows in the menu panel are plain: no pane edge, sheen or rule from the skins */
+.es-ctl .gx-cell:not(#_),.es-ctl .gx-cell-h:not(#_),.es-ctl .es-ct:not(#_){border:0!important;box-shadow:none!important;background:none!important;height:auto}
+.es-ctl .gx-cell::before,.es-ctl .gx-cell::after,.es-ctl .gx-cell-h::before,.es-ctl .gx-cell-h::after,.es-ctl .es-ct::before,.es-ctl .es-ct::after{display:none!important}
+
+/* ---- the ground as liquid glass: vivid colour pools with large still drops of glass lying in them ----
+   Each drop is a faint body, a bright rim and a highlight near its top-left edge. Nothing here moves: the panes above blur it. */
+html.gx-has-ground:not([data-skin]) .gx-ground{opacity:1}
+html[data-skin="night"]:not(#_) .gx-ground,html[data-skin="conf"]:not(#_) .gx-ground{opacity:.78}
+.gx-ground::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(closest-side at 30% 24%,rgba(255,255,255,.62),transparent 62%) -6vmax 4vmax/26vmax 22vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,255,255,.14) 0,rgba(255,255,255,.03) 74%,rgba(255,255,255,.62) 93%,rgba(255,255,255,.2) 97%,transparent 100%) -14vmax -6vmax/64vmax 64vmax no-repeat,
+ radial-gradient(closest-side at 32% 26%,rgba(255,255,255,.55),transparent 60%) calc(100% + 2vmax) 30vmax/18vmax 15vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,255,255,.12) 0,rgba(255,255,255,.02) 72%,rgba(255,255,255,.58) 92%,rgba(255,255,255,.18) 97%,transparent 100%) calc(100% + 16vmax) 24vmax/46vmax 46vmax no-repeat,
+ radial-gradient(closest-side at 30% 24%,rgba(255,255,255,.5),transparent 60%) 16vmax calc(100% - 22vmax)/14vmax 12vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,255,255,.12) 0,rgba(255,255,255,.02) 70%,rgba(255,255,255,.55) 92%,rgba(255,255,255,.16) 97%,transparent 100%) 10vmax calc(100% + 8vmax)/38vmax 38vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,255,255,.16) 0,rgba(255,255,255,.03) 66%,rgba(255,255,255,.6) 90%,rgba(255,255,255,.2) 96%,transparent 100%) 58% 56%/17vmax 17vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,255,255,.14) 0,rgba(255,255,255,.03) 64%,rgba(255,255,255,.55) 90%,transparent 100%) 22% 44%/8vmax 8vmax no-repeat,
+ linear-gradient(118deg,transparent 30%,rgba(255,255,255,.2) 38%,rgba(255,255,255,.04) 44%,transparent 52%,transparent 66%,rgba(255,255,255,.14) 72%,transparent 80%)}
+html[data-skin] .gx-ground::before{opacity:.42}
+html.basic .gx-ground::before{display:none}
+/* night: the house panes thin out too, so the lit ground shows through them */
+html[data-skin="night"]:not(#_){--pane:rgba(13,15,21,.5)}
+
+/* ---- the menu as liquid glass: thinner, glossier, with the ground's colour coming through ----
+   Layers, top to bottom: a specular sweep across the top-left, a light pooled along the bottom edge, faint amber and violet tints, then the thin fill. */
+@supports ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
+ html.gx-kit:not(#_):not(.basic) .gx-side .gx-scap{-webkit-backdrop-filter:blur(22px) saturate(210%) brightness(1.04)!important;backdrop-filter:blur(22px) saturate(210%) brightness(1.04)!important;border:0}
+ html.gx-kit:not(#_):not(.basic):not([data-skin]) .gx-side .gx-scap{background:
+   linear-gradient(166deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.16) 15%,rgba(255,255,255,0) 34%),
+   radial-gradient(120% 46% at 50% 118%,rgba(255,255,255,.42),transparent 62%),
+   radial-gradient(70% 50% at 100% 0,rgba(255,176,102,.16),transparent 70%),radial-gradient(70% 50% at 0 100%,rgba(179,154,255,.14),transparent 70%),
+   linear-gradient(160deg,rgba(255,252,246,.26),rgba(250,244,234,.13))!important;
+   box-shadow:inset 0 2px 0 rgba(255,255,255,.98),inset 2px 0 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.62),inset 0 -12px 20px -12px rgba(255,255,255,.7),inset 0 0 34px rgba(255,255,255,.14),0 20px 48px rgba(90,60,20,.22),0 0 44px rgba(255,170,80,.2)}
+ html.gx-kit[data-skin]:not(#_):not(.basic) .gx-side .gx-scap{background:
+   linear-gradient(166deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.05) 15%,rgba(255,255,255,0) 34%),
+   radial-gradient(120% 46% at 50% 118%,rgba(255,255,255,.12),transparent 62%),
+   radial-gradient(70% 50% at 100% 0,color-mix(in srgb,var(--es-glow) 16%,transparent),transparent 70%),radial-gradient(70% 50% at 0 100%,rgba(124,196,255,.10),transparent 70%),
+   linear-gradient(160deg,rgba(30,30,34,.30),rgba(10,10,12,.20))!important;
+   box-shadow:inset 0 2px 0 rgba(255,255,255,.34),inset 2px 0 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -12px 20px -12px rgba(255,255,255,.2),inset 0 0 34px rgba(255,255,255,.04),0 20px 48px rgba(0,0,0,.55),0 0 48px color-mix(in srgb,var(--es-glow) 24%,transparent)}
+ /* items inside are small glass beads of their own */
+ html:not(.basic) .gx-side .gx-ssearch,html:not(.basic) .gx-side .gx-sit[aria-current="page"]{background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.2))!important;box-shadow:inset 0 1.5px 0 #fff,inset 0 -6px 10px -6px rgba(255,255,255,.7),0 6px 16px rgba(120,70,10,.12),0 0 22px color-mix(in srgb,var(--es-glow) 30%,transparent)}
+ html[data-skin]:not(.basic) .gx-side .gx-ssearch,html[data-skin]:not(.basic) .gx-side .gx-sit[aria-current="page"]{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -6px 10px -6px rgba(255,255,255,.16),0 0 24px color-mix(in srgb,var(--es-glow) 38%,transparent)}
+ html:not(.basic) .es-ctl{--bx-well:rgba(120,96,60,.14);--bx-well2:rgba(120,96,60,.06)}
+ html[data-skin]:not(.basic) .es-ctl{--bx-well:rgba(0,0,0,.30);--bx-well2:rgba(0,0,0,.14)}
+}
+/* words stay ahead of the thinner glass */
+.gx-side .gx-sl,.gx-side .gx-sgt,.gx-side .es-ctl .gx-cell-h{font-weight:560}
+.gx-side-open .gx-side .gx-sl,.gx-side-open .gx-side .gx-sgt,.gx-side-open .es-ctl .gx-cell-h,.gx-side-open .gx-sbrand,.gx-side-open .gx-seg.gx-well button{text-shadow:0 0 12px rgba(250,245,236,1),0 0 4px rgba(250,245,236,.95),0 0 1px rgba(250,245,236,.9)}
+html[data-skin].gx-side-open .gx-side .gx-sl,html[data-skin].gx-side-open .gx-side .gx-sgt,html[data-skin].gx-side-open .es-ctl .gx-cell-h,html[data-skin].gx-side-open .gx-sbrand,html[data-skin].gx-side-open .gx-seg.gx-well button{text-shadow:0 0 12px rgba(8,8,10,1),0 0 4px rgba(8,8,10,.95),0 0 1px rgba(8,8,10,.9)}
+html:not([data-skin]) .es-ctl{--bx-dim:rgba(29,26,22,.7)}
+html[data-skin] .es-ctl{--bx-dim:rgba(244,241,234,.72)}

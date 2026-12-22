@@ -47,6 +47,25 @@ class EsubeSite(glass_kit.GlassSite):
             return '<button type="button" class="%s" data-sheet="%d"%s>%s</button>' % (cls, self.sheet(it["title"], it["sheet"]), extra, inner)
         return super()._go(it, cls, inner, extra)
 
+    # ---- every display and type control, at the bottom of the menu ----
+    def sidebar(self):
+        h = super().sidebar()
+        def row(label, status, block, cls=""):
+            return '<div class="gx-cell es-row%s"><div class="gx-cell-h"><span>%s</span><span class="gx-cell-s" aria-live="polite">%s</span></div><div class="es-rb">%s</div></div>' % (cls, E(label), E(status), self.block(block))
+        seg = lambda name, label, items: {"type": "segmented", "well": True, "name": name, "label": label, "items": [{"label": x} for x in items]}
+        ctl = ('<div class="gx-scap es-ctl" id="es-ctl" role="group" aria-label="Display and type"><p class="gx-sgt es-ct">Display and type</p>'
+               + row("Theme", "", {"type": "daynight"}, " es-r2")
+               + row("Colour", "Linen", seg("skin", "Colour skin", ["Linen", "Neon", "Acid", "Ember"]))
+               + row("Graphics", "Auto", seg("gfx", "Graphics quality", ["Auto", "Full", "Light", "Basic"]))
+               + row("Timelines", "Roomy", seg("density", "Timeline spacing", ["Roomy", "Compact"]))
+               + row("Text size", "100%", {"type": "dial", "name": "textsize", "label": "Text size", "min": 85, "max": 125, "steps": 8, "value": 100, "unit": "%"}, " es-r2")
+               + row("Sound", "Off", {"type": "sound", "label": "Ticks"}, " es-r2") + "</div>")
+        gear = '<button type="button" class="gx-sit es-gear" data-tip="Display and type" aria-label="Open display and type controls">%s</button>' % self._sicon("gear")
+        cut = '<div class="gx-scap gx-sfoot">'; assert h.count(cut) == 1
+        return h.replace(cut, ctl + cut + gear)
+
+    def uses_bench(self): return True
+
     def kit_js(self): return super().kit_js() + "\n" + open(os.path.join(HERE, "es.js"), encoding="utf-8").read()
     def kit_body(self): return "<script>window.ES_TITLE=%s</script>" % json.dumps(self.c.get("title_tag", self.c["title"])).replace("</", "<\\/") + super().kit_body()
 
