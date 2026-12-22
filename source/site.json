@@ -267,7 +267,7 @@
       "40 publications on robots, virtual reality and computer vision",
       "Five ICLR workshops on practical ML for developing countries",
       "CSIS Strategy and Statecraft Fellow, 2026 to 2027",
-      "Area Chair at ICCV 2027, CVPR 2026 and ECCV 2026",
+      "Area Chair at ICCV 2027 and CVPR 2026",
       "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021",
       "From Bahir Dar to Mekelle to Nashville to Washington, D.C."
      ]
@@ -399,8 +399,8 @@
         },
         {
          "kicker": "2026 and 2027",
-         "title": "Area Chair at CVPR, ECCV and ICCV",
-         "text": "On the program committees of CVPR 2026, ECCV 2026 and ICCV 2027.",
+         "title": "Area Chair at CVPR and ICCV",
+         "text": "On the program committees of CVPR 2026 and ICCV 2027.",
          "go": "cv"
         },
         {
@@ -600,14 +600,6 @@
          "text": "Area chair for the IEEE/CVF Conference on Computer Vision and Pattern Recognition.",
          "href": "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee",
          "link_label": "CVPR 2026 program committee"
-        },
-        {
-         "year": 2026,
-         "title": "Area Chair, ECCV 2026",
-         "meta": "ECCV · program committee",
-         "text": "Area chair for the European Conference on Computer Vision.",
-         "href": "https://www.csis.org/programs/strategy-and-statecraft/current-fellows",
-         "link_label": "CSIS fellow biography"
         },
         {
          "year": 2025,
@@ -2725,14 +2717,6 @@
          "text": "Area chair for the IEEE/CVF Conference on Computer Vision and Pattern Recognition.",
          "href": "https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee",
          "link_label": "CVPR 2026 program committee"
-        },
-        {
-         "year": 2026,
-         "title": "Area Chair, ECCV 2026",
-         "meta": "ECCV · program committee",
-         "text": "Area chair for the European Conference on Computer Vision.",
-         "href": "https://www.csis.org/programs/strategy-and-statecraft/current-fellows",
-         "link_label": "CSIS fellow biography"
         },
         {
          "year": 2025,
