@@ -11,6 +11,8 @@ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}functio
 function seg(n){return box.querySelector('.gx-seg[data-name="'+n+'"]')}
 function choose(n,i){var t=seg(n)&&seg(n).querySelectorAll('[role="tab"]')[i];if(t&&t.getAttribute('aria-selected')!=='true'){quiet=true;t.click();quiet=false}}
 var quiet=false,SK=['default','neon','acid','ember'],dn=box.querySelector('.gx-dn'),key=dn&&dn.getAttribute('data-key'),GF=['auto','full','lite','basic'];
+/* the Light menu on the home page offers the same timeline choice */
+document.addEventListener('gx-menu',function(e){if(e.detail.row==='density'){var t=seg('density').querySelectorAll('[role="tab"]')[e.detail.value==='Compact'?1:0];if(t)t.click()}});
 document.addEventListener('gx-segment',function(e){var d=e.detail;if(quiet)return;
   if(d.name==='density'){R.classList.toggle('gx-on-compact',d.index===1);put('es-dense',d.index)}
   else if(d.name==='skin'){var v=SK[d.index];if(v==='default')R.removeAttribute('data-skin');else R.setAttribute('data-skin',v);if(key)put(key,v);if(window.npStarCols)npStarCols()}

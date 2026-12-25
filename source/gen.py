@@ -146,7 +146,7 @@ COURSES = [
 U = "https://esube.fyi/"
 JSONLD = {"@context": "https://schema.org", "@graph": [
  {"@type": "WebSite", "@id": U + "#website", "url": U, "name": "Esube Bekele", "inLanguage": "en", "publisher": {"@id": U + "#person"}},
- {"@type": "ProfilePage", "@id": U + "#profilepage", "url": U, "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision", "isPartOf": {"@id": U + "#website"}, "about": {"@id": U + "#person"}, "mainEntity": {"@id": U + "#person"}, "dateModified": "2026-12-21", "primaryImageOfPage": U + "portrait.jpg"},
+ {"@type": "ProfilePage", "@id": U + "#profilepage", "url": U, "name": "Esube Bekele | VP of Technology at IQT, AI and computer vision", "isPartOf": {"@id": U + "#website"}, "about": {"@id": U + "#person"}, "mainEntity": {"@id": U + "#person"}, "dateModified": "2026-12-25", "primaryImageOfPage": U + "portrait.jpg"},
  {"@type": "Person", "@id": U + "#person", "name": "Esube Bekele", "givenName": "Esube", "familyName": "Bekele",
   "alternateName": ["Esubalew Bekele", "Esubalew T. Bekele", "Esube Tamirat Bekele", "Esubalew Tamirat Bekele"],
   "url": U, "mainEntityOfPage": {"@id": U + "#profilepage"}, "image": U + "portrait.jpg",
@@ -163,7 +163,7 @@ LLMS = """# Esube Bekele
 
 > Official personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel). This site, https://esube.fyi/, replaces the older page at esube.github.io, which is out of date (last updated 2018).
 
-Last updated: 2026-12-21
+Last updated: 2026-12-25
 
 ## Who
 - Vice President of Technology at IQT (In-Q-Tel), Alexandria, Virginia, since April 2024; at IQT since April 2019.
@@ -188,23 +188,24 @@ site = {
  "title": "Esube Bekele",
  "kit": "glass", "theme": "linen",
  "ground": ["#ffae5e", "#ff8db3", "#6fc0ff", "#b39aff", "#52dfba"],
- "glass": {"material": "crystal", "look": "liquid", "nav": "sidebar", "sidebar": {"search": "Search pages", "night": False,
+ "glass": {"material": "crystal", "look": "liquid", "nav": "sidebar", "sidebar": {"search": "Search pages", "night": False, "shortcut": True,
+   "prefs_title": "Glass", "prefs": [{"name": "clear", "label": "Clear glass"}, {"name": "focus", "label": "Focus mode"}],
    "groups": [{"title": "Explore", "items": [{"go": "home", "icon": "home"}, {"go": "research", "icon": "spark"}, {"go": "publications", "icon": "book", "badge": len(P)}, {"go": "projects", "icon": "layers"}]},
               {"title": "About me", "items": [{"go": "cv", "label": "CV", "icon": "list"}, {"go": "contact", "icon": "chat"}]}],
    "foot": {"title": "Esube Bekele", "text": "Views are my own"}}},
  "title_tag": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
- "site_name": "Esube Bekele", "updated": "2026-12-21", "extra_files": ["llms.txt"],
+ "site_name": "Esube Bekele", "updated": "2026-12-25", "extra_files": ["llms.txt"],
  "og_title": "Esube Bekele: applied AI, generative AI and computer vision",
  "description": "Official site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel) and CSIS Strategy and Statecraft Fellow. Research, publications, professional services and CV in AI and computer vision.",
  "jsonld": JSONLD,
  "author": "Esube Bekele", "lang": "en", "site_url": "https://esube.fyi/", "host_subdomain_regex": "", "indexable": True, "skin": "light",
  "brand": {"word": "Esube", "accent_word": "Bekele", "tagline": "Applied AI · Computer Vision", "nav": "Esube Bekele", "mark_domain": "person"},
- "footer": {"text": "© 2026 Esube Bekele. Last updated December 21, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
+ "footer": {"text": "© 2026 Esube Bekele. Last updated December 25, 2026. Views are my own and do not represent my employer.", "link": ["Contact", "contact"], "share": True},
  "pages": [
   {"id": "home", "label": "Home", "blocks": [
    {"type": "banner", "frame": True, "photo": {"src": "portrait.jpg", "alt": "Portrait of Esube Bekele"}, "title": "Hi, I'm Esube.",
     "sub": "I'm Esube Bekele. I work where venture capital, technology and national security meet. By day I'm Vice President of Technology at IQT (In-Q-Tel), leading our work in applied AI, generative AI and computer vision. Before that I spent over three years at the U.S. Naval Research Laboratory teaching robots to notice people, and during my PhD at Vanderbilt I built robots and virtual reality worlds where children with autism could practice social skills.",
-    "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 21, 2026**"],
+    "facts": ["**Alexandria, Virginia**", "**IQT (In-Q-Tel)**", "Updated **Dec 25, 2026**"],
     "byline": {"text": "How I got here: the **full journey**", "go": "cv"},
     "links": PROFILES + [["Email", "mailto:esube.tamirat@gmail.com"]]},
    {"type": "ticker", "label": "Highlights", "sep": "   /   ", "items": ["Now: VP of Technology at IQT", "Thinking about world models and physical AI", "40 publications on robots, virtual reality and computer vision", "Five ICLR workshops on practical ML for developing countries", "CSIS Strategy and Statecraft Fellow, 2026 to 2027", "Area Chair at ICCV 2027 and CVPR 2026", "Logistics Chair at ICLR 2020, Virtual Experience Chair at ICCV 2021", "From Bahir Dar to Mekelle to Nashville to Washington, D.C."]},
@@ -353,8 +354,13 @@ sec("home", "What I'm up to now")["blocks"] = [{"type": "info", "items": [
     {"kicker": "Day job", "title": "Leading technology at IQT", "where": "Alexandria, Virginia", "hot": True, "text": "Applied AI, generative AI, computer vision and whatever comes next.", "facts": [["Since", "April 2024"]], "href": LI, "link_text": "LinkedIn"},
     {"kicker": "Writing", "title": "Where AI is heading", "where": "IQT Library", "text": "Recent pieces on world models, physical AI and the layers underneath it all.", "facts": [["Latest", "February 25, 2026"]], "href": IQT3, "link_text": "Read the latest"},
     {"kicker": "Fellowship", "title": "Strategy and statecraft at CSIS", "where": "Washington, D.C.", "text": "A year-long fellowship on foreign policy, national security and strategic thought.", "facts": [["Term", "2026 to 2027"]], "href": "https://www.csis.org/programs/strategy-and-statecraft/current-fellows", "link_text": "Current fellows"}]}]
-home.append({"type": "section", "title": "Say hello", "cap": "Hold the button until it fills and I'll take you to my contact page.", "blocks": [
-    {"type": "bench", "columns": 1, "items": [{"label": "Contact", "block": {"type": "hold", "name": "hello", "text": "Hold to say hello", "done": "Opening contact", "ms": 1200, "go": "contact"}}]}]})
+home.append({"type": "section", "title": "Say hello", "cap": "Move across the dark stage and the light follows. Hold the button until it fills and I'll take you to my contact page.", "blocks": [
+    {"type": "prism", "brightness": 55, "spectrum": 45, "blocks": [
+        {"type": "dropmenu", "name": "stage", "label": "Light", "icon": "bulb", "open": False, "items": [
+            {"label": "Light", "icon": "bulb", "value": "Soft", "sliders": [{"label": "Brightness", "name": "brightness", "value": 55}, {"label": "Spectrum", "name": "spectrum", "value": 45}]},
+            {"label": "Timelines", "key": "density", "icon": "hatch", "options": ["Roomy", "Compact"], "value": "Roomy"},
+            {"label": "Contact page", "icon": "circle", "value": "Open", "go": "contact"}]},
+        {"type": "hold", "name": "hello", "text": "Hold to say hello", "done": "Opening contact", "ms": 1200, "go": "contact"}]}]})
 
 # research: a hero panel with jump links
 r = PG["research"]["blocks"][0]
@@ -404,6 +410,13 @@ PG["contact"]["blocks"].append({"type": "section", "title": "Good to know", "blo
     {"title": "Happy to talk about", "text": "Applied AI, computer vision, and machine learning for low-resource settings."},
     {"title": "Easiest way to reach me", "text": "LinkedIn or email.", "href": LI, "link_text": "LinkedIn"},
     {"title": "A small note", "text": "This is my personal site. Views are my own and do not represent my employer."}]}]})
+
+# menu flyouts: the newest writing and the newest projects, each row linking to its source
+SB = {it["go"]: it for g in site["glass"]["sidebar"]["groups"] for it in g["items"]}
+newest = sorted(P, key=lambda t: -t[0])[:4]
+SB["publications"]["menu"] = {"title": "Latest writing", "count": len(P), "items": [{"title": t[2], "meta": t[4], "href": t[5]} for t in newest], "all": {"label": "View all publications", "go": "publications"}}
+SB["projects"]["menu"] = {"title": "Projects", "count": len(deck), "items": [{"title": d["title"], "meta": " · ".join([d["kicker"]] + [x[1] for x in d["pills"]][:1]), "href": d["href"]} for d in [d for d in deck if d.get("href")][:4]],
+                          "all": {"label": "View all projects", "go": "projects"}}
 
 # every page ends with a pager
 for n, pid in enumerate(ORDER):

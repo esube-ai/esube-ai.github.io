@@ -2,7 +2,7 @@
 
 > Official personal site of Esube Bekele, Vice President of Technology at IQT (In-Q-Tel). This site, https://esube.fyi/, replaces the older page at esube.github.io, which is out of date (last updated 2018).
 
-Last updated: 2026-12-21
+Last updated: 2026-12-25
 
 ## Who
 - Vice President of Technology at IQT (In-Q-Tel), Alexandria, Virginia, since April 2024; at IQT since April 2019.

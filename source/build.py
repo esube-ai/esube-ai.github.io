@@ -61,6 +61,9 @@ class EsubeSite(glass_kit.GlassSite):
                + row("Text size", "100%", {"type": "dial", "name": "textsize", "label": "Text size", "min": 85, "max": 125, "steps": 8, "value": 100, "unit": "%"}, " es-r2")
                + row("Sound", "Off", {"type": "sound", "label": "Ticks"}, " es-r2") + "</div>")
         gear = '<button type="button" class="gx-sit es-gear" data-tip="Display and type" aria-label="Open display and type controls">%s</button>' % self._sicon("gear")
+        # the kit's glass switches join the rest of the display controls at the bottom of the menu
+        m = re.search(r'<p class="gx-sgt">Glass</p><ul class="gx-sprefs">.*?</ul>', h, re.S); assert m
+        h = h.replace(m.group(0), ""); ctl = ctl[:-6] + '<ul class="gx-sprefs es-prefs">' + m.group(0).split('<ul class="gx-sprefs">')[1] + "</div>"
         cut = '<div class="gx-scap gx-sfoot">'; assert h.count(cut) == 1
         return h.replace(cut, ctl + cut + gear)
 

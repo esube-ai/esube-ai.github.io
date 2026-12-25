@@ -16,6 +16,18 @@
   "sidebar": {
    "search": "Search pages",
    "night": false,
+   "shortcut": true,
+   "prefs_title": "Glass",
+   "prefs": [
+    {
+     "name": "clear",
+     "label": "Clear glass"
+    },
+    {
+     "name": "focus",
+     "label": "Focus mode"
+    }
+   ],
    "groups": [
     {
      "title": "Explore",
@@ -31,11 +43,71 @@
       {
        "go": "publications",
        "icon": "book",
-       "badge": 45
+       "badge": 45,
+       "menu": {
+        "title": "Latest writing",
+        "count": 45,
+        "items": [
+         {
+          "title": "What's Next: World Models and Their Importance in Physical AI",
+          "meta": "IQT Library, February 25, 2026",
+          "href": "https://www.iqt.org/library/whats-next-world-models-and-their-importance-in-physical-ai"
+         },
+         {
+          "title": "Solving AI's Bottlenecks – The Critical Role of Physical and Software Layers",
+          "meta": "IQT Library, January 9, 2025",
+          "href": "https://www.iqt.org/library/solving-ais-bottlenecks---the-critical-role-of-physical-and-software-layers"
+         },
+         {
+          "title": "Why AI Needs a New Digital Infrastructure",
+          "meta": "IQT Library, December 12, 2024",
+          "href": "https://www.iqt.org/library/why-ai-infrastructure-needs-a-new-digital-infrastructure"
+         },
+         {
+          "title": "On Our Mind: MLOps",
+          "meta": "IQT Library, May 17, 2021",
+          "href": "https://www.iqt.org/library/on-our-mind-mlops"
+         }
+        ],
+        "all": {
+         "label": "View all publications",
+         "go": "publications"
+        }
+       }
       },
       {
        "go": "projects",
-       "icon": "layers"
+       "icon": "layers",
+       "menu": {
+        "title": "Projects",
+        "count": 12,
+        "items": [
+         {
+          "title": "MAResNet",
+          "meta": "2017 · NRL",
+          "href": "https://doi.org/10.1109/fg.2017.55"
+         },
+         {
+          "title": "Anomaly detection for a patrol robot",
+          "meta": "2017 · NRL",
+          "href": "https://doi.org/10.1109/cvprw.2017.68"
+         },
+         {
+          "title": "Touch recognition for a firefighting robot",
+          "meta": "2014 to 2016 · NRL",
+          "href": "https://doi.org/10.1109/roman.2016.7745230"
+         },
+         {
+          "title": "MASI-VR",
+          "meta": "2016 · Vanderbilt",
+          "href": "https://doi.org/10.1109/vr.2016.7504695"
+         }
+        ],
+        "all": {
+         "label": "View all projects",
+         "go": "projects"
+        }
+       }
       }
      ]
     },
@@ -62,7 +134,7 @@
  },
  "title_tag": "Esube Bekele | VP of Technology at IQT, AI and computer vision",
  "site_name": "Esube Bekele",
- "updated": "2026-12-21",
+ "updated": "2026-12-25",
  "extra_files": [
   "llms.txt"
  ],
@@ -95,7 +167,7 @@
     "mainEntity": {
      "@id": "https://esube.fyi/#person"
     },
-    "dateModified": "2026-12-21",
+    "dateModified": "2026-12-25",
     "primaryImageOfPage": "https://esube.fyi/portrait.jpg"
    },
    {
@@ -186,7 +258,7 @@
   "mark_domain": "person"
  },
  "footer": {
-  "text": "© 2026 Esube Bekele. Last updated December 21, 2026. Views are my own and do not represent my employer.",
+  "text": "© 2026 Esube Bekele. Last updated December 25, 2026. Views are my own and do not represent my employer.",
   "link": [
    "Contact",
    "contact"
@@ -210,7 +282,7 @@
      "facts": [
       "**Alexandria, Virginia**",
       "**IQT (In-Q-Tel)**",
-      "Updated **Dec 21, 2026**"
+      "Updated **Dec 25, 2026**"
      ],
      "byline": {
       "text": "How I got here: the **full journey**",
@@ -978,22 +1050,62 @@
     {
      "type": "section",
      "title": "Say hello",
-     "cap": "Hold the button until it fills and I'll take you to my contact page.",
+     "cap": "Move across the dark stage and the light follows. Hold the button until it fills and I'll take you to my contact page.",
      "blocks": [
       {
-       "type": "bench",
-       "columns": 1,
-       "items": [
+       "type": "prism",
+       "brightness": 55,
+       "spectrum": 45,
+       "blocks": [
         {
-         "label": "Contact",
-         "block": {
-          "type": "hold",
-          "name": "hello",
-          "text": "Hold to say hello",
-          "done": "Opening contact",
-          "ms": 1200,
-          "go": "contact"
-         }
+         "type": "dropmenu",
+         "name": "stage",
+         "label": "Light",
+         "icon": "bulb",
+         "open": false,
+         "items": [
+          {
+           "label": "Light",
+           "icon": "bulb",
+           "value": "Soft",
+           "sliders": [
+            {
+             "label": "Brightness",
+             "name": "brightness",
+             "value": 55
+            },
+            {
+             "label": "Spectrum",
+             "name": "spectrum",
+             "value": 45
+            }
+           ]
+          },
+          {
+           "label": "Timelines",
+           "key": "density",
+           "icon": "hatch",
+           "options": [
+            "Roomy",
+            "Compact"
+           ],
+           "value": "Roomy"
+          },
+          {
+           "label": "Contact page",
+           "icon": "circle",
+           "value": "Open",
+           "go": "contact"
+          }
+         ]
+        },
+        {
+         "type": "hold",
+         "name": "hello",
+         "text": "Hold to say hello",
+         "done": "Opening contact",
+         "ms": 1200,
+         "go": "contact"
         }
        ]
       }
