@@ -354,8 +354,8 @@ sec("home", "What I'm up to now")["blocks"] = [{"type": "info", "items": [
     {"kicker": "Day job", "title": "Leading technology at IQT", "where": "Alexandria, Virginia", "hot": True, "text": "Applied AI, generative AI, computer vision and whatever comes next.", "facts": [["Since", "April 2024"]], "href": LI, "link_text": "LinkedIn"},
     {"kicker": "Writing", "title": "Where AI is heading", "where": "IQT Library", "text": "Recent pieces on world models, physical AI and the layers underneath it all.", "facts": [["Latest", "February 25, 2026"]], "href": IQT3, "link_text": "Read the latest"},
     {"kicker": "Fellowship", "title": "Strategy and statecraft at CSIS", "where": "Washington, D.C.", "text": "A year-long fellowship on foreign policy, national security and strategic thought.", "facts": [["Term", "2026 to 2027"]], "href": "https://www.csis.org/programs/strategy-and-statecraft/current-fellows", "link_text": "Current fellows"}]}]
-home.append({"type": "section", "title": "Say hello", "cap": "Move across the dark stage and the light follows. Hold the button until it fills and I'll take you to my contact page.", "blocks": [
-    {"type": "prism", "brightness": 55, "spectrum": 45, "blocks": [
+home.append({"type": "section", "title": "Say hello", "cap": "Hold the button until it fills and I'll take you to my contact page. The Light menu tunes the glow behind it.", "blocks": [
+    {"type": "prism", "stage": "blend", "brightness": 55, "spectrum": 45, "blocks": [
         {"type": "dropmenu", "name": "stage", "label": "Light", "icon": "bulb", "open": False, "items": [
             {"label": "Light", "icon": "bulb", "value": "Soft", "sliders": [{"label": "Brightness", "name": "brightness", "value": 55}, {"label": "Spectrum", "name": "spectrum", "value": 45}]},
             {"label": "Timelines", "key": "density", "icon": "hatch", "options": ["Roomy", "Compact"], "value": "Roomy"},

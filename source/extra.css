@@ -206,6 +206,11 @@ html:not([data-skin]) .gx-sfly{color:#2a221a;background:linear-gradient(166deg,r
   box-shadow:inset 0 2px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(255,255,255,.62),inset 0 -12px 20px -12px rgba(255,255,255,.7),0 24px 56px rgba(90,60,20,.24),0 0 40px rgba(255,170,80,.18)}
 html[data-skin] .gx-sfly{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.14),0 26px 60px rgba(0,0,0,.5),0 0 44px color-mix(in srgb,var(--es-glow) 22%,transparent)}
 html:not(.basic) .gx-sfly{-webkit-backdrop-filter:blur(22px) saturate(210%);backdrop-filter:blur(22px) saturate(210%)}
-/* controls on the dark stage use the night colours whatever the theme */
-.gx-pstage{--bx-well:#0b0b0d;--bx-well2:#151517;--bx-edge:rgba(255,255,255,.1);--bx-cap1:rgba(255,255,255,.17);--bx-cap2:rgba(255,255,255,.035);--bx-rim:rgba(255,255,255,.42);--bx-ink:#f4f1ea;--bx-dim:rgba(244,241,234,.5);--bx-drop:0 14px 30px rgba(0,0,0,.6);min-height:440px}
+/* controls on a dark stage use the night colours whatever the theme; the blended stage keeps the theme's own */
+.gx-pstage:not(.gx-blend){--bx-well:#0b0b0d;--bx-well2:#151517;--bx-edge:rgba(255,255,255,.1);--bx-cap1:rgba(255,255,255,.17);--bx-cap2:rgba(255,255,255,.035);--bx-rim:rgba(255,255,255,.42);--bx-ink:#f4f1ea;--bx-dim:rgba(244,241,234,.5);--bx-drop:0 14px 30px rgba(0,0,0,.6);min-height:440px}
 .gx-pstage .gx-hold{margin-top:18px}
+/* the blended Say hello stage: the same thin glass as the other panes, with the amber glow */
+.gx-pstage.gx-blend.glx{border-radius:28px}
+.gx-pstage.gx-blend::before{background:radial-gradient(42% 56% at var(--gx-px) var(--gx-py),color-mix(in srgb,var(--es-glow) 42%,transparent),transparent 70%),
+  radial-gradient(36% 48% at calc(var(--gx-px) + var(--gx-ps)*22%) calc(var(--gx-py) - var(--gx-ps)*14%),rgba(255,141,179,calc(.10 + var(--gx-ps)*.34)),transparent 70%),
+  radial-gradient(36% 48% at calc(var(--gx-px) - var(--gx-ps)*22%) calc(var(--gx-py) + var(--gx-ps)*14%),rgba(111,192,255,calc(.08 + var(--gx-ps)*.32)),transparent 70%)}

@@ -1050,10 +1050,11 @@
     {
      "type": "section",
      "title": "Say hello",
-     "cap": "Move across the dark stage and the light follows. Hold the button until it fills and I'll take you to my contact page.",
+     "cap": "Hold the button until it fills and I'll take you to my contact page. The Light menu tunes the glow behind it.",
      "blocks": [
       {
        "type": "prism",
+       "stage": "blend",
        "brightness": 55,
        "spectrum": 45,
        "blocks": [
